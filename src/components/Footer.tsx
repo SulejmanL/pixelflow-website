@@ -5,8 +5,8 @@ export function Footer() {
   return (
     <footer className="bg-paper text-ink">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <div className="grid gap-10 border-b border-rule pb-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.3fr_1fr]">
-          <div className="flex flex-col items-start">
+        <div className="grid grid-cols-2 gap-8 sm:gap-10 border-b border-rule pb-12 lg:grid-cols-[2fr_1fr_1.3fr_1fr]">
+          <div className="col-span-2 flex flex-col items-start lg:col-span-1">
             <Logo />
             <a href={`mailto:${EMAIL}`} className="mt-5 inline-block text-sm text-muted underline-offset-4 hover:text-cobalt hover:underline">
               {EMAIL}

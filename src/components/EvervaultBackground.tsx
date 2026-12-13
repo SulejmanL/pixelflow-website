@@ -66,6 +66,7 @@ export function EvervaultSection({
       id={id}
       className={className}
       aria-labelledby={ariaLabelledBy}
+      onPointerDown={handlePointerMove}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >

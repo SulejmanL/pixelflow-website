@@ -34,14 +34,14 @@ export function Contact() {
   };
 
   const field =
-    "w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3.5 text-[0.95rem] text-white placeholder:text-slate-500 outline-none transition focus:border-cobalt focus:bg-black/60";
+    "w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3.5 text-base sm:text-[0.95rem] text-white placeholder:text-slate-500 outline-none transition focus:border-cobalt focus:bg-black/60";
 
   return (
     <section id="contact" className="on-dark relative overflow-hidden bg-obsidian text-white" aria-labelledby="contact-title">
       <div className="grid-bg-dark absolute inset-0" aria-hidden="true" />
       <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-cobalt/20 blur-[120px]" aria-hidden="true" />
 
-      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-12">
+      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-14 px-5 py-16 sm:px-8 sm:py-28 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-6">
           <Reveal>
             <p className="eyebrow mb-5 text-periwinkle">Free 30-minute discovery call</p>
@@ -54,7 +54,7 @@ export function Contact() {
               one business day.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3">
               <a
                 href={BOOK_HREF}
                 {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}

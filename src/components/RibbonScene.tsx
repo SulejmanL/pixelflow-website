@@ -1,673 +1,609 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-/**
- * Interactive "P-Wave + Flow" hero scene:
- * - Left focal sculpture: 3D glossy cobalt "p" stem + flowing tube bowl + levitating glowing orange pixel cube.
- * - Right side: 5 live undulating 3D wave streams flowing out from the emblem, paired with 26 gliding 3D pixel nodes.
- * Interaction: hover parallax & wave/node deflection, click pulse burst, and spring-back drag tilt.
- */
-
-type StreamSpec = {
-  color: number;
-  emissive: number;
-  emissiveIntensity: number;
-  radius: number;
-  xStart: number;
-  xEnd: number;
-  y0: number;
-  yEnd: number;
-  z0: number;
-  amp: number;
-  freq: number;
+interface StreamParticle {
+  lane: number;
+  offset: number;
   speed: number;
+  radialAngle: number;
+  radialRadius: number;
+  baseScale: number;
+  rotSpeed: [number, number, number];
   phase: number;
-};
-
-const STREAM_SPECS: StreamSpec[] = [
-  {
-    color: 0x1448ff,
-    emissive: 0x0a2bd1,
-    emissiveIntensity: 0.18,
-    radius: 0.064,
-    xStart: -0.25,
-    xEnd: 4.05,
-    y0: 0.46,
-    yEnd: 0.46,
-    z0: 0.12,
-    amp: 0.34,
-    freq: 1.55,
-    speed: 1.25,
-    phase: 0.0,
-  },
-  {
-    color: 0x6f9dff,
-    emissive: 0x2563eb,
-    emissiveIntensity: 0.14,
-    radius: 0.042,
-    xStart: -0.25,
-    xEnd: 4.05,
-    y0: 0.82,
-    yEnd: 0.82,
-    z0: -0.06,
-    amp: 0.28,
-    freq: 1.35,
-    speed: 1.05,
-    phase: 1.2,
-  },
-  {
-    color: 0x38bdf8,
-    emissive: 0x0284c7,
-    emissiveIntensity: 0.22,
-    radius: 0.036,
-    xStart: -0.25,
-    xEnd: 4.05,
-    y0: 0.14,
-    yEnd: 0.14,
-    z0: 0.22,
-    amp: 0.26,
-    freq: 1.75,
-    speed: 1.4,
-    phase: 2.3,
-  },
-  {
-    color: 0xf97316,
-    emissive: 0xea580c,
-    emissiveIntensity: 0.55,
-    radius: 0.028,
-    xStart: -0.82,
-    xEnd: 4.05,
-    y0: -0.76,
-    yEnd: -0.22,
-    z0: 0.16,
-    amp: 0.22,
-    freq: 1.65,
-    speed: 1.35,
-    phase: 3.6,
-  },
-  {
-    color: 0x0b2cc2,
-    emissive: 0x0a2bd1,
-    emissiveIntensity: 0.12,
-    radius: 0.048,
-    xStart: -0.25,
-    xEnd: 4.05,
-    y0: -0.26,
-    yEnd: -0.26,
-    z0: -0.08,
-    amp: 0.30,
-    freq: 1.45,
-    speed: 1.15,
-    phase: 4.7,
-  },
-];
-
-const SEGMENTS = 72;
-const RADIAL = 14;
-
-const smoothstep = (a: number, b: number, x: number) => {
-  const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-};
-
-function evalStreamPoint(
-  spec: StreamSpec,
-  u: number,
-  t: number,
-  pulse: number,
-  hoverX: number,
-  hoverY: number,
-  hoverActive: boolean,
-  out: THREE.Vector3,
-) {
-  const x = THREE.MathUtils.lerp(spec.xStart, spec.xEnd, u);
-  const baseY = THREE.MathUtils.lerp(spec.y0, spec.yEnd, smoothstep(0, 0.55, u));
-  const env = smoothstep(0, 0.16, u);
-  const wPhase = u * Math.PI * 2 * spec.freq - t * spec.speed + spec.phase;
-  const amp = spec.amp * (1 + pulse * 0.28) * env;
-  let y = baseY + Math.sin(wPhase) * amp;
-  const z = spec.z0 + Math.cos(wPhase * 0.85) * (amp * 0.42);
-
-  if (hoverActive) {
-    const dx = x - hoverX;
-    const dy = y - hoverY;
-    const dist2 = dx * dx + dy * dy;
-    if (dist2 < 1.3) {
-      const push = (1 - dist2 / 1.3) * 0.22;
-      y += dy >= 0 ? push : -push;
-    }
-  }
-
-  out.set(x, y, z);
 }
 
-function createDynamicTubeGeometry(): THREE.BufferGeometry {
-  const ringStride = RADIAL + 1;
-  const vertCount = (SEGMENTS + 1) * ringStride;
-  const positions = new Float32Array(vertCount * 3);
-  const normals = new Float32Array(vertCount * 3);
-  const indices: number[] = [];
+/** Smooth deterministic hash in [0, 1) so particle layout has zero render randomness. */
+function hash(index: number, salt: number): number {
+  const x = Math.sin(index * 127.1 + salt * 311.7) * 43758.5453123;
+  return x - Math.floor(x);
+}
 
-  for (let i = 0; i < SEGMENTS; i++) {
-    for (let j = 0; j < RADIAL; j++) {
-      const a = i * ringStride + j;
-      const b = (i + 1) * ringStride + j;
-      const c = (i + 1) * ringStride + (j + 1);
-      const d = i * ringStride + (j + 1);
-      indices.push(a, b, d, b, c, d);
+/** Builds a sculpted capital P ExtrudeGeometry with cobalt-to-sky vertex gradient. */
+function createCapitalPGeometry(): THREE.ExtrudeGeometry {
+  const outer = new THREE.Shape();
+  // Counter-clockwise outer contour centered around the vertical spine + semicircular bowl
+  outer.moveTo(-0.48, -0.44);
+  outer.quadraticCurveTo(-0.48, -0.58, -0.34, -0.58);
+  outer.lineTo(-0.14, -0.58);
+  outer.quadraticCurveTo(0.0, -0.58, 0.0, -0.44);
+  outer.lineTo(0.0, -0.4);
+  outer.lineTo(0.22, -0.4);
+  outer.absarc(0.22, 0.42, 0.82, -Math.PI / 2, Math.PI / 2, false);
+  outer.lineTo(-0.32, 1.24);
+  outer.quadraticCurveTo(-0.48, 1.24, -0.48, 1.08);
+  outer.closePath();
+
+  const counter = new THREE.Path();
+  // Clockwise inner D-shaped cutout
+  counter.moveTo(0.0, 0.78);
+  counter.lineTo(0.22, 0.78);
+  counter.absarc(0.22, 0.42, 0.36, Math.PI / 2, -Math.PI / 2, true);
+  counter.lineTo(0.0, 0.06);
+  counter.closePath();
+  outer.holes.push(counter);
+
+  const geo = new THREE.ExtrudeGeometry(outer, {
+    depth: 0.44,
+    bevelEnabled: true,
+    bevelThickness: 0.085,
+    bevelSize: 0.065,
+    bevelSegments: 8,
+    curveSegments: 48,
+  });
+
+  // Center extrusion depth on z = 0
+  geo.translate(0, 0, -0.22);
+  geo.computeBoundingBox();
+
+  const box = geo.boundingBox!;
+  const pos = geo.attributes.position;
+  const colors = new Float32Array(pos.count * 3);
+
+  const deepCobalt = new THREE.Color(0x0a2bd1);
+  const electricBlue = new THREE.Color(0x1448ff);
+  const skyBlue = new THREE.Color(0x6ca0ff);
+  const temp = new THREE.Color();
+
+  const spanX = Math.max(box.max.x - box.min.x, 0.001);
+  const spanY = Math.max(box.max.y - box.min.y, 0.001);
+
+  for (let i = 0; i < pos.count; i++) {
+    const nx = (pos.getX(i) - box.min.x) / spanX;
+    const ny = (pos.getY(i) - box.min.y) / spanY;
+    const t = THREE.MathUtils.clamp(nx * 0.62 + ny * 0.38, 0, 1);
+
+    if (t < 0.5) {
+      temp.lerpColors(deepCobalt, electricBlue, t * 2);
+    } else {
+      temp.lerpColors(electricBlue, skyBlue, (t - 0.5) * 2);
     }
+
+    colors[i * 3] = temp.r;
+    colors[i * 3 + 1] = temp.g;
+    colors[i * 3 + 2] = temp.b;
   }
 
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geo.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
-  geo.setIndex(indices);
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
   return geo;
 }
 
-type Props = { onReady?: () => void };
+/** Builds a chamfered square pixel cube matching the stem thickness. */
+function createBeveledCubeGeometry(size: number, bevel: number): THREE.ExtrudeGeometry {
+  const half = size / 2;
+  const r = Math.min(bevel * 1.4, half * 0.35);
+  const shape = new THREE.Shape();
+  shape.moveTo(-half + r, -half);
+  shape.lineTo(half - r, -half);
+  shape.quadraticCurveTo(half, -half, half, -half + r);
+  shape.lineTo(half, half - r);
+  shape.quadraticCurveTo(half, half, half - r, half);
+  shape.lineTo(-half + r, half);
+  shape.quadraticCurveTo(-half, half, -half, half - r);
+  shape.lineTo(-half, -half + r);
+  shape.quadraticCurveTo(-half, -half, -half + r, -half);
 
-export default function RibbonScene({ onReady }: Props) {
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: size - bevel * 2,
+    bevelEnabled: true,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 4,
+    curveSegments: 8,
+  });
+  geo.center();
+  return geo;
+}
+
+/** Creates a procedural warm radial glow sprite texture for behind the orange cube. */
+function createOrangeGlowTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const grad = ctx.createRadialGradient(128, 128, 14, 128, 128, 124);
+    grad.addColorStop(0, "rgba(249, 115, 22, 0.52)");
+    grad.addColorStop(0.38, "rgba(234, 88, 12, 0.22)");
+    grad.addColorStop(0.72, "rgba(234, 88, 12, 0.05)");
+    grad.addColorStop(1, "rgba(249, 115, 22, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/** Creates a crisp offscreen texture for the subtle "flow" wordmark beneath the cubes. */
+function createFlowLabelTexture(maxAnisotropy: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = 320;
+  const ctx = canvas.getContext("2d");
+
+  const redraw = () => {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "600 184px Outfit, 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillStyle = "#0b1020";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const ctxWithSpacing = ctx as CanvasRenderingContext2D & { letterSpacing?: string };
+    if ("letterSpacing" in ctxWithSpacing) {
+      ctxWithSpacing.letterSpacing = "-4px";
+    }
+    ctx.fillText("flow", 512, 162);
+  };
+
+  redraw();
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(maxAnisotropy, 8);
+  tex.needsUpdate = true;
+  return { tex, redraw };
+}
+
+export default function RibbonScene({ onReady }: { onReady?: () => void }) {
   const hostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
+    let disposed = false;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance",
-      });
-    } catch {
-      return;
-    }
+    const isMobile = window.innerWidth < 768;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isSmall = window.innerWidth < 700;
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSmall ? 1.5 : 1.75));
-    renderer.setClearColor(0x000000, 0);
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 1.0;
+
+    const width = Math.max(host.clientWidth, 1);
+    const height = Math.max(host.clientHeight, 1);
+    renderer.setSize(width, height, false);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.style.display = "block";
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envScene = new RoomEnvironment();
-    const envTexture = pmrem.fromScene(envScene, 0.04).texture;
-    scene.environment = envTexture;
-    scene.environmentIntensity = 0.72;
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 60);
 
-    const key = new THREE.DirectionalLight(0xffffff, 1.35);
-    key.position.set(2.5, 4.5, 5.5);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0x7aa2ff, 1.2);
-    rim.position.set(-4.5, -2.0, 3.5);
-    scene.add(rim);
+    // 3-point studio lighting balanced so cobalt sparkles and orange stays saturated orange
+    const ambient = new THREE.AmbientLight(0xffffff, 0.88);
+    scene.add(ambient);
 
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.05);
+    keyLight.position.set(4.5, 5.8, 6.2);
+    scene.add(keyLight);
 
-    const group = new THREE.Group();
-    group.position.set(-0.35, -0.02, 0);
-    scene.add(group);
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 1.35);
+    rimLight.position.set(-5.2, 2.4, -3.5);
+    scene.add(rimLight);
 
-    // ---------- 3D P-Wave Emblem ----------
-    const pGroup = new THREE.Group();
-    group.add(pGroup);
+    const bowlFill = new THREE.PointLight(0x3b82f6, 1.6, 8);
+    bowlFill.position.set(-0.2, 0.8, 2.2);
+    scene.add(bowlFill);
 
+    const warmRim = new THREE.PointLight(0xf97316, 0.65, 4);
+    warmRim.position.set(-1.6, -1.1, 1.4);
+    scene.add(warmRim);
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    // Left hero sculpture: Beveled Capital P + true-#f97316 orange cube foot
+    const emblemGroup = new THREE.Group();
+    emblemGroup.position.set(-1.15, -0.04, 0.08);
+    rootGroup.add(emblemGroup);
+
+    const pGeo = createCapitalPGeometry();
     const pMat = new THREE.MeshPhysicalMaterial({
-      color: 0x1448ff,
-      emissive: 0x0a2bd1,
-      emissiveIntensity: 0.12,
-      roughness: 0.14,
+      vertexColors: true,
+      roughness: 0.18,
       metalness: 0.06,
-      clearcoat: 1,
-      clearcoatRoughness: 0.04,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.09,
     });
+    const pMesh = new THREE.Mesh(pGeo, pMat);
+    emblemGroup.add(pMesh);
 
-    const stemGeo = new THREE.CapsuleGeometry(0.19, 1.14, 16, 32);
-    const stemMesh = new THREE.Mesh(stemGeo, pMat);
-    stemMesh.position.set(-1.12, 0.43, 0.08);
-    pGroup.add(stemMesh);
-
-    const bowlCurve = new THREE.CatmullRomCurve3(
-      [
-        new THREE.Vector3(-1.12, 1.0, 0.08),
-        new THREE.Vector3(-0.42, 1.02, 0.13),
-        new THREE.Vector3(0.12, 0.82, 0.18),
-        new THREE.Vector3(0.3, 0.46, 0.2),
-        new THREE.Vector3(0.1, 0.1, 0.16),
-        new THREE.Vector3(-0.4, -0.06, 0.11),
-        new THREE.Vector3(-0.74, -0.04, 0.08),
-      ],
-      false,
-      "centripetal",
-      0.5,
-    );
-    const bowlGeo = new THREE.TubeGeometry(bowlCurve, 96, 0.185, 32, false);
-    const bowlMesh = new THREE.Mesh(bowlGeo, pMat);
-    pGroup.add(bowlMesh);
-
-    const capGeo = new THREE.SphereGeometry(0.185, 24, 24);
-    const capMesh = new THREE.Mesh(capGeo, pMat);
-    capMesh.position.set(-0.74, -0.04, 0.08);
-    pGroup.add(capMesh);
-
-    const highlightCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.42, 1.02, 0.295),
-      new THREE.Vector3(0.12, 0.82, 0.345),
-      new THREE.Vector3(0.3, 0.46, 0.365),
-    ]);
-    const highlightGeo = new THREE.TubeGeometry(highlightCurve, 48, 0.032, 12, false);
-    const highlightMat = new THREE.MeshBasicMaterial({
-      color: 0xa5c4ff,
-      transparent: true,
-      opacity: 0.65,
-    });
-    const highlightMesh = new THREE.Mesh(highlightGeo, highlightMat);
-    pGroup.add(highlightMesh);
-
-    const orangeCubeGeo = new THREE.BoxGeometry(0.37, 0.37, 0.37);
-    const orangeCubeMat = new THREE.MeshStandardMaterial({
-      color: 0xff7a1a,
-      emissive: 0xf97316,
-      emissiveIntensity: 0.8,
-      roughness: 0.2,
-    });
-    const orangeCube = new THREE.Mesh(orangeCubeGeo, orangeCubeMat);
-    orangeCube.position.set(-1.12, -0.82, 0.1);
-    pGroup.add(orangeCube);
-
-    const orangeHaloGeo = new THREE.BoxGeometry(0.62, 0.62, 0.62);
-    const orangeHaloMat = new THREE.MeshBasicMaterial({
-      color: 0xf97316,
-      transparent: true,
-      opacity: 0.18,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const orangeHalo = new THREE.Mesh(orangeHaloGeo, orangeHaloMat);
-    orangeHalo.position.copy(orangeCube.position);
-    pGroup.add(orangeHalo);
-
-    // ---------- 5 Dynamic Undulating Flow Wave Streams ----------
-    const streamObjects = STREAM_SPECS.map((spec) => {
-      const geo = createDynamicTubeGeometry();
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: spec.color,
-        emissive: spec.emissive,
-        emissiveIntensity: spec.emissiveIntensity,
-        roughness: 0.18,
-        metalness: 0.06,
-        clearcoat: 1,
-        clearcoatRoughness: 0.06,
-      });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.frustumCulled = false;
-      group.add(mesh);
-      return { spec, geo, mat, mesh };
-    });
-
-    // ---------- 26 Gliding 3D Pixel Nodes Along the Flow ----------
-    const NODE_COUNT = 26;
-    const nodeGeo = new THREE.BoxGeometry(1, 1, 1);
-    const nodeMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      roughness: 0.16,
-      metalness: 0.08,
-      clearcoat: 1,
+    const orangeGeo = createBeveledCubeGeometry(0.41, 0.038);
+    const orangeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xea580c,
+      emissive: 0xc2410c,
+      emissiveIntensity: 0.28,
+      roughness: 0.22,
+      metalness: 0.04,
+      clearcoat: 0.88,
       clearcoatRoughness: 0.08,
     });
-    const nodesMesh = new THREE.InstancedMesh(nodeGeo, nodeMat, NODE_COUNT);
-    nodesMesh.frustumCulled = false;
-    nodesMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    group.add(nodesMesh);
+    const orangeCube = new THREE.Mesh(orangeGeo, orangeMat);
+    orangeCube.position.set(-0.24, -0.92, 0);
+    emblemGroup.add(orangeCube);
 
-    type FlowNode = {
-      streamIdx: number;
-      u0: number;
-      speed: number;
-      size: number;
-      ySpread: number;
-      zSpread: number;
-      spinSpeed: number;
-      off: THREE.Vector3;
-    };
+    // Soft glow plane strictly BEHIND the cube so ACES + additive blend never washes the front face yellow
+    const glowTex = createOrangeGlowTexture();
+    const glowGeo = new THREE.PlaneGeometry(1.1, 1.1);
+    const glowMat = new THREE.MeshBasicMaterial({
+      map: glowTex,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    const glowPlane = new THREE.Mesh(glowGeo, glowMat);
+    glowPlane.position.set(-0.24, -0.92, -0.34);
+    emblemGroup.add(glowPlane);
 
-    const nodePalette = [
-      new THREE.Color("#1448ff"),
-      new THREE.Color("#38bdf8"),
-      new THREE.Color("#7fa6ff"),
+    // Subtle semi-transparent black "flow" label underneath the floating pixel cubes
+    const { tex: flowTex, redraw: redrawFlow } = createFlowLabelTexture(
+      renderer.capabilities.getMaxAnisotropy(),
+    );
+    document.fonts?.ready.then(() => {
+      if (disposed) return;
+      redrawFlow();
+      flowTex.needsUpdate = true;
+    });
+    const flowGeo = new THREE.PlaneGeometry(1.65, 0.5156);
+    const flowMat = new THREE.MeshBasicMaterial({
+      map: flowTex,
+      transparent: true,
+      opacity: 0.38,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    const flowPlane = new THREE.Mesh(flowGeo, flowMat);
+    flowPlane.position.set(1.22, -0.88, -0.04);
+    rootGroup.add(flowPlane);
+
+    // 3 Silky translucent S-wave ribbon curves peeling rightward off the P bowl
+    const streamCurves = [
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.32, 0.78, 0.08),
+        new THREE.Vector3(0.32, 0.92, 0.24),
+        new THREE.Vector3(1.08, 0.38, -0.06),
+        new THREE.Vector3(1.88, 0.64, -0.26),
+        new THREE.Vector3(2.68, 0.28, -0.14),
+      ]),
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.28, 0.36, 0.02),
+        new THREE.Vector3(0.4, 0.14, -0.16),
+        new THREE.Vector3(1.16, 0.56, 0.2),
+        new THREE.Vector3(1.94, 0.04, 0.1),
+        new THREE.Vector3(2.74, 0.16, -0.2),
+      ]),
+      new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.36, -0.12, -0.04),
+        new THREE.Vector3(0.3, -0.38, 0.16),
+        new THREE.Vector3(1.1, -0.04, 0.26),
+        new THREE.Vector3(1.9, -0.44, -0.08),
+        new THREE.Vector3(2.66, -0.18, 0.14),
+      ]),
     ];
-    const orangeColor = new THREE.Color("#f97316");
-    const rand = (a: number, b: number) => a + Math.random() * (b - a);
-    const flowNodes: FlowNode[] = [];
 
-    for (let i = 0; i < NODE_COUNT; i++) {
-      const isOrange = i < 6;
-      const streamIdx = isOrange && i % 2 === 0 ? 3 : i % STREAM_SPECS.length;
-      flowNodes.push({
-        streamIdx,
-        u0: (i / NODE_COUNT + rand(-0.02, 0.02) + 1) % 1,
-        speed: rand(0.055, 0.095),
-        size: rand(0.075, 0.125),
-        ySpread: rand(-0.14, 0.14),
-        zSpread: rand(-0.1, 0.1),
-        spinSpeed: rand(0.4, 1.1),
-        off: new THREE.Vector3(),
+    const ribbonGeos: THREE.TubeGeometry[] = [];
+    const ribbonMats: THREE.MeshPhysicalMaterial[] = [];
+    const ribbonConfigs = [
+      { radius: 0.055, color: 0x3b82f6, emissive: 0x1448ff, opacity: 0.34 },
+      { radius: 0.072, color: 0x1448ff, emissive: 0x0a2bd1, opacity: 0.3 },
+      { radius: 0.044, color: 0x6ca0ff, emissive: 0x2563eb, opacity: 0.26 },
+    ];
+
+    streamCurves.forEach((curve, idx) => {
+      const cfg = ribbonConfigs[idx];
+      const tubeGeo = new THREE.TubeGeometry(curve, 96, cfg.radius, 14, false);
+      const tubeMat = new THREE.MeshPhysicalMaterial({
+        color: cfg.color,
+        emissive: cfg.emissive,
+        emissiveIntensity: 0.18,
+        roughness: 0.16,
+        metalness: 0.04,
+        transmission: 0.45,
+        transparent: true,
+        opacity: cfg.opacity,
+        depthWrite: false,
       });
-      nodesMesh.setColorAt(i, isOrange ? orangeColor : nodePalette[i % nodePalette.length]);
-    }
-    if (nodesMesh.instanceColor) nodesMesh.instanceColor.needsUpdate = true;
+      ribbonGeos.push(tubeGeo);
+      ribbonMats.push(tubeMat);
+      rootGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+    });
 
-    // ---------- Interaction state ----------
-    const pointer = { x: 0, y: 0, worldX: 0, worldY: 0, active: false };
-    let dragging = false;
-    let moved = 0;
+    // High-density dual InstancedMesh pixel river (blue/cyan + matching true orange)
+    const blueCount = isMobile ? 84 : 132;
+    const orangeCount = isMobile ? 22 : 36;
+
+    const unitCubeGeo = createBeveledCubeGeometry(1, 0.14);
+    const bluePixelMat = new THREE.MeshPhysicalMaterial({
+      roughness: 0.2,
+      metalness: 0.06,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.1,
+    });
+
+    const blueMesh = new THREE.InstancedMesh(unitCubeGeo, bluePixelMat, blueCount);
+    const orangeStreamMesh = new THREE.InstancedMesh(unitCubeGeo, orangeMat, orangeCount);
+    blueMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    orangeStreamMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    rootGroup.add(blueMesh);
+    rootGroup.add(orangeStreamMesh);
+
+    const bluePalette = [
+      new THREE.Color(0x0a2bd1),
+      new THREE.Color(0x1448ff),
+      new THREE.Color(0x2563eb),
+      new THREE.Color(0x60a5fa),
+      new THREE.Color(0x38bdf8),
+    ];
+
+    const buildParticles = (count: number, saltOffset: number): StreamParticle[] =>
+      Array.from({ length: count }, (_, i) => {
+        const s = i + saltOffset;
+        // Cluster slightly denser toward the left bowl exit (power curve)
+        const rawOffset = hash(s, 1);
+        const biasedOffset = Math.pow(rawOffset, 1.25) * 0.96;
+        return {
+          lane: i % streamCurves.length,
+          offset: biasedOffset,
+          speed: 0.065 + hash(s, 2) * 0.055,
+          radialAngle: hash(s, 3) * Math.PI * 2,
+          radialRadius: 0.04 + hash(s, 4) * 0.2,
+          baseScale: 0.044 + hash(s, 5) * 0.078,
+          rotSpeed: [
+            (hash(s, 6) - 0.5) * 1.4,
+            (hash(s, 7) - 0.5) * 1.6,
+            (hash(s, 8) - 0.5) * 1.2,
+          ],
+          phase: hash(s, 9) * Math.PI * 2,
+        };
+      });
+
+    const blueParticles = buildParticles(blueCount, 10);
+    const orangeParticles = buildParticles(orangeCount, 400);
+
+    for (let i = 0; i < blueCount; i++) {
+      const col = bluePalette[Math.floor(hash(i, 12) * bluePalette.length)];
+      blueMesh.setColorAt(i, col);
+    }
+    if (blueMesh.instanceColor) blueMesh.instanceColor.needsUpdate = true;
+
+    // Aspect-aware frustum framing so the full P, orange foot, and pixel stream stay inside any viewport
+    const updateFraming = (w: number, h: number) => {
+      const aspect = Math.max(w / Math.max(h, 1), 0.55);
+      camera.aspect = aspect;
+      const fov = 34;
+      camera.fov = fov;
+      const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+
+      // Sculpture spans roughly x in [-1.85, +2.75] (center +0.42, half-width ~2.55) and y in [-1.35, +1.35]
+      const zForWidth = 2.6 / (tanHalfFov * aspect);
+      const zForHeight = 1.68 / tanHalfFov;
+      const camZ = Math.max(zForWidth, zForHeight);
+
+      camera.position.set(0.42, 0.04, camZ);
+      camera.lookAt(0.42, 0.04, 0);
+      rootGroup.position.set(0, 0, 0);
+      rootGroup.scale.setScalar(1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    };
+    updateFraming(width, height);
+
+    // Subtle pointer hover tilt & desktop drag orbit (touch leaves native page scroll alone)
+    let targetRotX = 0.08;
+    let targetRotY = -0.18;
+    let pointerX = 0;
+    let pointerY = 0;
+    let isDragging = false;
     let lastX = 0;
     let lastY = 0;
-    let userYaw = 0;
-    let userPitch = 0;
-    let curYaw = 0;
-    let curPitch = 0;
-    let pulse = 0;
-    let running = true;
-    let visible = true;
-    let readyFired = false;
-    let aspect = 1;
 
-    const setSize = () => {
-      const w = Math.max(1, host.clientWidth);
-      const h = Math.max(1, host.clientHeight);
-      aspect = w / h;
-      renderer.setSize(w, h, false);
-      camera.aspect = aspect;
-      camera.position.set(0, 0, Math.max(7.6, 11.4 / aspect));
-      camera.updateProjectionMatrix();
-    };
-    setSize();
-    const ro = new ResizeObserver(setSize);
-    ro.observe(host);
-
-    const rayVec = new THREE.Vector3();
-    const rectNdc = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
-      pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      pointer.y = -(((e.clientY - r.top) / r.height) * 2 - 1);
-      rayVec.set(pointer.x, pointer.y, 0.5).unproject(camera);
-      rayVec.sub(camera.position).normalize();
-      const dist = -camera.position.z / rayVec.z;
-      pointer.worldX = camera.position.x + rayVec.x * dist - group.position.x;
-      pointer.worldY = camera.position.y + rayVec.y * dist - group.position.y;
-    };
-
-    const onMove = (e: PointerEvent) => {
-      rectNdc(e);
-      pointer.active = true;
-      if (dragging) {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        moved += Math.abs(dx) + Math.abs(dy);
-        userYaw = THREE.MathUtils.clamp(userYaw + dx * 0.0055, -0.65, 0.65);
-        userPitch = THREE.MathUtils.clamp(userPitch + dy * 0.004, -0.42, 0.42);
-        lastX = e.clientX;
-        lastY = e.clientY;
-      }
-    };
-    const onDown = (e: PointerEvent) => {
-      dragging = true;
-      moved = 0;
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      isDragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
-      host.setPointerCapture(e.pointerId);
-      host.style.cursor = "grabbing";
     };
-    const onUp = (e: PointerEvent) => {
-      if (dragging && moved < 6) pulse = 1;
-      dragging = false;
-      host.style.cursor = "grab";
-      if (host.hasPointerCapture(e.pointerId)) host.releasePointerCapture(e.pointerId);
-    };
-    const onLeave = () => {
-      pointer.active = false;
-    };
-    host.style.cursor = "grab";
-    host.addEventListener("pointermove", onMove);
-    host.addEventListener("pointerdown", onDown);
-    host.addEventListener("pointerup", onUp);
-    host.addEventListener("pointercancel", onUp);
-    host.addEventListener("pointerleave", onLeave);
 
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      const rect = host.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        pointerX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      }
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      targetRotY = THREE.MathUtils.clamp(targetRotY + dx * 0.0055, -0.65, 0.45);
+      targetRotX = THREE.MathUtils.clamp(targetRotX + dy * 0.0045, -0.35, 0.45);
+    };
+
+    const onPointerUp = () => {
+      isDragging = false;
+    };
+
+    const domEl = renderer.domElement;
+    domEl.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+
+    const ro = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const w = Math.max(entry.contentRect.width, 1);
+      const h = Math.max(entry.contentRect.height, 1);
+      updateFraming(w, h);
     });
+    ro.observe(host);
+
+    let inView = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 },
+    );
     io.observe(host);
 
-    // ---------- Preallocated math buffers for zero GC churn ----------
-    const clock = new THREE.Clock();
-    let elapsed = 0;
-    let raf = 0;
+    const dummy = new THREE.Object3D();
+    const pt = new THREE.Vector3();
+    const tangent = new THREE.Vector3();
+    const upVec = new THREE.Vector3(0, 1, 0);
+    const orthoA = new THREE.Vector3();
+    const orthoB = new THREE.Vector3();
+    const startTime = performance.now();
+    let rafId = 0;
+    let signaledReady = false;
 
-    const ringStride = RADIAL + 1;
-    const cosTable = new Float32Array(ringStride);
-    const sinTable = new Float32Array(ringStride);
-    for (let j = 0; j <= RADIAL; j++) {
-      const ang = (j / RADIAL) * Math.PI * 2;
-      cosTable[j] = Math.cos(ang);
-      sinTable[j] = Math.sin(ang);
-    }
+    const updateParticles = (
+      mesh: THREE.InstancedMesh,
+      list: StreamParticle[],
+      elapsed: number,
+    ) => {
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        const curve = streamCurves[p.lane];
+        const rawU = (p.offset + elapsed * p.speed) % 1;
+        const u = THREE.MathUtils.clamp(rawU < 0 ? rawU + 1 : rawU, 0, 0.9999);
+        curve.getPointAt(u, pt);
+        curve.getTangentAt(u, tangent);
 
-    const ptPrev = new THREE.Vector3();
-    const ptCurr = new THREE.Vector3();
-    const ptNext = new THREE.Vector3();
-    const tang = new THREE.Vector3();
-    const binorm = new THREE.Vector3();
-    const norm = new THREE.Vector3();
-    const upRef = new THREE.Vector3(0, 0, 1);
-    const vx = new THREE.Vector3();
+        orthoA.crossVectors(tangent, upVec);
+        if (orthoA.lengthSq() < 0.001) orthoA.set(0, 0, 1);
+        orthoA.normalize();
+        orthoB.crossVectors(tangent, orthoA).normalize();
 
-    const nodeMatrix = new THREE.Matrix4();
-    const nodeQuat = new THREE.Quaternion();
-    const nodeEuler = new THREE.Euler();
-    const nodeScale = new THREE.Vector3();
-    const nodePos = new THREE.Vector3();
-    const proj = new THREE.Vector3();
+        const swirl = p.radialAngle + elapsed * 0.65 + u * 3.2;
+        const spread = p.radialRadius * (0.55 + u * 0.85);
+        pt.addScaledVector(orthoA, Math.cos(swirl) * spread);
+        pt.addScaledVector(orthoB, Math.sin(swirl) * spread);
 
-    const frame = () => {
-      raf = requestAnimationFrame(frame);
-      if (!running || !visible || document.hidden) {
-        clock.getDelta();
-        return;
+        // Smooth envelope: grow quickly out of the P bowl and taper cleanly at stream tail
+        const fadeIn = THREE.MathUtils.smoothstep(u, 0, 0.08);
+        const fadeOut = 1 - THREE.MathUtils.smoothstep(u, 0.78, 1);
+        const scale = p.baseScale * (0.35 + 0.65 * fadeIn * fadeOut);
+
+        dummy.position.copy(pt);
+        dummy.rotation.set(
+          p.phase + elapsed * p.rotSpeed[0],
+          p.phase * 1.3 + elapsed * p.rotSpeed[1],
+          elapsed * p.rotSpeed[2],
+        );
+        dummy.scale.setScalar(Math.max(scale, 0.001));
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    };
+
+    const renderFrame = (now: number) => {
+      const elapsed = prefersReducedMotion ? 1.8 : Math.max(0, (now - startTime) * 0.001);
+
+      if (!isDragging) {
+        const hoverY = -0.18 + pointerX * 0.14 + Math.sin(elapsed * 0.55) * 0.04;
+        const hoverX = 0.08 - pointerY * 0.09 + Math.cos(elapsed * 0.42) * 0.025;
+        targetRotY += (hoverY - targetRotY) * 0.045;
+        targetRotX += (hoverX - targetRotX) * 0.045;
       }
 
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const flowDt = reduceMotion ? 0 : dt;
-      elapsed += flowDt;
-      pulse *= Math.exp(-dt * 1.4);
+      rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.08;
+      rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.08;
 
-      if (!dragging) {
-        const decay = Math.pow(0.95, dt * 60);
-        userYaw *= decay;
-        userPitch *= decay;
-      }
+      // Subtle living levitation on emblem and orange foot
+      emblemGroup.position.y = -0.04 + Math.sin(elapsed * 1.1) * 0.04;
+      orangeCube.position.y = -0.92 + Math.sin(elapsed * 1.55 + 0.8) * 0.028;
+      orangeCube.rotation.y = Math.sin(elapsed * 0.9) * 0.12;
+      orangeCube.rotation.x = Math.cos(elapsed * 0.75) * 0.06;
+      glowPlane.position.y = orangeCube.position.y;
+      flowPlane.position.y = -0.88 + Math.sin(elapsed * 1.1 + 0.5) * 0.022;
 
-      const hx = pointer.active ? pointer.x : 0;
-      const hy = pointer.active ? pointer.y : 0;
-      const tYaw = userYaw + hx * 0.16 + (reduceMotion ? 0 : Math.sin(elapsed * 0.38) * 0.045);
-      const tPitch = userPitch - hy * 0.1 + (reduceMotion ? 0 : Math.sin(elapsed * 0.29) * 0.03);
-      const k = 1 - Math.exp(-dt * 6);
-      curYaw += (tYaw - curYaw) * k;
-      curPitch += (tPitch - curPitch) * k;
-      group.rotation.y = curYaw;
-      group.rotation.x = curPitch;
-      group.position.y = -0.02 + (reduceMotion ? 0 : Math.sin(elapsed * 0.65) * 0.035);
-      group.updateMatrixWorld(true);
-
-      // P emblem subtle breathing & click pulse
-      pMat.emissiveIntensity = 0.12 + pulse * 0.35;
-      const cubeBob = reduceMotion ? 0 : Math.sin(elapsed * 1.7) * 0.045;
-      orangeCube.position.y = -0.82 + cubeBob;
-      orangeCube.rotation.y = (reduceMotion ? 0 : elapsed * 0.35) + pulse * 1.2;
-      orangeCube.rotation.x = reduceMotion ? 0 : Math.sin(elapsed * 0.9) * 0.12;
-      const cubeScale = 1 + pulse * 0.16;
-      orangeCube.scale.setScalar(cubeScale);
-      orangeCubeMat.emissiveIntensity = 0.8 + pulse * 0.85;
-      orangeHalo.position.copy(orangeCube.position);
-      orangeHalo.rotation.copy(orangeCube.rotation);
-      orangeHalo.scale.setScalar(cubeScale);
-      orangeHaloMat.opacity = 0.18 + pulse * 0.2;
-
-      // Update the 5 undulating 3D flow streams
-      for (let sIdx = 0; sIdx < streamObjects.length; sIdx++) {
-        const { spec, geo, mat } = streamObjects[sIdx];
-        mat.emissiveIntensity = spec.emissiveIntensity + pulse * 0.35;
-        const posAttr = geo.getAttribute("position") as THREE.BufferAttribute;
-        const normAttr = geo.getAttribute("normal") as THREE.BufferAttribute;
-        const posArr = posAttr.array as Float32Array;
-        const normArr = normAttr.array as Float32Array;
-
-        for (let i = 0; i <= SEGMENTS; i++) {
-          const u = i / SEGMENTS;
-          evalStreamPoint(spec, u, elapsed, pulse, pointer.worldX, pointer.worldY, pointer.active, ptCurr);
-          evalStreamPoint(
-            spec,
-            Math.max(0, u - 0.015),
-            elapsed,
-            pulse,
-            pointer.worldX,
-            pointer.worldY,
-            pointer.active,
-            ptPrev,
-          );
-          evalStreamPoint(
-            spec,
-            Math.min(1, u + 0.015),
-            elapsed,
-            pulse,
-            pointer.worldX,
-            pointer.worldY,
-            pointer.active,
-            ptNext,
-          );
-
-          tang.subVectors(ptNext, ptPrev).normalize();
-          binorm.crossVectors(tang, upRef).normalize();
-          norm.crossVectors(binorm, tang).normalize();
-
-          const taper = (1 - 0.25 * u) * (1 + pulse * 0.12);
-          const rad = spec.radius * taper;
-          const baseIdx = i * ringStride * 3;
-
-          for (let j = 0; j <= RADIAL; j++) {
-            const c = cosTable[j];
-            const s = sinTable[j];
-            vx.copy(binorm).multiplyScalar(c).addScaledVector(norm, s).normalize();
-            const o = baseIdx + j * 3;
-            normArr[o] = vx.x;
-            normArr[o + 1] = vx.y;
-            normArr[o + 2] = vx.z;
-            posArr[o] = ptCurr.x + vx.x * rad;
-            posArr[o + 1] = ptCurr.y + vx.y * rad;
-            posArr[o + 2] = ptCurr.z + vx.z * rad;
-          }
-        }
-        posAttr.needsUpdate = true;
-        normAttr.needsUpdate = true;
-      }
-
-      // Update the 26 gliding 3D pixel nodes
-      const nodeSpeedMul = 1 + pulse * 2.2;
-      for (let i = 0; i < NODE_COUNT; i++) {
-        const n = flowNodes[i];
-        const spec = STREAM_SPECS[n.streamIdx];
-        const u = (n.u0 + elapsed * n.speed * nodeSpeedMul) % 1;
-        evalStreamPoint(spec, u, elapsed, pulse, pointer.worldX, pointer.worldY, pointer.active, nodePos);
-        nodePos.y += n.ySpread;
-        nodePos.z += n.zSpread + 0.08;
-
-        if (pointer.active) {
-          proj.copy(nodePos).add(n.off).applyMatrix4(group.matrixWorld).project(camera);
-          const dx = (proj.x - pointer.x) * aspect;
-          const dy = proj.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          const R = 0.28;
-          if (dist < R) {
-            const f = (1 - dist / R) * 0.16;
-            const inv = dist > 1e-4 ? 1 / dist : 0;
-            n.off.x += dx * inv * f;
-            n.off.y += dy * inv * f;
-            n.off.z += f * 0.35;
-          }
-        }
-        n.off.multiplyScalar(Math.pow(0.9, dt * 60));
-        nodePos.add(n.off);
-
-        const env = smoothstep(0, 0.12, u) * (1 - smoothstep(0.92, 1, u));
-        const sc = n.size * env * (1 + pulse * 0.3);
-        nodeEuler.set(elapsed * n.spinSpeed * 0.5, elapsed * n.spinSpeed, 0);
-        nodeQuat.setFromEuler(nodeEuler);
-        nodeScale.setScalar(sc);
-        nodeMatrix.compose(nodePos, nodeQuat, nodeScale);
-        nodesMesh.setMatrixAt(i, nodeMatrix);
-      }
-      nodesMesh.instanceMatrix.needsUpdate = true;
+      updateParticles(blueMesh, blueParticles, elapsed);
+      updateParticles(orangeStreamMesh, orangeParticles, elapsed);
 
       renderer.render(scene, camera);
 
-      if (!readyFired) {
-        readyFired = true;
+      if (!signaledReady) {
+        signaledReady = true;
         onReady?.();
       }
     };
-    frame();
 
-    const onVisibility = () => {
-      if (!document.hidden) clock.getDelta();
+    const loop = (now: number) => {
+      rafId = requestAnimationFrame(loop);
+      if (!inView && signaledReady) return;
+      renderFrame(now);
     };
-    document.addEventListener("visibilitychange", onVisibility);
+
+    if (prefersReducedMotion) {
+      renderFrame(performance.now());
+    } else {
+      rafId = requestAnimationFrame(loop);
+    }
 
     return () => {
-      running = false;
-      cancelAnimationFrame(raf);
+      disposed = true;
+      if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-      host.removeEventListener("pointermove", onMove);
-      host.removeEventListener("pointerdown", onDown);
-      host.removeEventListener("pointerup", onUp);
-      host.removeEventListener("pointercancel", onUp);
-      host.removeEventListener("pointerleave", onLeave);
+      domEl.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
 
-      stemGeo.dispose();
-      bowlGeo.dispose();
-      capGeo.dispose();
-      highlightGeo.dispose();
-      highlightMat.dispose();
+      pGeo.dispose();
       pMat.dispose();
-      orangeCubeGeo.dispose();
-      orangeCubeMat.dispose();
-      orangeHaloGeo.dispose();
-      orangeHaloMat.dispose();
-      streamObjects.forEach(({ geo, mat }) => {
-        geo.dispose();
-        mat.dispose();
-      });
-      nodeGeo.dispose();
-      nodeMat.dispose();
-      envTexture.dispose();
-      envScene.dispose();
-      pmrem.dispose();
+      orangeGeo.dispose();
+      orangeMat.dispose();
+      glowGeo.dispose();
+      glowMat.dispose();
+      glowTex.dispose();
+      flowGeo.dispose();
+      flowMat.dispose();
+      flowTex.dispose();
+      unitCubeGeo.dispose();
+      bluePixelMat.dispose();
+      ribbonGeos.forEach((g) => g.dispose());
+      ribbonMats.forEach((m) => m.dispose());
       renderer.dispose();
-      if (renderer.domElement.parentNode === host) host.removeChild(renderer.domElement);
+      if (domEl.parentNode === host) {
+        host.removeChild(domEl);
+      }
     };
   }, [onReady]);
 
-  return <div ref={hostRef} className="absolute inset-0 touch-pan-y select-none" aria-hidden="true" />;
+  return (
+    <div
+      ref={hostRef}
+      className="h-full w-full cursor-grab active:cursor-grabbing"
+      aria-label="Interactive 3D Pixelflow sculpture and particle stream"
+    />
+  );
 }

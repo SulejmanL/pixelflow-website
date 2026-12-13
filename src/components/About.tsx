@@ -5,21 +5,21 @@ import { LogoMark } from "./Logo";
 
 export function About() {
   return (
-    <section id="about" className="bg-paper-2 py-20 sm:py-28" aria-labelledby="about-title">
+    <section id="about" className="bg-paper-2 py-16 sm:py-28" aria-labelledby="about-title">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
             <p className="eyebrow mb-5 text-cobalt">About the studio</p>
-            <h2 id="about-title" className="display text-4xl sm:text-6xl">
+            <h2 id="about-title" className="display text-3xl sm:text-6xl">
               About <span className="accent-serif">pixelflow</span>
               <span className="text-orange">.</span>
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted">
+            <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed text-muted">
               We are an independent AI automation, web design and support operations studio. With
               more than seven years inside SaaS support, technical troubleshooting and operations, we
               build the workflows, documentation and websites that make growing teams faster.
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
+            <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted">
               We work directly alongside the people who run your operations — no account managers
               and no bloated hand-offs. We map the bottleneck, ship in small reviewable steps and
               leave your team able to run the system confidently.
@@ -41,7 +41,7 @@ export function About() {
 
         <aside className="lg:col-span-5">
           <Reveal delay={0.1}>
-            <div className="rounded-[1.4rem] border border-rule bg-white p-7 sm:p-8">
+            <div className="rounded-[1.4rem] border border-rule bg-white p-6 sm:p-8">
               <div className="flex items-center gap-4">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-navy">
                   <LogoMark className="h-9 w-9" />

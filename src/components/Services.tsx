@@ -34,7 +34,7 @@ function ServiceSection({ service }: { service: Service }) {
           aria-hidden="true"
         />
       )}
-      <div className="relative z-10 mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-12 lg:gap-16">
+      <div className="relative z-10 mx-auto grid grid-cols-1 max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-28 lg:grid-cols-12 lg:gap-16">
         {/* Left: story */}
         <div className="min-w-0 lg:col-span-5">
           <div className="lg:sticky lg:top-28">
@@ -42,7 +42,7 @@ function ServiceSection({ service }: { service: Service }) {
               <p className={`eyebrow mb-5 ${numColor}`}>Service {service.num} / 05</p>
               <h3
                 id={`${service.anchor}-title`}
-                className="display text-4xl sm:text-5xl"
+                className="display text-3xl sm:text-5xl"
               >
                 {service.title.split(service.accent)[0]}
                 <span className="accent-serif">{service.accent}</span>
@@ -71,7 +71,7 @@ function ServiceSection({ service }: { service: Service }) {
               <a
                 href={BOOK_HREF}
                 {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`btn mt-8 ${t.dark ? "btn-ghost-dark" : "btn-dark"}`}
+                className={`btn mt-6 sm:mt-8 ${t.dark ? "btn-ghost-dark" : "btn-dark"}`}
               >
                 Discuss this service <ArrowUpRight className="h-4 w-4" />
               </a>
@@ -83,7 +83,7 @@ function ServiceSection({ service }: { service: Service }) {
         <div className="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-7">
           {service.subs.map((sub, i) => (
             <Reveal key={sub.title} delay={i * 0.07}>
-              <article className={`${t.card} h-full p-6 sm:p-7`}>
+              <article className={`${t.card} h-full p-5 sm:p-7`}>
                 <p className={`eyebrow mb-4 ${numColor}`}>
                   {service.num}.{i + 1}
                 </p>
@@ -125,11 +125,11 @@ function ServiceSection({ service }: { service: Service }) {
 export function Services() {
   return (
     <div id="services">
-      <section className="bg-paper py-20 sm:py-28" aria-labelledby="services-title">
+      <section className="bg-paper py-16 sm:py-28" aria-labelledby="services-title">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <p className="eyebrow mb-5 text-cobalt">Services</p>
-            <h2 id="services-title" className="display max-w-3xl text-4xl sm:text-6xl">
+            <h2 id="services-title" className="display max-w-3xl text-3xl sm:text-6xl">
               Five services. <span className="accent-serif">One</span> flow
               <span className="text-orange">.</span>
             </h2>
@@ -144,7 +144,7 @@ export function Services() {
               <li key={s.id} className="bg-white">
                 <a
                   href={`#${s.anchor}`}
-                  className="group flex h-full flex-col justify-between gap-8 p-5 transition-colors hover:bg-paper-2"
+                  className="group flex h-full flex-col justify-between gap-5 p-5 transition-colors hover:bg-paper-2 sm:gap-8"
                 >
                   <span className="eyebrow text-cobalt">{s.num}</span>
                   <span className="flex items-end justify-between gap-2 text-lg font-semibold leading-tight tracking-tight">

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { BOOK_EXTERNAL, BOOK_HREF } from "../content";
+import { BOOK_EXTERNAL, BOOK_HREF, EMAIL } from "../content";
 
 const NAV = [
   { label: "Services", href: "#services" },
@@ -23,8 +23,14 @@ export function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
@@ -74,7 +80,10 @@ export function Nav() {
       </div>
 
       {open && (
-        <nav className="border-t border-rule bg-paper px-5 pb-8 pt-4 md:hidden" aria-label="Mobile">
+        <nav
+          className="border-t border-rule bg-paper px-5 pb-8 pt-4 md:hidden"
+          aria-label="Mobile"
+        >
           {NAV.map((item) => (
             <a
               key={item.href}
@@ -85,6 +94,22 @@ export function Nav() {
               {item.label}
             </a>
           ))}
+          <div className="mt-6 flex flex-col gap-3">
+            <a
+              href={BOOK_HREF}
+              {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              onClick={() => setOpen(false)}
+              className="btn btn-primary w-full justify-center"
+            >
+              Book a discovery call <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="text-center font-mono text-xs text-muted hover:text-ink"
+            >
+              {EMAIL}
+            </a>
+          </div>
         </nav>
       )}
     </header>
