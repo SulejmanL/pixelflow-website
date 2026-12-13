@@ -18,50 +18,50 @@ function hash(index: number, salt: number): number {
   return x - Math.floor(x);
 }
 
-/** Builds a sculpted capital P ExtrudeGeometry with cobalt-to-sky vertex gradient. */
+/** Builds a sleek, lighter-blue sculpted capital P ExtrudeGeometry matching the logo proportions. */
 function createCapitalPGeometry(): THREE.ExtrudeGeometry {
   const outer = new THREE.Shape();
-  // Counter-clockwise outer contour centered around the vertical spine + semicircular bowl
-  outer.moveTo(-0.48, -0.44);
-  outer.quadraticCurveTo(-0.48, -0.58, -0.34, -0.58);
-  outer.lineTo(-0.14, -0.58);
-  outer.quadraticCurveTo(0.0, -0.58, 0.0, -0.44);
-  outer.lineTo(0.0, -0.4);
-  outer.lineTo(0.22, -0.4);
-  outer.absarc(0.22, 0.42, 0.82, -Math.PI / 2, Math.PI / 2, false);
-  outer.lineTo(-0.32, 1.24);
-  outer.quadraticCurveTo(-0.48, 1.24, -0.48, 1.08);
+  // Counter-clockwise outer contour with uniform 0.32 stroke thickness
+  outer.moveTo(-0.46, -0.48);
+  outer.quadraticCurveTo(-0.46, -0.6, -0.34, -0.6);
+  outer.lineTo(-0.26, -0.6);
+  outer.quadraticCurveTo(-0.14, -0.6, -0.14, -0.48);
+  outer.lineTo(-0.14, -0.24);
+  outer.lineTo(0.2, -0.24);
+  outer.absarc(0.2, 0.5, 0.74, -Math.PI / 2, Math.PI / 2, false);
+  outer.lineTo(-0.34, 1.24);
+  outer.quadraticCurveTo(-0.46, 1.24, -0.46, 1.12);
   outer.closePath();
 
   const counter = new THREE.Path();
-  // Clockwise inner D-shaped cutout
-  counter.moveTo(0.0, 0.78);
-  counter.lineTo(0.22, 0.78);
-  counter.absarc(0.22, 0.42, 0.36, Math.PI / 2, -Math.PI / 2, true);
-  counter.lineTo(0.0, 0.06);
+  // Clockwise inner D-shaped cutout leaving an open, airy counter
+  counter.moveTo(-0.14, 0.92);
+  counter.lineTo(0.2, 0.92);
+  counter.absarc(0.2, 0.5, 0.42, Math.PI / 2, -Math.PI / 2, true);
+  counter.lineTo(-0.14, 0.08);
   counter.closePath();
   outer.holes.push(counter);
 
   const geo = new THREE.ExtrudeGeometry(outer, {
-    depth: 0.44,
+    depth: 0.3,
     bevelEnabled: true,
-    bevelThickness: 0.085,
-    bevelSize: 0.065,
+    bevelThickness: 0.055,
+    bevelSize: 0.035,
     bevelSegments: 8,
     curveSegments: 48,
   });
 
   // Center extrusion depth on z = 0
-  geo.translate(0, 0, -0.22);
+  geo.translate(0, 0, -0.15);
   geo.computeBoundingBox();
 
   const box = geo.boundingBox!;
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
 
-  const deepCobalt = new THREE.Color(0x0a2bd1);
-  const electricBlue = new THREE.Color(0x1448ff);
-  const skyBlue = new THREE.Color(0x6ca0ff);
+  const deepCobalt = new THREE.Color(0x1e40ef);
+  const electricBlue = new THREE.Color(0x3b82f6);
+  const skyBlue = new THREE.Color(0x8ec5ff);
   const temp = new THREE.Color();
 
   const spanX = Math.max(box.max.x - box.min.x, 0.001);
@@ -135,34 +135,104 @@ function createOrangeGlowTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-/** Creates a crisp offscreen texture for the subtle "flow" wordmark beneath the cubes. */
-function createFlowLabelTexture(maxAnisotropy: number) {
+/** Creates an alpha mask texture for an elongated smoke-shaded "flow" letter. */
+function createLetterTexture(char: string, maxAnisotropy: number) {
   const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 320;
+  canvas.width = 256;
+  canvas.height = 256;
   const ctx = canvas.getContext("2d");
 
   const redraw = () => {
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.font = "600 184px Outfit, 'Plus Jakarta Sans', system-ui, sans-serif";
-    ctx.fillStyle = "#0b1020";
+    ctx.font = "600 182px Outfit, 'Plus Jakarta Sans', system-ui, sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "rgba(255, 255, 255, 0.35)";
+    ctx.shadowBlur = 7;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const ctxWithSpacing = ctx as CanvasRenderingContext2D & { letterSpacing?: string };
-    if ("letterSpacing" in ctxWithSpacing) {
-      ctxWithSpacing.letterSpacing = "-4px";
-    }
-    ctx.fillText("flow", 512, 162);
+    ctx.fillText(char, 128, 134);
   };
 
   redraw();
   const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.colorSpace = THREE.NoColorSpace;
   tex.anisotropy = Math.min(maxAnisotropy, 8);
   tex.needsUpdate = true;
   return { tex, redraw };
 }
+
+const FLOW_SMOKE_VERTEX = `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+const FLOW_SMOKE_FRAGMENT = `
+uniform sampler2D uMap;
+uniform float uTime;
+uniform float uLetterOffset;
+uniform float uEnvelope;
+varying vec2 vUv;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float noise2(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(vec2 p) {
+  float val = 0.0;
+  float amp = 0.52;
+  for (int i = 0; i < 3; i++) {
+    val += amp * noise2(p);
+    p *= 2.05;
+    amp *= 0.5;
+  }
+  return val;
+}
+
+void main() {
+  float mask = texture2D(uMap, vUv).a;
+  if (mask < 0.01) discard;
+
+  vec2 sp = vec2(vUv.x * 2.2 + uLetterOffset * 1.15, vUv.y * 2.2);
+  vec2 warp = vec2(
+    fbm(sp + vec2(uTime * 0.25, -uTime * 0.18)),
+    fbm(sp + vec2(3.7 - uTime * 0.22, uTime * 0.24))
+  );
+  float smoke = fbm(sp + warp * 1.15 - vec2(uTime * 0.32, uTime * 0.16));
+
+  float mixWave = clamp(
+    smoke * 1.1 + 0.38 * sin(uTime * 0.95 + uLetterOffset * 1.2 + vUv.x * 2.2 - vUv.y * 1.2),
+    0.0,
+    1.0
+  );
+
+  vec3 cDeepBlue = vec3(0.12, 0.34, 0.96);
+  vec3 cSkyBlue = vec3(0.24, 0.72, 0.98);
+  vec3 cOrange = vec3(0.976, 0.451, 0.086);
+
+  vec3 col = mix(cDeepBlue, cSkyBlue, smoothstep(0.18, 0.54, mixWave));
+  col = mix(col, cOrange, smoothstep(0.46, 0.80, mixWave));
+
+  float wisp = 0.64 + 0.36 * smoke;
+  gl_FragColor = vec4(col, mask * uEnvelope * wisp * 0.78);
+}
+`;
 
 export default function RibbonScene({ onReady }: { onReady?: () => void }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -227,15 +297,17 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
     const pGeo = createCapitalPGeometry();
     const pMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
-      roughness: 0.18,
-      metalness: 0.06,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.09,
+      emissive: 0x1d4ed8,
+      emissiveIntensity: 0.12,
+      roughness: 0.16,
+      metalness: 0.05,
+      clearcoat: 0.92,
+      clearcoatRoughness: 0.08,
     });
     const pMesh = new THREE.Mesh(pGeo, pMat);
     emblemGroup.add(pMesh);
 
-    const orangeGeo = createBeveledCubeGeometry(0.41, 0.038);
+    const orangeGeo = createBeveledCubeGeometry(0.32, 0.035);
     const orangeMat = new THREE.MeshPhysicalMaterial({
       color: 0xea580c,
       emissive: 0xc2410c,
@@ -246,12 +318,12 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
       clearcoatRoughness: 0.08,
     });
     const orangeCube = new THREE.Mesh(orangeGeo, orangeMat);
-    orangeCube.position.set(-0.24, -0.92, 0);
+    orangeCube.position.set(-0.3, -0.92, 0);
     emblemGroup.add(orangeCube);
 
     // Soft glow plane strictly BEHIND the cube so ACES + additive blend never washes the front face yellow
     const glowTex = createOrangeGlowTexture();
-    const glowGeo = new THREE.PlaneGeometry(1.1, 1.1);
+    const glowGeo = new THREE.PlaneGeometry(0.98, 0.98);
     const glowMat = new THREE.MeshBasicMaterial({
       map: glowTex,
       transparent: true,
@@ -259,29 +331,59 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
       toneMapped: false,
     });
     const glowPlane = new THREE.Mesh(glowGeo, glowMat);
-    glowPlane.position.set(-0.24, -0.92, -0.34);
+    glowPlane.position.set(-0.3, -0.92, -0.34);
     emblemGroup.add(glowPlane);
 
-    // Subtle semi-transparent black "flow" label underneath the floating pixel cubes
-    const { tex: flowTex, redraw: redrawFlow } = createFlowLabelTexture(
-      renderer.capabilities.getMaxAnisotropy(),
-    );
+    // Elongated wave of individual smoky blue/orange "flow" letters beneath the pixel cubes
+    const flowCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.14, -0.84, 0.04),
+      new THREE.Vector3(0.62, -0.98, 0.14),
+      new THREE.Vector3(1.44, -0.78, -0.06),
+      new THREE.Vector3(2.18, -0.96, 0.08),
+      new THREE.Vector3(2.92, -0.82, -0.06),
+    ]);
+    const flowChars = ["f", "l", "o", "w"] as const;
+    const letterOffsets = [-0.155, -0.058, 0.042, 0.168] as const;
+    const wordPhases = [0.54, 1.32] as const;
+    const flowSpan = 1.56;
+    const flowSpeed = 0.082;
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    const letterTextures = flowChars.map((ch) => createLetterTexture(ch, maxAniso));
     document.fonts?.ready.then(() => {
       if (disposed) return;
-      redrawFlow();
-      flowTex.needsUpdate = true;
+      for (const entry of letterTextures) {
+        entry.redraw();
+        entry.tex.needsUpdate = true;
+      }
     });
-    const flowGeo = new THREE.PlaneGeometry(1.65, 0.5156);
-    const flowMat = new THREE.MeshBasicMaterial({
-      map: flowTex,
-      transparent: true,
-      opacity: 0.38,
-      depthWrite: false,
-      toneMapped: false,
-    });
-    const flowPlane = new THREE.Mesh(flowGeo, flowMat);
-    flowPlane.position.set(1.22, -0.88, -0.04);
-    rootGroup.add(flowPlane);
+    const letterGeo = new THREE.PlaneGeometry(0.54, 0.44);
+    const flowLetterItems: Array<{
+      wordIdx: number;
+      letterIdx: number;
+      mat: THREE.ShaderMaterial;
+      mesh: THREE.Mesh;
+    }> = [];
+    for (let wordIdx = 0; wordIdx < wordPhases.length; wordIdx++) {
+      for (let letterIdx = 0; letterIdx < flowChars.length; letterIdx++) {
+        const mat = new THREE.ShaderMaterial({
+          vertexShader: FLOW_SMOKE_VERTEX,
+          fragmentShader: FLOW_SMOKE_FRAGMENT,
+          uniforms: {
+            uMap: { value: letterTextures[letterIdx].tex },
+            uTime: { value: 0 },
+            uLetterOffset: { value: letterIdx * 0.85 },
+            uEnvelope: { value: 1 },
+          },
+          transparent: true,
+          depthWrite: false,
+          toneMapped: false,
+          side: THREE.DoubleSide,
+        });
+        const mesh = new THREE.Mesh(letterGeo, mat);
+        rootGroup.add(mesh);
+        flowLetterItems.push({ wordIdx, letterIdx, mat, mesh });
+      }
+    }
 
     // 3 Silky translucent S-wave ribbon curves peeling rightward off the P bowl
     const streamCurves = [
@@ -335,9 +437,9 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
       rootGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
     });
 
-    // High-density dual InstancedMesh pixel river (blue/cyan + matching true orange)
-    const blueCount = isMobile ? 84 : 132;
-    const orangeCount = isMobile ? 22 : 36;
+    // Balanced airy dual InstancedMesh pixel river (blue/cyan + matching true orange)
+    const blueCount = isMobile ? 36 : 56;
+    const orangeCount = isMobile ? 10 : 16;
 
     const unitCubeGeo = createBeveledCubeGeometry(1, 0.14);
     const bluePixelMat = new THREE.MeshPhysicalMaterial({
@@ -355,9 +457,9 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
     rootGroup.add(orangeStreamMesh);
 
     const bluePalette = [
-      new THREE.Color(0x0a2bd1),
-      new THREE.Color(0x1448ff),
+      new THREE.Color(0x1e40ef),
       new THREE.Color(0x2563eb),
+      new THREE.Color(0x3b82f6),
       new THREE.Color(0x60a5fa),
       new THREE.Color(0x38bdf8),
     ];
@@ -374,7 +476,7 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
           speed: 0.065 + hash(s, 2) * 0.055,
           radialAngle: hash(s, 3) * Math.PI * 2,
           radialRadius: 0.04 + hash(s, 4) * 0.2,
-          baseScale: 0.044 + hash(s, 5) * 0.078,
+          baseScale: 0.042 + hash(s, 5) * 0.068,
           rotSpeed: [
             (hash(s, 6) - 0.5) * 1.4,
             (hash(s, 7) - 0.5) * 1.6,
@@ -401,13 +503,13 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
       camera.fov = fov;
       const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(fov / 2));
 
-      // Sculpture spans roughly x in [-1.85, +2.75] (center +0.42, half-width ~2.55) and y in [-1.35, +1.35]
-      const zForWidth = 2.6 / (tanHalfFov * aspect);
+      // Sculpture + elongated flow span roughly x in [-1.85, +2.92]
+      const zForWidth = 2.68 / (tanHalfFov * aspect);
       const zForHeight = 1.68 / tanHalfFov;
       const camZ = Math.max(zForWidth, zForHeight);
 
-      camera.position.set(0.42, 0.04, camZ);
-      camera.lookAt(0.42, 0.04, 0);
+      camera.position.set(0.5, 0.04, camZ);
+      camera.lookAt(0.5, 0.04, 0);
       rootGroup.position.set(0, 0, 0);
       rootGroup.scale.setScalar(1);
       camera.updateProjectionMatrix();
@@ -544,7 +646,36 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
       orangeCube.rotation.y = Math.sin(elapsed * 0.9) * 0.12;
       orangeCube.rotation.x = Math.cos(elapsed * 0.75) * 0.06;
       glowPlane.position.y = orangeCube.position.y;
-      flowPlane.position.y = -0.88 + Math.sin(elapsed * 1.1 + 0.5) * 0.022;
+
+      for (const item of flowLetterItems) {
+        const uWord =
+          ((((wordPhases[item.wordIdx] + elapsed * flowSpeed) % flowSpan) + flowSpan) % flowSpan) -
+          0.24;
+        const u = uWord + letterOffsets[item.letterIdx];
+        if (u <= 0.001 || u >= 0.999) {
+          item.mesh.visible = false;
+          continue;
+        }
+        item.mesh.visible = true;
+        flowCurve.getPointAt(u, pt);
+        flowCurve.getTangentAt(u, tangent);
+        pt.y += Math.sin(elapsed * 2.0 + item.letterIdx * 0.85 + item.wordIdx * 2.4) * 0.028;
+        pt.z += Math.cos(elapsed * 1.6 + item.letterIdx * 0.75) * 0.035;
+
+        const fadeIn = THREE.MathUtils.smoothstep(u, 0, 0.15);
+        const fadeOut = 1 - THREE.MathUtils.smoothstep(u, 0.8, 1);
+        const env = fadeIn * fadeOut;
+
+        item.mesh.position.copy(pt);
+        item.mesh.scale.setScalar(0.55 + 0.45 * env);
+        item.mesh.rotation.set(
+          Math.cos(elapsed * 1.15 + item.letterIdx * 0.7) * 0.14,
+          Math.sin(elapsed * 1.35 + item.letterIdx * 0.9) * 0.24,
+          Math.atan2(tangent.y, tangent.x) * 0.45,
+        );
+        item.mat.uniforms.uTime.value = elapsed;
+        item.mat.uniforms.uEnvelope.value = env;
+      }
 
       updateParticles(blueMesh, blueParticles, elapsed);
       updateParticles(orangeStreamMesh, orangeParticles, elapsed);
@@ -585,9 +716,9 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
       glowGeo.dispose();
       glowMat.dispose();
       glowTex.dispose();
-      flowGeo.dispose();
-      flowMat.dispose();
-      flowTex.dispose();
+      letterGeo.dispose();
+      for (const entry of letterTextures) entry.tex.dispose();
+      for (const item of flowLetterItems) item.mat.dispose();
       unitCubeGeo.dispose();
       bluePixelMat.dispose();
       ribbonGeos.forEach((g) => g.dispose());

@@ -26,22 +26,27 @@ function RibbonFallback({ hidden }: { hidden: boolean }) {
     >
       <defs>
         <linearGradient id="fb-rib" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0a2bd1" />
-          <stop offset="0.6" stopColor="#1448ff" />
-          <stop offset="1" stopColor="#9db9ff" />
+          <stop offset="0" stopColor="#1e40ef" />
+          <stop offset="0.6" stopColor="#3b82f6" />
+          <stop offset="1" stopColor="#8ec5ff" />
+        </linearGradient>
+        <linearGradient id="fb-flow" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#3b82f6" />
+          <stop offset="0.55" stopColor="#38bdf8" />
+          <stop offset="1" stopColor="#f97316" />
         </linearGradient>
       </defs>
       {/* Capital P emblem + flowing wave streams fallback */}
-      <rect x="74" y="96" width="44" height="172" rx="22" fill="url(#fb-rib)" />
+      <rect x="78" y="98" width="34" height="170" rx="17" fill="url(#fb-rib)" />
       <path
-        d="M 96 118 H 164 A 49 49 0 0 1 164 216 H 116"
+        d="M 95 115 H 164 A 49 49 0 0 1 164 213 H 112"
         fill="none"
         stroke="url(#fb-rib)"
-        strokeWidth="44"
+        strokeWidth="34"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <rect x="74" y="284" width="44" height="44" rx="11" fill="#f97316" />
+      <rect x="78" y="284" width="34" height="34" rx="9" fill="#f97316" />
       <path
         d="M 218 168 C 310 135, 395 215, 575 152"
         fill="none"
@@ -67,15 +72,15 @@ function RibbonFallback({ hidden }: { hidden: boolean }) {
         opacity="0.75"
       />
       <text
-        x="370"
+        x="375"
         y="314"
         textAnchor="middle"
-        fill="#0b1020"
-        fillOpacity="0.36"
+        fill="url(#fb-flow)"
+        fillOpacity="0.6"
         fontFamily="Outfit, Plus Jakarta Sans, sans-serif"
         fontWeight="600"
         fontSize="44"
-        letterSpacing="-1.2"
+        letterSpacing="2"
       >
         flow
       </text>
