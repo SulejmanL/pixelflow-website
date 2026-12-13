@@ -1,30 +1,16 @@
-# Pixelflow Redesign: Futuristic Foundation 🚀
+# Pixelflow Redesign (`pixelflow.cloud`)
 
-This document preserves the initial high-fidelity state of the Pixelflow redesign as of March 28, 2026.
+## Overview
+Complete ground-up rebuild of `pixelflow.cloud` combining editorial light/dark Swiss-grid clarity (inspired by `doyoueven.ai`) with obsidian/orange highlights from Sulejman Lekovic's portfolio (`sulejmanlekovic.netlify.app`), centered around the **"Ribbon of Pixels"** brand identity.
 
-## 🏁 Current State
-- **Status**: **Phase 1 Complete**. Core futuristic aesthetic and interactive elements implemented.
-- **Local Dev Server**: `http://localhost:5174/` (initialized with Vite).
-- **Design Standard**: Custom "Digital Neural Network" aesthetic using electric blue, deep purple, and neon orange glows.
+## Visual & Brand Identity
+- **Logo**: Custom P-Wave SVG mark (`src/components/Logo.tsx`, `public/favicon.svg`) pairing a cobalt-blue ribbon-loop `"p"` with an orange pixel node and lowercase `pixelflow` wordmark.
+- **Palette**: Off-white `#f8f9fb` (`paper`), cool tint `#eef1f8` (`paper-2`), obsidian `#050810`, deep navy `#0b1122`, cobalt `#1448ff`, periwinkle `#92b6ff`, and orange `#f97316`.
+- **Typography**: `Inter` + italic `Instrument Serif` display accent + `JetBrains Mono` uppercase eyebrows.
 
-## ✨ Implemented Features
-1. **Neural Background**: A performant Canvas-based particle network with glowing connections that flow dynamically.
-2. **Glowing Wave UI**: Animated SVG wave paths that recreate the "Flow" identity from the brand images.
-3. **High-Fidelity Glassmorphism**: Custom `GlassCard` component with dynamic hover-glow tracing and backdrop blurs.
-4. **Tailwind v4 Integration**: Full setup with custom theme tokens for surface, primary, and experimental accent colors.
-
-## 🛠️ Tech Stack
-- **Framework**: React 19 + TypeScript
-- **Styling**: Tailwind CSS v4 (Alpha/Vite Integration)
-- **Animations**: Framer Motion
-- **Icons**: Lucide React (Performance-optimized imports)
-
----
-
-## 📅 Next Steps for Resume
-- **[ ] Content Audit**: Refine the 'About' and 'Services' copy based on final client requirements.
-- **[ ] Asset Integration**: Replace placeholder logo with the official high-resolution Pixelflow SVG.
-- **[ ] Hostinger Deployment**: Prepare the `dist/` bundle for manual or MCP-driven deployment to the live domain.
-
----
-*Work saved and archived. Ready for the next high-fidelity iteration.*
+## Architecture & Sections
+- **Interactive 3D Hero (`src/components/Hero.tsx`, `src/components/RibbonScene.tsx`)**: Lazy-loaded Three.js scene with parallel-transport rounded-edge cobalt ribbon, glowing surface trace lines, voxel pixel stream dissolving into the ribbon, and 3D orange data packets. Supports drag-to-orbit, pointer pixel repulsion, click-to-pulse, and an SVG fallback.
+- **5 Service Sections (`src/components/Services.tsx`, `src/content.ts`)**: Alternating light/tint/dark/navy sections, each with 4 dedicated subsections (`01` AI Automations, `02` Web Design, `03` Knowledge Base Systems, `04` CS Operations, `05` Foundational SEO).
+- **Work & Proof (`src/components/Work.tsx`)**: Filterable case studies (Knowledge Base migration & auto-update Slack bot, AI support chatbot, Slack bot automations, reporting/operations dashboards) plus LinkedIn recommendations.
+- **About & Founder (`src/components/About.tsx`)**: `Sulejman + Pixelflow` positioning, 4-step workflow (`Map`, `Build`, `Verify`, `Hand over`), certifications, and external links.
+- **Contact & SEO (`src/components/Contact.tsx`, `index.html`, `netlify.toml`)**: Netlify Forms integration (`hello@pixelflow.cloud`), Calendly-ready `CALENDLY_URL` slot in `src/content.ts`, canonical/OG meta tags, `ProfessionalService` JSON-LD, `robots.txt`, and `sitemap.xml`.

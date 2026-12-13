@@ -1,91 +1,97 @@
-import { motion } from "framer-motion";
+import { useId } from "react";
 
-export const Logo = ({ className = "w-10 h-10" }: { className?: string }) => {
+type LogoMarkProps = { className?: string };
+
+/** P-Wave mark: a cobalt "p" whose bowl is a flowing ribbon, plus one orange pixel. */
+export function LogoMark({ className = "h-8 w-8" }: LogoMarkProps) {
+  const uid = useId().replace(/:/g, "");
+  const grad = `pf-grad-${uid}`;
+  const gloss = `pf-gloss-${uid}`;
+
   return (
-    <div className={`relative group ${className}`}>
-      {/* Background Glow */}
-      <div className="absolute -inset-3 bg-gradient-to-tr from-primary via-secondary to-accent rounded-full blur-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-700"></div>
-      
-      {/* The Hexagonal Cyber-Logo */}
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id={grad} x1="8" y1="6" x2="34" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#0a2bd1" />
+          <stop offset="0.55" stopColor="#1448ff" />
+          <stop offset="1" stopColor="#7fa6ff" />
+        </linearGradient>
+        <linearGradient id={gloss} x1="14" y1="9" x2="30" y2="27" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {/* stem */}
+      <rect x="8" y="6" width="6.4" height="22" rx="3.2" fill={`url(#${grad})`} />
+      {/* flowing ribbon bowl */}
+      <path
+        d="M11.5 9.4 H21 a6.6 6.6 0 0 1 0 13.2 H14"
+        stroke={`url(#${grad})`}
+        strokeWidth="6.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* ribbon highlight */}
+      <path
+        d="M16 9.4 H21 a6.6 6.6 0 0 1 5.4 2.8"
+        stroke={`url(#${gloss})`}
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      {/* orange pixel */}
+      <rect x="8" y="30.4" width="6.4" height="6.4" rx="1.6" fill="#f97316" />
+    </svg>
+  );
+}
+
+/** Integrated [p]ixelflow wordmark where the P-Wave emblem replaces the initial letter "p". */
+export function Logo({ className = "", dark = false }: { className?: string; dark?: boolean }) {
+  const uid = useId().replace(/:/g, "");
+  const grad = `pf-word-grad-${uid}`;
+  const gloss = `pf-word-gloss-${uid}`;
+
+  return (
+    <span
+      aria-label="pixelflow"
+      className={`inline-block whitespace-nowrap font-brand text-[1.48rem] font-semibold leading-none tracking-[-0.03em] select-none ${
+        dark ? "text-white" : "text-ink"
+      } ${className}`}
+    >
       <svg
-        viewBox="0 0 100 100"
+        viewBox="0 0 575 780"
         fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="relative z-10 w-full h-full drop-shadow-[0_0_15px_rgba(30,144,255,0.5)]"
+        aria-hidden="true"
+        className="inline-block"
+        style={{ height: "0.78em", width: "auto", verticalAlign: "-0.22em", marginRight: "0.008em" }}
       >
-        {/* Outer Hexagon Frame (Fragmented) */}
-        <motion.path
-          d="M50 5L89 27.5V72.5L50 95L11 72.5V27.5L50 5"
-          stroke="url(#outer-hex-grad)"
-          strokeWidth="1.5"
-          strokeDasharray="4 2"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.3 }}
-          transition={{ duration: 3, ease: "linear", repeat: Infinity }}
-        />
-        
-        {/* The Geometric 'P/E' Hybrid Icon */}
-        {/* Top bar with sharp corner */}
-        <motion.path
-          d="M32 30H72L65 42H35L32 30Z"
-          fill="url(#segment-cyan)"
-          className="drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        />
-        
-        {/* Main Vertical Spine and Curve */}
-        <motion.path
-          d="M32 30V65L50 78V52L68 42V30H32Z"
-          fill="url(#segment-purple)"
-          className="drop-shadow-[0_0_10px_rgba(139,92,246,0.6)]"
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3, duration: 1, ease: "circOut" }}
-        />
-
-        {/* Bottom Stabilizer */}
-        <motion.path
-          d="M32 65H52L45 78H25L32 65Z"
-          fill="url(#segment-accent)"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8, ease: "backOut" }}
-        />
-
-        {/* Floating Neural Core */}
-        <motion.circle
-          cx="50" cy="50" r="2"
-          fill="#fff"
-          className="shadow-[0_0_15px_#fff]"
-          animate={{ 
-            scale: [1, 1.5, 1],
-            opacity: [0.5, 1, 0.5] 
-          }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
-        
         <defs>
-          <linearGradient id="outer-hex-grad" x1="50" y1="5" x2="50" y2="95" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#22d3ee" />
-            <stop offset="0.5" stopColor="#8b5cf6" />
-            <stop offset="1" stopColor="#f43f5e" />
+          <linearGradient id={grad} x1="20" y1="40" x2="510" y2="560" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#0a2bd1" />
+            <stop offset="0.55" stopColor="#1448ff" />
+            <stop offset="1" stopColor="#7fa6ff" />
           </linearGradient>
-          <linearGradient id="segment-cyan" x1="32" y1="30" x2="72" y2="42" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#22d3ee" />
-            <stop offset="1" stopColor="#0891b2" />
-          </linearGradient>
-          <linearGradient id="segment-purple" x1="32" y1="30" x2="68" y2="78" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#8b5cf6" />
-            <stop offset="1" stopColor="#6366f1" />
-          </linearGradient>
-          <linearGradient id="segment-accent" x1="25" y1="65" x2="52" y2="78" gradientUnits="userSpaceOnUse">
-             <stop stopColor="#6366f1" />
-             <stop offset="1" stopColor="#f43f5e" />
+          <linearGradient id={gloss} x1="212" y1="96" x2="464" y2="210" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
         </defs>
+        <rect x="20" y="40" width="112" height="572" rx="56" fill={`url(#${grad})`} />
+        <path
+          d="M 76 168 C 76 112, 162 96, 294 96 A 204 204 0 0 1 294 504 H 196"
+          stroke={`url(#${grad})`}
+          strokeWidth="112"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M 212 96 H 294 A 204 204 0 0 1 464 188"
+          stroke={`url(#${gloss})`}
+          strokeWidth="32"
+          strokeLinecap="round"
+        />
+        <rect x="20" y="654" width="112" height="112" rx="28" fill="#f97316" />
       </svg>
-    </div>
+      <span aria-hidden="true">ixelflow</span>
+    </span>
   );
-};
+}

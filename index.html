@@ -4,10 +4,71 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pixelflow | AI Automations & Web Design Agency Serbia</title>
-    <meta name="description" content="Pixelflow is a premium digital agency in Serbia specializing in AI business automations and high-fidelity web design." />
+    <meta name="theme-color" content="#f8f9fb" />
+
+    <title>Pixelflow | AI Automation, Web Design, Knowledge Base &amp; CS Operations</title>
+    <meta
+      name="description"
+      content="Pixelflow is an AI automation, web design, knowledge base, customer support operations and foundational SEO studio for SaaS teams and growing businesses."
+    />
+    <link rel="canonical" href="https://pixelflow.cloud/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="pixelflow" />
+    <meta property="og:title" content="pixelflow | From manual to flowing" />
+    <meta
+      property="og:description"
+      content="AI workflows, fast websites, knowledge bases, support operations and foundational SEO that scale with you."
+    />
+    <meta property="og:url" content="https://pixelflow.cloud/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "pixelflow",
+        "url": "https://pixelflow.cloud/",
+        "email": "hello@pixelflow.cloud",
+        "description": "AI automation, web design, knowledge base systems, customer support operations and foundational SEO.",
+        "founder": {
+          "@type": "Person",
+          "name": "Sulejman Lekovic",
+          "sameAs": [
+            "https://www.linkedin.com/in/ai-automation-and-support-operations-specialist/",
+            "https://github.com/SulejmanL",
+            "https://sulejmanlekovic.netlify.app/"
+          ]
+        },
+        "areaServed": "Worldwide",
+        "serviceType": [
+          "AI automation",
+          "Web design",
+          "Knowledge base systems",
+          "Customer support operations",
+          "Technical SEO"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <!-- Static copy of the contact form so Netlify Forms can detect it at build time -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="company" />
+      <input type="text" name="service" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

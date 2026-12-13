@@ -1,0 +1,155 @@
+import { useState, type FormEvent } from "react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { BOOK_EXTERNAL, BOOK_HREF, CALENDLY_URL, EMAIL, SERVICES } from "../content";
+import { Reveal } from "./Reveal";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
+export function Contact() {
+  const [status, setStatus] = useState<Status>("idle");
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (data.get("bot-field")) return;
+
+    setStatus("sending");
+    try {
+      const body = new URLSearchParams();
+      data.forEach((v, k) => {
+        if (typeof v === "string") body.append(k, v);
+      });
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const field =
+    "w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3.5 text-[0.95rem] text-white placeholder:text-slate-500 outline-none transition focus:border-cobalt focus:bg-black/60";
+
+  return (
+    <section id="contact" className="on-dark relative overflow-hidden bg-obsidian text-white" aria-labelledby="contact-title">
+      <div className="grid-bg-dark absolute inset-0" aria-hidden="true" />
+      <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-cobalt/20 blur-[120px]" aria-hidden="true" />
+
+      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-6">
+          <Reveal>
+            <p className="eyebrow mb-5 text-periwinkle">Free 30-minute discovery call</p>
+            <h2 id="contact-title" className="display text-5xl sm:text-7xl lg:text-8xl">
+              Let&rsquo;s <span className="accent-serif">talk</span>
+              <span className="text-orange">.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-400">
+              Tell us what is slowing your team down, or what you want to launch. We reply within
+              one business day.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href={BOOK_HREF}
+                {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="btn btn-primary"
+              >
+                {CALENDLY_URL ? "Book a discovery call" : "Send a message"} <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a href={`mailto:${EMAIL}`} className="btn btn-ghost-dark">
+                <Mail className="h-4 w-4" /> {EMAIL}
+              </a>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="min-w-0 lg:col-span-6">
+          <Reveal delay={0.1}>
+            <form
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              onSubmit={onSubmit}
+              className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur sm:p-8"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden>
+                <label>
+                  Do not fill this out: <input name="bot-field" />
+                </label>
+              </p>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block">
+                  <span className="sr-only">Your name</span>
+                  <input className={field} type="text" name="name" placeholder="Your name" required autoComplete="name" />
+                </label>
+                <label className="block">
+                  <span className="sr-only">Work email</span>
+                  <input className={field} type="email" name="email" placeholder="Work email" required autoComplete="email" />
+                </label>
+              </div>
+
+              <label className="block">
+                <span className="sr-only">Company</span>
+                <input className={field} type="text" name="company" placeholder="Company (optional)" autoComplete="organization" />
+              </label>
+
+              <label className="block">
+                <span className="sr-only">What do you need?</span>
+                <select className={field} name="service" defaultValue="">
+                  <option value="" disabled>
+                    What do you need?
+                  </option>
+                  {SERVICES.map((s) => (
+                    <option key={s.id} value={s.title} className="text-black">
+                      {s.title}
+                    </option>
+                  ))}
+                  <option value="Not sure yet" className="text-black">
+                    Not sure yet
+                  </option>
+                </select>
+              </label>
+
+              <label className="block">
+                <span className="sr-only">Message</span>
+                <textarea className={field} name="message" rows={4} placeholder="A few lines about your project or problem" required />
+              </label>
+
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="btn btn-primary w-full justify-center disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {status === "sending" ? "Sending..." : "Send message"} <ArrowUpRight className="h-4 w-4" />
+              </button>
+
+              {status === "sent" && (
+                <p role="status" className="text-center text-sm text-emerald-400">
+                  Thanks! Your message is on its way. We will reply within one business day.
+                </p>
+              )}
+              {status === "error" && (
+                <p role="alert" className="text-center text-sm text-rose-400">
+                  Something went wrong. Please email us at{" "}
+                  <a className="underline" href={`mailto:${EMAIL}`}>
+                    {EMAIL}
+                  </a>
+                  .
+                </p>
+              )}
+            </form>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
