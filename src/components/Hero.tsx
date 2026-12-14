@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, BookOpenText, Headset, LayoutTemplate, SearchCheck, Workflow } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { BOOK_EXTERNAL, BOOK_HREF, SERVICES } from "../content";
@@ -91,7 +91,15 @@ function RibbonFallback({ hidden }: { hidden: boolean }) {
 export function Hero() {
   const reduce = useReducedMotion();
   const [ready, setReady] = useState(false);
+  const [mountScene, setMountScene] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
+
+  // Defer heavy Three.js chunk & WebGL init until after first paint so mobile loads instantly.
+  useEffect(() => {
+    const delay = window.innerWidth < 768 ? 140 : 40;
+    const t = window.setTimeout(() => setMountScene(true), delay);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const fade = (delay: number) =>
     reduce
@@ -149,13 +157,15 @@ export function Hero() {
 
         {/* Interactive scene */}
         <motion.div
-          {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 1.2, delay: 0.2 } })}
+          {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.7, delay: 0.1 } })}
           className="relative -mx-5 min-w-0 h-[21rem] sm:mx-0 sm:h-[32rem] lg:col-span-7 lg:-mr-10 lg:h-[40rem]"
         >
           <RibbonFallback hidden={ready} />
-          <Suspense fallback={null}>
-            <RibbonScene onReady={onReady} />
-          </Suspense>
+          {mountScene && (
+            <Suspense fallback={null}>
+              <RibbonScene onReady={onReady} />
+            </Suspense>
+          )}
         </motion.div>
       </div>
 

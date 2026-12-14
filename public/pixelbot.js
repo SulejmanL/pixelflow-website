@@ -5,7 +5,7 @@
   const STORE_KEY = 'pixelflow_chat_v1';
   const WELCOME = "Hey there! 👋 I'm Flo from Pixelflow.\n\nAsk me anything about our services, process, or how we can help your team.";
   const EMOJIS = ['😊', '👋', '👍', '🙌', '🚀', '💡', '✨', '🤔', '🙏', '🔥', '💬', '📅'];
-  const AVATAR = new URL('pixelbot-avatar.png', document.currentScript.src).href;
+  const AVATAR = new URL('pixelbot-avatar.jpg', document.currentScript.src).href;
 
   const root = document.createElement('div');
   document.body.appendChild(root);
@@ -14,8 +14,9 @@
 <style>
   * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
-  .bubble { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 60px; height: 60px; border: 0; padding: 0; background: none; cursor: pointer; z-index: 2147483647; border-radius: 18px; box-shadow: 0 10px 28px rgba(20,72,255,.32); transition: transform .18s ease, box-shadow .18s ease; }
-  .bubble:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 32px rgba(20,72,255,.38); }
+  .bubble { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 60px; height: 60px; border: 0; padding: 0; background: none; cursor: pointer; z-index: 2147483647; border-radius: 18px; box-shadow: 0 10px 28px rgba(20,72,255,.32); opacity: 0; transform: translateY(10px) scale(.92); pointer-events: none; transition: opacity .28s ease, transform .28s ease, box-shadow .18s ease; }
+  .bubble.ready { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .bubble.ready:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 32px rgba(20,72,255,.38); }
   .bubble:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #1448ff; outline-offset: 2px; }
   .bubble img { width: 100%; height: 100%; display: block; border-radius: 18px; object-fit: cover; }
   .dot { position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; border-radius: 50%; background: #f97316; border: 2px solid #f8f9fb; }
@@ -69,7 +70,7 @@
 </style>
 <div class="box" hidden role="dialog" aria-modal="true" aria-label="Pixelflow assistant">
   <header>
-    <img src="${AVATAR}" alt="">
+    <img src="${AVATAR}" alt="" loading="lazy" decoding="async">
     <div class="t"><strong>Flo</strong><small>Online · Pixelflow assistant</small></div>
     <button class="hbtn" data-a="reset" title="New conversation" aria-label="Reset conversation">&#8634;</button>
     <button class="hbtn x" data-a="close" aria-label="Close chat">&times;</button>
@@ -93,7 +94,7 @@
     <div class="note">AI assistant. Messages are processed by Google's AI and may be used to improve it. Please do not share sensitive information.</div>
   </div>
 </div>
-<button class="bubble" aria-label="Open chat"><img src="${AVATAR}" alt=""><span class="dot"></span></button>`;
+<button class="bubble" aria-label="Open chat"><img src="${AVATAR}" alt="" loading="lazy" decoding="async"><span class="dot"></span></button>`;
 
   const $ = (s) => d.querySelector(s);
   const f = (n) => d.querySelector(`[data-f="${n}"]`);
@@ -253,6 +254,25 @@
       box.style.top = '';
     }
   };
+
+  const revealBubble = () => {
+    const appRoot = document.getElementById('root');
+    if (appRoot && appRoot.childElementCount > 0) {
+      requestAnimationFrame(() => $('.bubble').classList.add('ready'));
+      return true;
+    }
+    return false;
+  };
+  if (!revealBubble()) {
+    const onLoad = () => {
+      if (!revealBubble()) setTimeout(() => $('.bubble').classList.add('ready'), 250);
+    };
+    if (document.readyState === 'complete') onLoad();
+    else window.addEventListener('load', onLoad, { once: true });
+  }
+  const hideOnUnload = () => { root.style.display = 'none'; };
+  window.addEventListener('beforeunload', hideOnUnload);
+  window.addEventListener('pagehide', hideOnUnload);
 
   $('.bubble').onclick = () => toggle(true);
   f('q').onkeydown = (e) => { if (e.key === 'Enter') ask(); };

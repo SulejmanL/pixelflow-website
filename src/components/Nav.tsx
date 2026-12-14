@@ -43,8 +43,13 @@ export function Nav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8">
-        <a href="#top" aria-label="pixelflow home" onClick={() => setOpen(false)}>
-          <Logo />
+        <a
+          href="#top"
+          aria-label="pixelflow home"
+          onClick={() => setOpen(false)}
+          className="group inline-flex items-center"
+        >
+          <Logo className="text-[1.45rem] sm:text-[1.65rem] transition-transform duration-200 group-hover:scale-[1.02]" />
         </a>
 
         <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">

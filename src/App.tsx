@@ -1,10 +1,15 @@
+import { lazy, Suspense } from "react";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
 import { Services } from "./components/Services";
-import { AudienceStrip, Work } from "./components/Work";
-import { About } from "./components/About";
-import { Contact } from "./components/Contact";
-import { Footer } from "./components/Footer";
+
+const AudienceStrip = lazy(() =>
+  import("./components/Work").then((m) => ({ default: m.AudienceStrip })),
+);
+const Work = lazy(() => import("./components/Work").then((m) => ({ default: m.Work })));
+const About = lazy(() => import("./components/About").then((m) => ({ default: m.About })));
+const Contact = lazy(() => import("./components/Contact").then((m) => ({ default: m.Contact })));
+const Footer = lazy(() => import("./components/Footer").then((m) => ({ default: m.Footer })));
 
 export default function App() {
   return (
@@ -18,13 +23,19 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <AudienceStrip />
+        <Suspense fallback={null}>
+          <AudienceStrip />
+        </Suspense>
         <Services />
-        <Work />
-        <About />
-        <Contact />
+        <Suspense fallback={null}>
+          <Work />
+          <About />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </>
   );
 }

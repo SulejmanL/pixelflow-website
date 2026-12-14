@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, SERVICES, type Service } from "../content";
 import { EvervaultSection } from "./EvervaultBackground";
-import { KbDemoModal } from "./KbDemoModal";
 import { Reveal } from "./Reveal";
+
+const KbDemoModal = lazy(() =>
+  import("./KbDemoModal").then((m) => ({ default: m.KbDemoModal })),
+);
 
 const THEME = {
   light: { wrap: "bg-paper text-ink", dark: false, muted: "text-muted", card: "card-light", chip: "border-rule bg-white text-ink/80" },
@@ -192,7 +195,11 @@ export function Services() {
         />
       ))}
 
-      <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
+      {kbDemoOpen && (
+        <Suspense fallback={null}>
+          <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

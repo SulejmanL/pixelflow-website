@@ -5,7 +5,22 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
-    // three.js is lazy-loaded (see Hero.tsx), so its chunk never blocks first paint.
+    // Split long-lived vendor bundles so reloads reuse browser cache instead of re-fetching app code.
     chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('three')) return 'vendor-three'
+          if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils')) {
+            return 'vendor-motion'
+          }
+          if (id.includes('lucide-react')) return 'vendor-icons'
+          if (id.includes('react-dom') || id.includes('/react/') || id.includes('\\react\\')) {
+            return 'vendor-react'
+          }
+        },
+      },
+    },
   },
 })

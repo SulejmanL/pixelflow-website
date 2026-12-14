@@ -19,7 +19,7 @@ function hash(index: number, salt: number): number {
 }
 
 /** Builds a sleek, lighter-blue sculpted capital P ExtrudeGeometry matching the logo proportions. */
-function createCapitalPGeometry(): THREE.ExtrudeGeometry {
+function createCapitalPGeometry(isMobile: boolean): THREE.ExtrudeGeometry {
   const outer = new THREE.Shape();
   // Counter-clockwise outer contour with uniform 0.32 stroke thickness
   outer.moveTo(-0.46, -0.48);
@@ -47,8 +47,8 @@ function createCapitalPGeometry(): THREE.ExtrudeGeometry {
     bevelEnabled: true,
     bevelThickness: 0.055,
     bevelSize: 0.035,
-    bevelSegments: 8,
-    curveSegments: 48,
+    bevelSegments: isMobile ? 5 : 7,
+    curveSegments: isMobile ? 28 : 44,
   });
 
   // Center extrusion depth on z = 0
@@ -248,9 +248,9 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
       alpha: true,
-      powerPreference: "high-performance",
+      powerPreference: isMobile ? "default" : "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
@@ -294,7 +294,7 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
     emblemGroup.position.set(-1.15, -0.04, 0.08);
     rootGroup.add(emblemGroup);
 
-    const pGeo = createCapitalPGeometry();
+    const pGeo = createCapitalPGeometry(isMobile);
     const pMat = new THREE.MeshPhysicalMaterial({
       vertexColors: true,
       emissive: 0x1d4ed8,
@@ -420,7 +420,13 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
 
     streamCurves.forEach((curve, idx) => {
       const cfg = ribbonConfigs[idx];
-      const tubeGeo = new THREE.TubeGeometry(curve, 96, cfg.radius, 14, false);
+      const tubeGeo = new THREE.TubeGeometry(
+        curve,
+        isMobile ? 52 : 84,
+        cfg.radius,
+        isMobile ? 10 : 14,
+        false,
+      );
       const tubeMat = new THREE.MeshPhysicalMaterial({
         color: cfg.color,
         emissive: cfg.emissive,
@@ -694,6 +700,14 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
       renderFrame(now);
     };
 
+    const onPageHide = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    window.addEventListener("pagehide", onPageHide);
+
     if (prefersReducedMotion) {
       renderFrame(performance.now());
     } else {
@@ -702,6 +716,7 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
 
     return () => {
       disposed = true;
+      window.removeEventListener("pagehide", onPageHide);
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
