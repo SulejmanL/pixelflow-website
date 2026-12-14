@@ -21,12 +21,16 @@ const ContactPage = lazy(() =>
   import("./pages/SectionPages").then((m) => ({ default: m.ContactPage })),
 );
 
-function RouteMeta({ title, description }: { title: string; description: string }) {
+function RouteMeta({ title, description, path }: { title: string; description: string; path: string }) {
   useEffect(() => {
     document.title = title;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", description);
-  }, [title, description]);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute("href", `https://pixelflow.cloud${path === "/" ? "/" : path}`);
+    }
+  }, [title, description, path]);
   return null;
 }
 
@@ -38,6 +42,7 @@ function PageView() {
     return (
       <>
         <RouteMeta
+          path={matchedService.path}
           title={`${matchedService.title} | Pixelflow`}
           description={`${matchedService.pitch} ${matchedService.intro}`}
         />
@@ -52,6 +57,7 @@ function PageView() {
     return (
       <>
         <RouteMeta
+          path="/services"
           title="Services | Pixelflow"
           description="Explore Pixelflow's five core services: AI Automations, Web Design, Knowledge Base Systems, CS Operations and Foundational SEO."
         />
@@ -66,6 +72,7 @@ function PageView() {
     return (
       <>
         <RouteMeta
+          path="/work"
           title="Work & Testimonials | Pixelflow"
           description="Real automation, knowledge base, web and support operations systems shipped by Pixelflow."
         />
@@ -80,6 +87,7 @@ function PageView() {
     return (
       <>
         <RouteMeta
+          path="/about"
           title="About | Pixelflow"
           description="Meet Sulejman Leković and the practical, verifiable process behind Pixelflow."
         />
@@ -94,6 +102,7 @@ function PageView() {
     return (
       <>
         <RouteMeta
+          path="/contact"
           title="Contact | Pixelflow"
           description="Book a 30-minute discovery call or send a message to Pixelflow."
         />
@@ -107,6 +116,7 @@ function PageView() {
   return (
     <>
       <RouteMeta
+        path="/"
         title="Pixelflow | AI Automation, Web Design, Knowledge Base & CS Operations"
         description="Pixelflow is an AI automation, web design, knowledge base, customer support operations and foundational SEO studio for SaaS teams and growing businesses."
       />
