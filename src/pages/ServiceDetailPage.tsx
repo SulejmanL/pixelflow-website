@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, PROCESS, PROJECTS, SERVICES, type Service } from "../content";
-import { EvervaultSection } from "../components/EvervaultBackground";
+import { EvervaultSection, type EvervaultVariant } from "../components/EvervaultBackground";
 import { Link } from "../lib/router";
 
 const KbDemoModal = lazy(() =>
@@ -39,25 +39,33 @@ const THEME = {
   },
 } as const;
 
-const EVERVAULT_META: Record<Service["id"], { chars: string; gradient: string }> = {
+const EVERVAULT_META: Record<
+  Service["id"],
+  { variant: EvervaultVariant; chars: string; gradient: string }
+> = {
   ai: {
+    variant: "matrix",
     chars: "n8n{AI}webhook.agent->llm[01]#flow$apiΣ75",
     gradient: "from-[#3b82f6] via-[#8b5cf6] to-[#fb923c]",
   },
   web: {
-    chars: "<UI/>react.3D#grid->css{px}vite@flow*60fps",
+    variant: "constellation",
+    chars: "",
     gradient: "from-[#1448ff] via-[#38bdf8] to-[#f97316]",
   },
   kb: {
-    chars: "docs[KB]#wiki->sync@guru{FAQ}ai.card/v2",
+    variant: "kb-tree",
+    chars: "",
     gradient: "from-[#2563eb] via-[#6366f1] to-[#38bdf8]",
   },
   cs: {
-    chars: "95%CSAT#ticket.sla->triage@ops$metricsΣ72",
+    variant: "cs-telemetry",
+    chars: "",
     gradient: "from-[#00a3e0] via-[#10b981] to-[#f97316]",
   },
   seo: {
-    chars: "<meta>crawl#200->CWV[index]@schema.xml/99",
+    variant: "seo-contours",
+    chars: "",
     gradient: "from-[#10b981] via-[#2563eb] to-[#f97316]",
   },
 };
@@ -365,6 +373,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
         <EvervaultSection
           id={service.anchor}
           className={`relative overflow-hidden ${t.wrap} on-dark`}
+          variant={ev.variant}
           customCharacters={ev.chars}
           gradientClass={ev.gradient}
         >
@@ -380,6 +389,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
         <EvervaultSection
           id={`${service.anchor}-approach`}
           className="relative overflow-hidden border-t border-white/10 bg-obsidian py-16 text-white on-dark sm:py-24"
+          variant={ev.variant}
           customCharacters={ev.chars}
           gradientClass={ev.gradient}
         >
