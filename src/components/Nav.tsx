@@ -1,18 +1,24 @@
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { BOOK_EXTERNAL, BOOK_HREF, EMAIL } from "../content";
+import { BOOK_EXTERNAL, BOOK_HREF, EMAIL, SERVICES } from "../content";
+import { Link, useRouter } from "../lib/router";
 
-const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+const TOP_LINKS = [
+  { label: "Work", to: "/work" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export function Nav() {
+  const { path } = useRouter();
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const isServiceRoute =
+    path === "/services" || SERVICES.some((s) => s.path === path);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -34,33 +40,120 @@ export function Nav() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesOpen(false);
+    };
+    document.addEventListener("mousedown", onOutside);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onOutside);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [servicesOpen]);
+
+  const closeAll = () => {
+    setOpen(false);
+    setServicesOpen(false);
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "border-b border-rule bg-paper/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+        scrolled || open || servicesOpen
+          ? "border-b border-rule bg-paper/90 backdrop-blur-xl"
+          : "border-b border-transparent bg-paper/75 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8">
-        <a
-          href="#top"
+        <Link
+          to="/"
           aria-label="pixelflow home"
-          onClick={() => setOpen(false)}
+          onClick={closeAll}
           className="group inline-flex items-center"
         >
           <Logo className="text-[1.45rem] sm:text-[1.65rem] transition-transform duration-200 group-hover:scale-[1.02]" />
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Primary">
-          {NAV.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-[0.92rem] font-medium text-ink/80 transition-colors hover:text-cobalt"
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+          {/* Services dropdown (doyoueven.ai model) */}
+          <div
+            ref={dropdownRef}
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setServicesOpen((v) => !v)}
+              aria-expanded={servicesOpen}
+              className={`inline-flex items-center gap-1 py-2 text-[0.92rem] font-medium transition-colors ${
+                isServiceRoute ? "text-cobalt" : "text-ink/80 hover:text-cobalt"
+              }`}
+            >
+              Services
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  servicesOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {servicesOpen && (
+              <div className="absolute left-0 top-full w-72 pt-1.5">
+                <div className="rounded-2xl border border-rule bg-white p-2 shadow-xl shadow-ink/10">
+                  <Link
+                    to="/services"
+                    onClick={closeAll}
+                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                      path === "/services"
+                        ? "bg-paper-2 text-cobalt"
+                        : "text-ink hover:bg-paper-2"
+                    }`}
+                  >
+                    <span>All services</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-muted" />
+                  </Link>
+                  <div className="my-1.5 h-px bg-rule" />
+                  {SERVICES.map((s) => (
+                    <Link
+                      key={s.id}
+                      to={s.path}
+                      onClick={closeAll}
+                      className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
+                        path === s.path
+                          ? "bg-paper-2 font-semibold text-cobalt"
+                          : "text-ink/85 hover:bg-paper-2 hover:text-ink"
+                      }`}
+                    >
+                      <span className="font-mono text-[11px] font-medium text-cobalt">
+                        {s.num}
+                      </span>
+                      <span>{s.title}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {TOP_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={closeAll}
+              className={`text-[0.92rem] font-medium transition-colors ${
+                path === item.to ? "text-cobalt" : "text-ink/80 hover:text-cobalt"
+              }`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -86,24 +179,54 @@ export function Nav() {
 
       {open && (
         <nav
-          className="border-t border-rule bg-paper px-5 pb-8 pt-4 md:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-paper px-5 pb-8 pt-4 md:hidden"
           aria-label="Mobile"
         >
-          {NAV.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="block border-b border-rule py-4 text-xl font-semibold tracking-tight"
+          <div className="border-b border-rule pb-3">
+            <Link
+              to="/services"
+              onClick={closeAll}
+              className={`block py-3 text-xl font-semibold tracking-tight ${
+                path === "/services" ? "text-cobalt" : "text-ink"
+              }`}
+            >
+              Services
+            </Link>
+            <div className="grid grid-cols-1 gap-1 pl-1 pb-2">
+              {SERVICES.map((s) => (
+                <Link
+                  key={s.id}
+                  to={s.path}
+                  onClick={closeAll}
+                  className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium ${
+                    path === s.path ? "bg-white text-cobalt" : "text-muted hover:text-ink"
+                  }`}
+                >
+                  <span className="font-mono text-xs text-cobalt">{s.num}</span>
+                  <span>{s.title}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {TOP_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={closeAll}
+              className={`block border-b border-rule py-4 text-xl font-semibold tracking-tight ${
+                path === item.to ? "text-cobalt" : "text-ink"
+              }`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
+
           <div className="mt-6 flex flex-col gap-3">
             <a
               href={BOOK_HREF}
               {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              onClick={() => setOpen(false)}
+              onClick={closeAll}
               className="btn btn-primary w-full justify-center"
             >
               Book a discovery call <ArrowUpRight className="h-4 w-4" />

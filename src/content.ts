@@ -16,6 +16,7 @@ export type ServiceId = "ai" | "web" | "kb" | "cs" | "seo";
 export type Service = {
   id: ServiceId;
   anchor: string;
+  path: string;
   num: string;
   title: string;
   accent: string;
@@ -31,6 +32,7 @@ export const SERVICES: Service[] = [
   {
     id: "ai",
     anchor: "ai-automation",
+    path: "/ai-automations",
     num: "01",
     title: "AI Automations",
     accent: "Automations",
@@ -62,6 +64,7 @@ export const SERVICES: Service[] = [
   {
     id: "web",
     anchor: "web-design",
+    path: "/web-design",
     num: "02",
     title: "Web Design",
     accent: "Design",
@@ -93,6 +96,7 @@ export const SERVICES: Service[] = [
   {
     id: "kb",
     anchor: "knowledge-base",
+    path: "/knowledge-base",
     num: "03",
     title: "Knowledge Base Systems",
     accent: "Knowledge Base",
@@ -124,6 +128,7 @@ export const SERVICES: Service[] = [
   {
     id: "cs",
     anchor: "cs-operations",
+    path: "/cs-operations",
     num: "04",
     title: "CS Operations",
     accent: "Operations",
@@ -155,6 +160,7 @@ export const SERVICES: Service[] = [
   {
     id: "seo",
     anchor: "seo",
+    path: "/seo",
     num: "05",
     title: "Foundational SEO",
     accent: "SEO",

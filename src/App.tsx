@@ -1,41 +1,134 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Nav } from "./components/Nav";
-import { Hero } from "./components/Hero";
+import { Footer } from "./components/Footer";
+import { HomePage } from "./pages/HomePage";
+import { SERVICES } from "./content";
+import { RouterProvider, useRouter } from "./lib/router";
 
-const AudienceStrip = lazy(() =>
-  import("./components/Work").then((m) => ({ default: m.AudienceStrip })),
+const ServicesPage = lazy(() =>
+  import("./pages/ServicesPage").then((m) => ({ default: m.ServicesPage })),
 );
-const Services = lazy(() =>
-  import("./components/Services").then((m) => ({ default: m.Services })),
+const ServiceDetailPage = lazy(() =>
+  import("./pages/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage })),
 );
-const Work = lazy(() => import("./components/Work").then((m) => ({ default: m.Work })));
-const About = lazy(() => import("./components/About").then((m) => ({ default: m.About })));
-const Contact = lazy(() => import("./components/Contact").then((m) => ({ default: m.Contact })));
-const Footer = lazy(() => import("./components/Footer").then((m) => ({ default: m.Footer })));
+const WorkPage = lazy(() =>
+  import("./pages/SectionPages").then((m) => ({ default: m.WorkPage })),
+);
+const AboutPage = lazy(() =>
+  import("./pages/SectionPages").then((m) => ({ default: m.AboutPage })),
+);
+const ContactPage = lazy(() =>
+  import("./pages/SectionPages").then((m) => ({ default: m.ContactPage })),
+);
+
+function RouteMeta({ title, description }: { title: string; description: string }) {
+  useEffect(() => {
+    document.title = title;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", description);
+  }, [title, description]);
+  return null;
+}
+
+function PageView() {
+  const { path } = useRouter();
+  const matchedService = SERVICES.find((s) => s.path === path);
+
+  if (matchedService) {
+    return (
+      <>
+        <RouteMeta
+          title={`${matchedService.title} | Pixelflow`}
+          description={`${matchedService.pitch} ${matchedService.intro}`}
+        />
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <ServiceDetailPage service={matchedService} />
+        </Suspense>
+      </>
+    );
+  }
+
+  if (path === "/services") {
+    return (
+      <>
+        <RouteMeta
+          title="Services | Pixelflow"
+          description="Explore Pixelflow's five core services: AI Automations, Web Design, Knowledge Base Systems, CS Operations and Foundational SEO."
+        />
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <ServicesPage />
+        </Suspense>
+      </>
+    );
+  }
+
+  if (path === "/work") {
+    return (
+      <>
+        <RouteMeta
+          title="Work & Testimonials | Pixelflow"
+          description="Real automation, knowledge base, web and support operations systems shipped by Pixelflow."
+        />
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <WorkPage />
+        </Suspense>
+      </>
+    );
+  }
+
+  if (path === "/about") {
+    return (
+      <>
+        <RouteMeta
+          title="About | Pixelflow"
+          description="Meet Sulejman Leković and the practical, verifiable process behind Pixelflow."
+        />
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <AboutPage />
+        </Suspense>
+      </>
+    );
+  }
+
+  if (path === "/contact") {
+    return (
+      <>
+        <RouteMeta
+          title="Contact | Pixelflow"
+          description="Book a 30-minute discovery call or send a message to Pixelflow."
+        />
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <ContactPage />
+        </Suspense>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <RouteMeta
+        title="Pixelflow | AI Automation, Web Design, Knowledge Base & CS Operations"
+        description="Pixelflow is an AI automation, web design, knowledge base, customer support operations and foundational SEO studio for SaaS teams and growing businesses."
+      />
+      <HomePage />
+    </>
+  );
+}
 
 export default function App() {
   return (
-    <>
+    <RouterProvider>
       <a
-        href="#services"
+        href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
       <Nav />
-      <main>
-        <Hero />
-        <Suspense fallback={null}>
-          <AudienceStrip />
-          <Services />
-          <Work />
-          <About />
-          <Contact />
-        </Suspense>
+      <main id="main-content">
+        <PageView />
       </main>
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
-    </>
+      <Footer />
+    </RouterProvider>
   );
 }

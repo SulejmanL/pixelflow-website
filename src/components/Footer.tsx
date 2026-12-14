@@ -1,14 +1,20 @@
 import { BOOK_EXTERNAL, BOOK_HREF, EMAIL, LINKS, SERVICES } from "../content";
+import { Link } from "../lib/router";
 import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="bg-paper text-ink">
+    <footer className="border-t border-rule bg-paper text-ink">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
-        <div className="grid grid-cols-2 gap-8 sm:gap-10 border-b border-rule pb-12 lg:grid-cols-[2fr_1fr_1.3fr_1fr]">
+        <div className="grid grid-cols-2 gap-8 border-b border-rule pb-12 sm:gap-10 lg:grid-cols-[2fr_1fr_1.3fr_1fr]">
           <div className="col-span-2 flex flex-col items-start lg:col-span-1">
-            <Logo />
-            <a href={`mailto:${EMAIL}`} className="mt-5 inline-block text-sm text-muted underline-offset-4 hover:text-cobalt hover:underline">
+            <Link to="/" aria-label="pixelflow home">
+              <Logo className="text-[1.45rem]" />
+            </Link>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="mt-5 inline-block text-sm text-muted underline-offset-4 hover:text-cobalt hover:underline"
+            >
               {EMAIL}
             </a>
             <p className="mt-3 max-w-xs text-sm text-muted">
@@ -19,19 +25,20 @@ export function Footer() {
           <nav aria-label="Studio">
             <p className="eyebrow mb-4 text-muted">Studio</p>
             <ul className="space-y-2.5 text-sm">
-              <li><a className="hover:text-cobalt" href="#services">Services</a></li>
-              <li><a className="hover:text-cobalt" href="#work">Work</a></li>
-              <li><a className="hover:text-cobalt" href="#about">About</a></li>
-              <li><a className="hover:text-cobalt" href="#contact">Contact</a></li>
+              <li><Link className="hover:text-cobalt" to="/services">Services</Link></li>
+              <li><Link className="hover:text-cobalt" to="/work">Work</Link></li>
+              <li><Link className="hover:text-cobalt" to="/about">About</Link></li>
+              <li><Link className="hover:text-cobalt" to="/contact">Contact</Link></li>
             </ul>
           </nav>
 
           <nav aria-label="Services">
             <p className="eyebrow mb-4 text-muted">Services</p>
             <ul className="space-y-2.5 text-sm">
+              <li><Link className="font-medium hover:text-cobalt" to="/services">All services</Link></li>
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <a className="hover:text-cobalt" href={`#${s.anchor}`}>{s.title}</a>
+                  <Link className="hover:text-cobalt" to={s.path}>{s.title}</Link>
                 </li>
               ))}
             </ul>
@@ -57,7 +64,13 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">
           <p>© 2026 pixelflow. All rights reserved.</p>
-          <a href="#top" className="hover:text-cobalt">Back to top ↑</a>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="cursor-pointer hover:text-cobalt"
+          >
+            Back to top ↑
+          </button>
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, BookOpenText, Headset, LayoutTemplate, SearchCheck, Workflow } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, SERVICES } from "../content";
+import { Link } from "../lib/router";
 
 const RibbonScene = lazy(() => import("./RibbonScene"));
 
@@ -145,7 +146,7 @@ export function Hero() {
             >
               Book a discovery call <ArrowUpRight className="h-4 w-4" />
             </a>
-            <a href="#services" className="btn btn-ghost">
+            <a href="#services-overview" className="btn btn-ghost">
               See services <ArrowDown className="h-4 w-4" />
             </a>
           </div>
@@ -169,13 +170,13 @@ export function Hero() {
             const Icon = ICONS[s.id];
             return (
               <li key={s.id} className="shrink-0">
-                <a
-                  href={`#${s.anchor}`}
+                <Link
+                  to={s.path}
                   className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-white/80 px-4 py-2 text-sm font-medium text-ink/85 backdrop-blur transition hover:-translate-y-0.5 hover:border-cobalt hover:text-cobalt"
                 >
                   <Icon className="h-4 w-4" />
                   {s.title}
-                </a>
+                </Link>
               </li>
             );
           })}
