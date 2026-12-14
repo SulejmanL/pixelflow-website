@@ -229,9 +229,34 @@
   will-change: transform;
 }
 
+@keyframes pf-p-sweep {
+  0% {
+    stroke-dasharray: 65 420;
+    stroke-dashoffset: 485;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 65 420;
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+.pf-p-ignite {
+  animation: pf-p-sweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse-dot,
-  .moving-border-beam {
+  .moving-border-beam,
+  .pf-p-ignite {
     animation: none;
   }
 }

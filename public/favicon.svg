@@ -1,13 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
   <defs>
-    <linearGradient id="g" x1="8" y1="4" x2="34" y2="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0a2bd1"/>
-      <stop offset="0.55" stop-color="#1448ff"/>
-      <stop offset="1" stop-color="#7fa6ff"/>
+    <linearGradient id="pGrad" x1="9" y1="4.5" x2="31" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="0.52" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#7dd3fc"/>
     </linearGradient>
+    <linearGradient id="oGrad" x1="9" y1="29.6" x2="14.8" y2="35.4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="0.55" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="35%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#1448ff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#070c1c" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="40" height="40" rx="9" fill="#f8f9fb"/>
-  <rect x="8.5" y="4.5" width="6.8" height="22.5" rx="3.4" fill="url(#g)"/>
-  <path d="M 12 8 H 21.5 A 6.8 6.8 0 0 1 21.5 21.6 H 14.5" stroke="url(#g)" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="8.5" y="29.4" width="6.8" height="6.8" rx="1.8" fill="#f97316"/>
+  <rect width="40" height="40" rx="9" fill="#070c1c"/>
+  <rect width="40" height="40" rx="9" fill="url(#bgGlow)"/>
+  <path
+    d="M 11.1 4.5 H 21.75 A 9.25 9.25 0 0 1 21.75 23.0 H 14.8 V 24.7 A 2.1 2.1 0 0 1 12.7 26.8 H 11.1 A 2.1 2.1 0 0 1 9.0 24.7 V 6.6 A 2.1 2.1 0 0 1 11.1 4.5 Z M 15.5 10.1 A 0.7 0.7 0 0 0 14.8 10.8 V 16.7 A 0.7 0.7 0 0 0 15.5 17.4 H 21.75 A 3.65 3.65 0 0 0 21.75 10.1 Z"
+    fill-rule="evenodd"
+    fill="url(#pGrad)"
+  />
+  <rect x="9.0" y="29.6" width="5.8" height="5.8" rx="1.55" fill="url(#oGrad)"/>
 </svg>

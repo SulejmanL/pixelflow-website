@@ -1,0 +1,23 @@
+{
+  "name": "Pixelflow",
+  "short_name": "Pixelflow",
+  "description": "AI automation, web design, knowledge base systems, customer support operations and foundational SEO.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b1a",
+  "theme_color": "#060b1a",
+  "icons": [
+    {
+      "src": "/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

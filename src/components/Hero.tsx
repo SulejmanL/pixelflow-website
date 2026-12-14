@@ -1,9 +1,7 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, BookOpenText, Headset, LayoutTemplate, SearchCheck, Workflow } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, SERVICES } from "../content";
 import { Link } from "../lib/router";
-
-const RibbonScene = lazy(() => import("./RibbonScene"));
+import { ConstellationScene } from "./ConstellationScene";
 
 const ICONS = {
   ai: Workflow,
@@ -13,115 +11,19 @@ const ICONS = {
   seo: SearchCheck,
 } as const;
 
-/** Static stand-in shown until WebGL is ready (or if it is unavailable). */
-function RibbonFallback({ hidden }: { hidden: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 600 460"
-      className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-300 ${
-        hidden ? "opacity-0" : "opacity-100"
-      }`}
-      preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="fb-rib" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1e40ef" />
-          <stop offset="0.6" stopColor="#3b82f6" />
-          <stop offset="1" stopColor="#8ec5ff" />
-        </linearGradient>
-        <linearGradient id="fb-flow" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#3b82f6" />
-          <stop offset="0.55" stopColor="#38bdf8" />
-          <stop offset="1" stopColor="#f97316" />
-        </linearGradient>
-      </defs>
-      {/* Capital P emblem + flowing wave streams fallback */}
-      <rect x="78" y="98" width="34" height="170" rx="17" fill="url(#fb-rib)" />
-      <path
-        d="M 95 115 H 164 A 49 49 0 0 1 164 213 H 112"
-        fill="none"
-        stroke="url(#fb-rib)"
-        strokeWidth="34"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect x="78" y="284" width="34" height="34" rx="9" fill="#f97316" />
-      <path
-        d="M 218 168 C 310 135, 395 215, 575 152"
-        fill="none"
-        stroke="#1448ff"
-        strokeWidth="12"
-        strokeLinecap="round"
-        opacity="0.75"
-      />
-      <path
-        d="M 218 212 C 330 245, 425 148, 575 210"
-        fill="none"
-        stroke="#38bdf8"
-        strokeWidth="8"
-        strokeLinecap="round"
-        opacity="0.7"
-      />
-      <path
-        d="M 145 306 C 275 292, 395 245, 575 268"
-        fill="none"
-        stroke="#f97316"
-        strokeWidth="6"
-        strokeLinecap="round"
-        opacity="0.75"
-      />
-      <text
-        x="375"
-        y="314"
-        textAnchor="middle"
-        fill="url(#fb-flow)"
-        fillOpacity="0.6"
-        fontFamily="Outfit, Plus Jakarta Sans, sans-serif"
-        fontWeight="600"
-        fontSize="44"
-        letterSpacing="2"
-      >
-        flow
-      </text>
-    </svg>
-  );
-}
-
 export function Hero() {
-  const [ready, setReady] = useState(false);
-  const [mountScene, setMountScene] = useState(false);
-  const onReady = useCallback(() => setReady(true), []);
-
-  // Defer heavy Three.js chunk & WebGL init until after first paint so mobile loads instantly.
-  useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    const ric = (window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    }).requestIdleCallback;
-    const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-
-    if (isMobile && ric) {
-      const id = ric(() => setMountScene(true), { timeout: 320 });
-      return () => cic?.(id);
-    }
-    const t = window.setTimeout(() => setMountScene(true), isMobile ? 220 : 30);
-    return () => window.clearTimeout(t);
-  }, []);
-
   return (
     <section id="top" className="relative isolate overflow-hidden pt-24 sm:pt-28">
       <div className="grid-bg absolute inset-0 -z-10" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -right-32 top-6 -z-10 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(20,72,255,0.16)_0%,rgba(20,72,255,0)_70%)]"
+        className="pointer-events-none absolute -right-32 top-6 -z-10 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(20,72,255,0.14)_0%,rgba(20,72,255,0)_70%)]"
         aria-hidden="true"
       />
 
-      <div className="mx-auto grid grid-cols-1 max-w-7xl items-center gap-4 px-5 pb-8 sm:px-8 lg:min-h-[44rem] lg:grid-cols-12 lg:pb-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 pb-8 sm:px-8 lg:min-h-[42rem] lg:grid-cols-12 lg:gap-10 lg:pb-14">
         {/* Copy — always visible from 0ms for instant LCP on mobile & desktop */}
         <div className="relative z-10 min-w-0 lg:col-span-5">
-          <p className="eyebrow mb-4 sm:mb-6 flex items-center gap-2.5 text-muted">
+          <p className="eyebrow mb-4 flex items-center gap-2.5 text-muted sm:mb-6">
             <span className="pulse-dot inline-block h-2 w-2 rounded-full bg-cobalt" />
             AI · Web design · Knowledge base · CS ops · SEO
           </p>
@@ -133,12 +35,12 @@ export function Hero() {
             <span className="text-orange">.</span>
           </h1>
 
-          <p className="mt-5 sm:mt-6 max-w-[30rem] text-base sm:text-lg leading-relaxed text-muted">
+          <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
             We build AI workflows, fast websites, knowledge bases and support operations that scale
             with you.
           </p>
 
-          <div className="mt-7 sm:mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
             <a
               href={BOOK_HREF}
               {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -152,14 +54,9 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Interactive scene */}
-        <div className="relative -mx-5 min-w-0 h-[21rem] sm:mx-0 sm:h-[32rem] lg:col-span-7 lg:-mr-10 lg:h-[40rem]">
-          <RibbonFallback hidden={ready} />
-          {mountScene && (
-            <Suspense fallback={null}>
-              <RibbonScene onReady={onReady} />
-            </Suspense>
-          )}
+        {/* Interactive dark Evervault neural constellation panel */}
+        <div className="relative min-w-0 h-[23rem] sm:h-[28rem] lg:col-span-7 lg:h-[33rem]">
+          <ConstellationScene />
         </div>
       </div>
 
