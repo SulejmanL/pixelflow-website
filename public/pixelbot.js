@@ -240,10 +240,13 @@
 
   const toggle = (open) => {
     const box = $('.box');
+    const bubble = $('.bubble');
     const willOpen = open === undefined ? box.hidden : open;
     box.hidden = !willOpen;
     $('.dot').hidden = true;
-    $('.bubble').hidden = willOpen && isMobile();
+    bubble.hidden = willOpen && isMobile();
+    bubble.setAttribute('aria-expanded', String(willOpen));
+    bubble.setAttribute('aria-label', willOpen ? 'Minimize chat' : 'Open chat');
     document.body.style.overflow = willOpen && isMobile() ? 'hidden' : '';
     if (willOpen) {
       syncViewport();
@@ -274,7 +277,7 @@
   window.addEventListener('beforeunload', hideOnUnload);
   window.addEventListener('pagehide', hideOnUnload);
 
-  $('.bubble').onclick = () => toggle(true);
+  $('.bubble').onclick = () => toggle();
   f('q').onkeydown = (e) => { if (e.key === 'Enter') ask(); };
   d.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
   d.addEventListener('click', (e) => {

@@ -1,5 +1,5 @@
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 const DEFAULT_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
@@ -21,7 +21,11 @@ type EvervaultSectionProps = {
   children: ReactNode;
 };
 
-/** Dark section wrapper with portfolio-style radial Evervault character matrix hover effect. */
+/**
+ * Dark section wrapper with radial Evervault character matrix hover/tap effect.
+ * Lazily generates matrix characters only on first pointer interaction so initial
+ * mobile load & refresh pay zero DOM/layout cost.
+ */
 export function EvervaultSection({
   id,
   className = "",
@@ -36,10 +40,6 @@ export function EvervaultSection({
   const [seed, setSeed] = useState("");
   const lastScramble = useRef(0);
 
-  useEffect(() => {
-    setSeed(makeMatrixString(2800, customCharacters));
-  }, [customCharacters]);
-
   const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left);
@@ -47,9 +47,10 @@ export function EvervaultSection({
     if (!active) setActive(true);
 
     const now = performance.now();
-    if (now - lastScramble.current > 50) {
+    if (!seed || now - lastScramble.current > 70) {
       lastScramble.current = now;
-      setSeed(makeMatrixString(2800, customCharacters));
+      const len = window.innerWidth < 768 ? 1400 : 2400;
+      setSeed(makeMatrixString(len, customCharacters));
     }
   };
 
@@ -59,7 +60,7 @@ export function EvervaultSection({
 
   const maskImage = useMotionTemplate`radial-gradient(380px at ${mouseX}px ${mouseY}px, white, transparent)`;
   const maskStyle = { maskImage, WebkitMaskImage: maskImage };
-  const fullText = seed + seed + seed + seed;
+  const fullText = seed ? seed + seed + seed : "";
 
   return (
     <section
@@ -70,24 +71,26 @@ export function EvervaultSection({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      <div className="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
-        <motion.div
-          style={maskStyle}
-          className={`absolute inset-0 bg-gradient-to-r ${gradientClass} transition-opacity duration-500 ${
-            active ? "opacity-90" : "opacity-0"
-          }`}
-        />
-        <motion.div
-          style={maskStyle}
-          className={`absolute inset-0 mix-blend-overlay transition-opacity duration-500 ${
-            active ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <p className="absolute inset-0 font-mono text-xs font-bold leading-[1.15rem] tracking-wider break-all whitespace-pre-wrap text-white">
-            {fullText}
-          </p>
-        </motion.div>
-      </div>
+      {seed && (
+        <div className="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
+          <motion.div
+            style={maskStyle}
+            className={`absolute inset-0 bg-gradient-to-r ${gradientClass} transition-opacity duration-500 ${
+              active ? "opacity-90" : "opacity-0"
+            }`}
+          />
+          <motion.div
+            style={maskStyle}
+            className={`absolute inset-0 mix-blend-overlay transition-opacity duration-500 ${
+              active ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <p className="absolute inset-0 font-mono text-xs font-bold leading-[1.15rem] tracking-wider break-all whitespace-pre-wrap text-white">
+              {fullText}
+            </p>
+          </motion.div>
+        </div>
+      )}
       {children}
     </section>
   );

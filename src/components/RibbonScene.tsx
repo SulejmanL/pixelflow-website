@@ -295,28 +295,44 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
     rootGroup.add(emblemGroup);
 
     const pGeo = createCapitalPGeometry(isMobile);
-    const pMat = new THREE.MeshPhysicalMaterial({
-      vertexColors: true,
-      emissive: 0x1d4ed8,
-      emissiveIntensity: 0.12,
-      roughness: 0.16,
-      metalness: 0.05,
-      clearcoat: 0.92,
-      clearcoatRoughness: 0.08,
-    });
+    const pMat = isMobile
+      ? new THREE.MeshStandardMaterial({
+          vertexColors: true,
+          emissive: 0x1d4ed8,
+          emissiveIntensity: 0.14,
+          roughness: 0.2,
+          metalness: 0.08,
+        })
+      : new THREE.MeshPhysicalMaterial({
+          vertexColors: true,
+          emissive: 0x1d4ed8,
+          emissiveIntensity: 0.12,
+          roughness: 0.16,
+          metalness: 0.05,
+          clearcoat: 0.92,
+          clearcoatRoughness: 0.08,
+        });
     const pMesh = new THREE.Mesh(pGeo, pMat);
     emblemGroup.add(pMesh);
 
     const orangeGeo = createBeveledCubeGeometry(0.32, 0.035);
-    const orangeMat = new THREE.MeshPhysicalMaterial({
-      color: 0xea580c,
-      emissive: 0xc2410c,
-      emissiveIntensity: 0.28,
-      roughness: 0.22,
-      metalness: 0.04,
-      clearcoat: 0.88,
-      clearcoatRoughness: 0.08,
-    });
+    const orangeMat = isMobile
+      ? new THREE.MeshStandardMaterial({
+          color: 0xea580c,
+          emissive: 0xc2410c,
+          emissiveIntensity: 0.28,
+          roughness: 0.24,
+          metalness: 0.06,
+        })
+      : new THREE.MeshPhysicalMaterial({
+          color: 0xea580c,
+          emissive: 0xc2410c,
+          emissiveIntensity: 0.28,
+          roughness: 0.22,
+          metalness: 0.04,
+          clearcoat: 0.88,
+          clearcoatRoughness: 0.08,
+        });
     const orangeCube = new THREE.Mesh(orangeGeo, orangeMat);
     orangeCube.position.set(-0.3, -0.92, 0);
     emblemGroup.add(orangeCube);
@@ -411,11 +427,11 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
     ];
 
     const ribbonGeos: THREE.TubeGeometry[] = [];
-    const ribbonMats: THREE.MeshPhysicalMaterial[] = [];
+    const ribbonMats: THREE.MeshStandardMaterial[] = [];
     const ribbonConfigs = [
-      { radius: 0.055, color: 0x3b82f6, emissive: 0x1448ff, opacity: 0.34 },
-      { radius: 0.072, color: 0x1448ff, emissive: 0x0a2bd1, opacity: 0.3 },
-      { radius: 0.044, color: 0x6ca0ff, emissive: 0x2563eb, opacity: 0.26 },
+      { radius: 0.055, color: 0x3b82f6, emissive: 0x1448ff, opacity: 0.42 },
+      { radius: 0.072, color: 0x1448ff, emissive: 0x0a2bd1, opacity: 0.36 },
+      { radius: 0.044, color: 0x6ca0ff, emissive: 0x2563eb, opacity: 0.32 },
     ];
 
     streamCurves.forEach((curve, idx) => {
@@ -427,13 +443,12 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
         isMobile ? 10 : 14,
         false,
       );
-      const tubeMat = new THREE.MeshPhysicalMaterial({
+      const tubeMat = new THREE.MeshStandardMaterial({
         color: cfg.color,
         emissive: cfg.emissive,
-        emissiveIntensity: 0.18,
-        roughness: 0.16,
-        metalness: 0.04,
-        transmission: 0.45,
+        emissiveIntensity: 0.2,
+        roughness: 0.22,
+        metalness: 0.05,
         transparent: true,
         opacity: cfg.opacity,
         depthWrite: false,
@@ -448,11 +463,9 @@ export default function RibbonScene({ onReady }: { onReady?: () => void }) {
     const orangeCount = isMobile ? 10 : 16;
 
     const unitCubeGeo = createBeveledCubeGeometry(1, 0.14);
-    const bluePixelMat = new THREE.MeshPhysicalMaterial({
-      roughness: 0.2,
-      metalness: 0.06,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.1,
+    const bluePixelMat = new THREE.MeshStandardMaterial({
+      roughness: 0.22,
+      metalness: 0.08,
     });
 
     const blueMesh = new THREE.InstancedMesh(unitCubeGeo, bluePixelMat, blueCount);
