@@ -94,7 +94,7 @@
     <div class="note">AI assistant. Messages are processed by Google's AI and may be used to improve it. Please do not share sensitive information.</div>
   </div>
 </div>
-<button class="bubble" aria-label="Open chat"><img src="${AVATAR}" alt="" loading="lazy" decoding="async"><span class="dot"></span></button>`;
+<button class="bubble" type="button" data-a="toggle" aria-expanded="false" aria-label="Open chat"><img src="${AVATAR}" alt="" loading="lazy" decoding="async"><span class="dot"></span></button>`;
 
   const $ = (s) => d.querySelector(s);
   const f = (n) => d.querySelector(`[data-f="${n}"]`);
@@ -277,7 +277,6 @@
   window.addEventListener('beforeunload', hideOnUnload);
   window.addEventListener('pagehide', hideOnUnload);
 
-  $('.bubble').onclick = () => toggle();
   f('q').onkeydown = (e) => { if (e.key === 'Enter') ask(); };
   d.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
   d.addEventListener('click', (e) => {
@@ -291,6 +290,7 @@
       return;
     }
     const a = btn.dataset.a;
+    if (a === 'toggle') toggle();
     if (a === 'ask') ask();
     if (a === 'close') toggle(false);
     if (a === 'reset') resetChat();
