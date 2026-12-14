@@ -1,6 +1,8 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, SERVICES, type Service } from "../content";
 import { EvervaultSection } from "./EvervaultBackground";
+import { KbDemoModal } from "./KbDemoModal";
 import { Reveal } from "./Reveal";
 
 const THEME = {
@@ -21,7 +23,13 @@ const EVERVAULT_META: Partial<Record<Service["id"], { chars: string; gradient: s
   },
 };
 
-function ServiceSection({ service }: { service: Service }) {
+function ServiceSection({
+  service,
+  onOpenKbDemo,
+}: {
+  service: Service;
+  onOpenKbDemo?: () => void;
+}) {
   const t = THEME[service.theme];
   const numColor = t.dark ? "text-orange" : "text-cobalt";
   const ev = EVERVAULT_META[service.id];
@@ -81,17 +89,33 @@ function ServiceSection({ service }: { service: Service }) {
 
         {/* Right: subsections */}
         <div className="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-7">
-          {service.subs.map((sub, i) => (
-            <Reveal key={sub.title} delay={i * 0.07}>
-              <article className={`${t.card} h-full p-5 sm:p-7`}>
-                <p className={`eyebrow mb-4 ${numColor}`}>
-                  {service.num}.{i + 1}
-                </p>
-                <h4 className="text-xl font-semibold tracking-tight">{sub.title}</h4>
-                <p className={`mt-3 text-[0.95rem] leading-relaxed ${t.muted}`}>{sub.text}</p>
-              </article>
-            </Reveal>
-          ))}
+          {service.subs.map((sub, i) => {
+            const isKbDemoCard =
+              Boolean(onOpenKbDemo) && sub.title === "AI support assistants";
+            return (
+              <Reveal key={sub.title} delay={i * 0.07}>
+                <article className={`${t.card} flex h-full flex-col p-5 sm:p-7`}>
+                  <p className={`eyebrow mb-4 ${numColor}`}>
+                    {service.num}.{i + 1}
+                  </p>
+                  <h4 className="text-xl font-semibold tracking-tight">{sub.title}</h4>
+                  <p className={`mt-3 text-[0.95rem] leading-relaxed ${t.muted}`}>{sub.text}</p>
+                  {isKbDemoCard && (
+                    <div className="mt-auto pt-5">
+                      <button
+                        type="button"
+                        onClick={onOpenKbDemo}
+                        className="inline-flex items-center gap-2 rounded-full border border-cobalt/60 bg-cobalt/15 px-4 py-2 text-xs font-semibold text-blue-200 transition hover:-translate-y-0.5 hover:border-cobalt hover:bg-cobalt hover:text-white"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-orange" />
+                        Test on your site <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </>
@@ -123,6 +147,8 @@ function ServiceSection({ service }: { service: Service }) {
 }
 
 export function Services() {
+  const [kbDemoOpen, setKbDemoOpen] = useState(false);
+
   return (
     <div id="services">
       <section className="bg-paper py-16 sm:py-28" aria-labelledby="services-title">
@@ -159,8 +185,14 @@ export function Services() {
       </section>
 
       {SERVICES.map((service) => (
-        <ServiceSection key={service.id} service={service} />
+        <ServiceSection
+          key={service.id}
+          service={service}
+          onOpenKbDemo={service.id === "ai" ? () => setKbDemoOpen(true) : undefined}
+        />
       ))}
+
+      <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
     </div>
   );
 }
