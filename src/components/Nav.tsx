@@ -165,9 +165,14 @@ export function Nav() {
           <a
             href={BOOK_HREF}
             {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="btn btn-dark !px-3.5 !py-2 text-xs sm:!px-5 sm:!py-2.5 sm:text-sm"
+            className="group btn btn-brand !px-3.5 !py-2 text-xs sm:!px-5 sm:!py-2.5 sm:text-sm"
           >
-            Book a call <ArrowUpRight className="h-4 w-4" />
+            <span
+              className="h-2 w-2 rounded-[2.5px] bg-orange shadow-[0_0_8px_rgba(249,115,22,0.85)]"
+              aria-hidden="true"
+            />
+            Book a call
+            <ArrowUpRight className="h-4 w-4 text-blue-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
           </a>
           <button
             type="button"
