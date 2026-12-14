@@ -270,8 +270,34 @@ export const PROCESS = [
   { step: "04", title: "Hand over", text: "Clear documentation and a walkthrough, so your team can run and evolve it independently." },
 ];
 
-export const CERTS = [
-  "Technical SEO Course · Semrush",
-  "Career Essentials in Generative AI · Microsoft & LinkedIn",
-  "n8n Academy · Beginner Certification",
+export const EXPERIENCE_HIGHLIGHTS = [
+  {
+    org: "Pixelflow",
+    role: "Founder · AI, Web & Ops",
+    summary:
+      "Designing n8n automations, AI support assistants, fast websites, knowledge bases and foundational SEO for SaaS and SMB teams.",
+  },
+  {
+    org: "SEOmonitor",
+    role: "Knowledge Base & AI Ops",
+    summary:
+      "Led the Guru-to-internal knowledge base migration and built an AI Slack bot turning developer updates into draft knowledge cards.",
+  },
+  {
+    org: "Launch Control",
+    role: "Technical Support & Reporting",
+    summary:
+      "Technical customer care, Power BI operational reporting and scalable support workflows for a fast-growing SaaS user base.",
+  },
+];
+
+export const CORE_STACK = [
+  "n8n",
+  "OpenAI / Gemini",
+  "React & Vite",
+  "Intercom",
+  "Zendesk",
+  "Guru & Notion",
+  "Slack API",
+  "Semrush",
 ];

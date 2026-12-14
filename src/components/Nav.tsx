@@ -81,7 +81,7 @@ export function Nav() {
           <Logo className="text-[1.45rem] sm:text-[1.65rem] transition-transform duration-200 group-hover:scale-[1.02]" />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-2 md:flex" aria-label="Primary">
           {/* Services dropdown (doyoueven.ai model) */}
           <div
             ref={dropdownRef}
@@ -93,8 +93,10 @@ export function Nav() {
               type="button"
               onClick={() => setServicesOpen((v) => !v)}
               aria-expanded={servicesOpen}
-              className={`inline-flex items-center gap-1 py-2 text-[0.92rem] font-medium transition-colors ${
-                isServiceRoute ? "text-cobalt" : "text-ink/80 hover:text-cobalt"
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-brand text-[1.03rem] font-medium tracking-[-0.015em] transition-all ${
+                isServiceRoute
+                  ? "bg-cobalt/10 font-semibold text-cobalt"
+                  : "text-ink/85 hover:bg-paper-2 hover:text-cobalt"
               }`}
             >
               Services
@@ -148,8 +150,10 @@ export function Nav() {
               key={item.to}
               to={item.to}
               onClick={closeAll}
-              className={`text-[0.92rem] font-medium transition-colors ${
-                path === item.to ? "text-cobalt" : "text-ink/80 hover:text-cobalt"
+              className={`rounded-full px-4 py-2 font-brand text-[1.03rem] font-medium tracking-[-0.015em] transition-all ${
+                path === item.to
+                  ? "bg-cobalt/10 font-semibold text-cobalt"
+                  : "text-ink/85 hover:bg-paper-2 hover:text-cobalt"
               }`}
             >
               {item.label}

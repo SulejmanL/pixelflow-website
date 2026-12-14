@@ -1,5 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF, CERTS, LINKS, PROCESS } from "../content";
+import {
+  BOOK_EXTERNAL,
+  BOOK_HREF,
+  CORE_STACK,
+  EXPERIENCE_HIGHLIGHTS,
+  LINKS,
+  PROCESS,
+} from "../content";
 import { Reveal } from "./Reveal";
 import { LogoMark } from "./Logo";
 
@@ -41,33 +48,48 @@ export function About() {
 
         <aside className="lg:col-span-5">
           <Reveal delay={0.1}>
-            <div className="rounded-[1.4rem] border border-rule bg-white p-6 sm:p-8">
+            <div className="rounded-[1.5rem] border border-rule bg-white p-6 shadow-sm sm:p-8">
               <div className="flex items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-navy">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-navy shadow-md shadow-navy/15">
                   <LogoMark className="h-9 w-9" />
                 </div>
                 <div>
                   <p className="eyebrow text-cobalt">Founder</p>
-                  <p className="text-xl font-semibold tracking-tight">Sulejman Lekovic</p>
+                  <p className="text-xl font-semibold tracking-tight text-ink">Sulejman Leković</p>
+                  <p className="mt-0.5 text-xs text-muted">Based in Serbia · Working worldwide</p>
                 </div>
               </div>
 
-              <p className="mt-6 text-[0.95rem] leading-relaxed text-muted">
-                Customer Success &amp; AI Automation specialist. Based in Serbia, working with teams
-                worldwide.
-              </p>
+              <p className="eyebrow mt-8 text-muted">Experience &amp; highlights</p>
+              <ol className="mt-4 space-y-4">
+                {EXPERIENCE_HIGHLIGHTS.map((item) => (
+                  <li
+                    key={item.org}
+                    className="relative border-l-2 border-rule pl-4 transition-colors hover:border-cobalt"
+                  >
+                    <span className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-orange" />
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                      <span className="text-sm font-semibold text-ink">{item.org}</span>
+                      <span className="font-mono text-[11px] text-cobalt">{item.role}</span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{item.summary}</p>
+                  </li>
+                ))}
+              </ol>
 
-              <p className="eyebrow mt-8 text-muted">Certifications</p>
-              <ul className="mt-3 space-y-2.5 text-sm">
-                {CERTS.map((c) => (
-                  <li key={c} className="flex gap-3 border-t border-rule pt-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange" />
-                    {c}
+              <p className="eyebrow mt-7 text-muted">Core stack</p>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {CORE_STACK.map((tool) => (
+                  <li
+                    key={tool}
+                    className="rounded-full border border-rule bg-paper px-3 py-1 font-mono text-[11px] font-medium text-ink/85"
+                  >
+                    {tool}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-5 text-sm font-semibold">
                 {[
                   { label: "LinkedIn", href: LINKS.linkedin, external: true },
                   { label: "GitHub", href: LINKS.github, external: true },
