@@ -377,9 +377,21 @@ export function KbDemoModal({ open, onClose }: { open: boolean; onClose: () => v
             )}
 
             {error && (
-              <p className="mt-4 rounded-xl border border-orange/30 bg-orange/10 px-4 py-3 text-sm text-ink">
-                {error}
-              </p>
+              <div className="mt-4 rounded-xl border border-orange/30 bg-orange/10 px-4 py-3 text-sm text-ink">
+                <p>{error}</p>
+                {tab === "url" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTab("text");
+                      setError("");
+                    }}
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-cobalt hover:underline"
+                  >
+                    Switch to Paste text / file <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
             )}
 
             <p className="mt-5 text-[11px] leading-relaxed text-muted">
