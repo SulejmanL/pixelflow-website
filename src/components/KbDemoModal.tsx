@@ -280,7 +280,7 @@ export function KbDemoModal({ open, onClose }: { open: boolean; onClose: () => v
                     Website or Help Center URL
                   </label>
                   <p className="mt-1 text-xs leading-relaxed text-muted">
-                    We&apos;ll scan up to 10 public pages from your domain and spin up an instant test bot.
+                    We&apos;ll scan up to 12 key public pages from your domain and spin up an instant test bot.
                   </p>
                   <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
                     <input
