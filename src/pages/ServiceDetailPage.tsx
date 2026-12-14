@@ -39,25 +39,47 @@ const THEME = {
   },
 } as const;
 
-const EVERVAULT_META: Partial<Record<Service["id"], { chars: string; gradient: string }>> = {
+const EVERVAULT_META: Record<Service["id"], { chars: string; gradient: string }> = {
   ai: {
     chars: "n8n{AI}webhook.agent->llm[01]#flow$apiΣ75",
     gradient: "from-[#3b82f6] via-[#8b5cf6] to-[#fb923c]",
+  },
+  web: {
+    chars: "<UI/>react.3D#grid->css{px}vite@flow*60fps",
+    gradient: "from-[#1448ff] via-[#38bdf8] to-[#f97316]",
+  },
+  kb: {
+    chars: "docs[KB]#wiki->sync@guru{FAQ}ai.card/v2",
+    gradient: "from-[#2563eb] via-[#6366f1] to-[#38bdf8]",
   },
   cs: {
     chars: "95%CSAT#ticket.sla->triage@ops$metricsΣ72",
     gradient: "from-[#00a3e0] via-[#10b981] to-[#f97316]",
   },
+  seo: {
+    chars: "<meta>crawl#200->CWV[index]@schema.xml/99",
+    gradient: "from-[#10b981] via-[#2563eb] to-[#f97316]",
+  },
 };
 
+function formatDeliverTitle(service: Service): string {
+  if (service.id === "seo") return "Foundational SEO";
+  if (service.id === "cs") return "CS operations";
+  if (service.id === "ai") return "AI automations";
+  return service.title.toLowerCase();
+}
+
 /**
- * Focused single-service page modeled on doyoueven.ai/custom-ai-applications:
- * Clean hero + deliverables (+ live KB demo where relevant) -> Related work -> Approach -> Bottom CTA.
+ * Focused single-service page modeled on doyoueven.ai/custom-ai-applications.
+ * Every service balances one light section and one dark Evervault hover-matrix section:
+ * - AI, KB, CS: Dark Evervault hero + Light approach
+ * - Web Design, Foundational SEO: Light hero + Dark Evervault approach
  */
 export function ServiceDetailPage({ service }: { service: Service }) {
   const [kbDemoOpen, setKbDemoOpen] = useState(false);
   const t = THEME[service.theme];
   const ev = EVERVAULT_META[service.id];
+  const darkApproach = !t.dark;
   const numColor = t.dark ? "text-orange" : "text-cobalt";
 
   const idx = SERVICES.findIndex((s) => s.id === service.id);
@@ -161,9 +183,185 @@ export function ServiceDetailPage({ service }: { service: Service }) {
     </div>
   );
 
+  const approachContent = (
+    <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <p className={`eyebrow mb-4 ${darkApproach ? "text-orange" : "text-cobalt"}`}>Approach</p>
+      <h2
+        className={`display max-w-2xl text-3xl sm:text-5xl ${
+          darkApproach ? "text-white" : "text-ink"
+        }`}
+      >
+        How we deliver {formatDeliverTitle(service)}
+        <span className="text-orange">.</span>
+      </h2>
+
+      <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {PROCESS.map((p) => (
+          <li
+            key={p.step}
+            className={
+              darkApproach
+                ? "card-dark p-6"
+                : "rounded-2xl border border-rule bg-white p-6"
+            }
+          >
+            <span className={`eyebrow ${darkApproach ? "text-orange" : "text-cobalt"}`}>
+              {p.step}
+            </span>
+            <h3
+              className={`mt-3 text-lg font-semibold ${
+                darkApproach ? "text-white" : "text-ink"
+              }`}
+            >
+              {p.title}
+            </h3>
+            <p
+              className={`mt-2 text-sm leading-relaxed ${
+                darkApproach ? "text-slate-300" : "text-muted"
+              }`}
+            >
+              {p.text}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      {relatedWork.length > 0 && (
+        <div className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className={`eyebrow mb-2 ${darkApproach ? "text-orange" : "text-cobalt"}`}>
+                Related work
+              </p>
+              <h3
+                className={`display text-2xl sm:text-3xl ${
+                  darkApproach ? "text-white" : "text-ink"
+                }`}
+              >
+                Systems that shipped
+              </h3>
+            </div>
+            <Link
+              to="/work"
+              className={`inline-flex items-center gap-1.5 text-sm font-semibold hover:underline ${
+                darkApproach ? "text-blue-300" : "text-cobalt"
+              }`}
+            >
+              All projects <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {relatedWork.map((p) => (
+              <article
+                key={p.title}
+                className={`${darkApproach ? "card-dark" : "card-light"} flex flex-col p-6`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className={`eyebrow ${darkApproach ? "text-orange" : "text-cobalt"}`}>
+                    {p.tag}
+                  </span>
+                  <span
+                    className={`font-mono text-xs ${
+                      darkApproach ? "text-slate-400" : "text-muted"
+                    }`}
+                  >
+                    {p.note}
+                  </span>
+                </div>
+                <h4
+                  className={`mt-3 text-xl font-semibold tracking-tight ${
+                    darkApproach ? "text-white" : "text-ink"
+                  }`}
+                >
+                  {p.title}
+                </h4>
+                <p
+                  className={`mt-2.5 flex-1 text-sm leading-relaxed ${
+                    darkApproach ? "text-slate-300" : "text-muted"
+                  }`}
+                >
+                  {p.text}
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {p.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs ${
+                        darkApproach
+                          ? "border border-white/10 bg-white/5 text-slate-300"
+                          : "bg-paper-2 text-muted"
+                      }`}
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Bottom CTA + Next service */}
+      <div
+        className={`mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl border p-7 sm:flex-row sm:items-center sm:p-10 ${
+          darkApproach
+            ? "border-white/12 bg-white/[0.04] backdrop-blur-sm"
+            : "border-rule bg-paper-2"
+        }`}
+      >
+        <div>
+          <p className={`eyebrow ${darkApproach ? "text-orange" : "text-cobalt"}`}>Next step</p>
+          <h3
+            className={`display mt-2 text-2xl sm:text-4xl ${
+              darkApproach ? "text-white" : "text-ink"
+            }`}
+          >
+            Let&apos;s map your workflow<span className="text-orange">.</span>
+          </h3>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <a
+              href={BOOK_HREF}
+              {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="btn btn-primary"
+            >
+              Book a discovery call <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <Link to="/contact" className={`btn ${darkApproach ? "btn-ghost-dark" : "btn-ghost"}`}>
+              Send a message <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+
+        <Link
+          to={nextService.path}
+          className={`group flex flex-col items-start rounded-2xl border px-5 py-4 transition sm:items-end ${
+            darkApproach
+              ? "border-white/15 bg-white/[0.06] hover:border-orange"
+              : "border-rule bg-white hover:border-cobalt"
+          }`}
+        >
+          <span className={`eyebrow ${darkApproach ? "text-slate-400" : "text-muted"}`}>
+            Next service · {nextService.num}
+          </span>
+          <span
+            className={`mt-1 inline-flex items-center gap-1.5 text-base font-semibold ${
+              darkApproach
+                ? "text-white group-hover:text-orange"
+                : "text-ink group-hover:text-cobalt"
+            }`}
+          >
+            {nextService.title} <ArrowRight className="h-4 w-4" />
+          </span>
+        </Link>
+      </div>
+    </div>
+  );
+
   return (
     <>
-      {ev ? (
+      {t.dark ? (
         <EvervaultSection
           id={service.anchor}
           className={`relative overflow-hidden ${t.wrap} on-dark`}
@@ -178,100 +376,20 @@ export function ServiceDetailPage({ service }: { service: Service }) {
         </section>
       )}
 
-      {/* Approach / Process */}
-      <section className="border-t border-rule bg-paper py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="eyebrow mb-4 text-cobalt">Approach</p>
-          <h2 className="display max-w-2xl text-3xl text-ink sm:text-5xl">
-            How we deliver {service.title.toLowerCase()}
-            <span className="text-orange">.</span>
-          </h2>
-
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS.map((p) => (
-              <li key={p.step} className="rounded-2xl border border-rule bg-white p-6">
-                <span className="eyebrow text-cobalt">{p.step}</span>
-                <h3 className="mt-3 text-lg font-semibold text-ink">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
-              </li>
-            ))}
-          </ol>
-
-          {relatedWork.length > 0 && (
-            <div className="mt-16">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="eyebrow mb-2 text-cobalt">Related work</p>
-                  <h3 className="display text-2xl text-ink sm:text-3xl">Systems that shipped</h3>
-                </div>
-                <Link
-                  to="/work"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt hover:underline"
-                >
-                  All projects <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-
-              <div className="mt-6 grid gap-5 md:grid-cols-2">
-                {relatedWork.map((p) => (
-                  <article key={p.title} className="card-light flex flex-col p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="eyebrow text-cobalt">{p.tag}</span>
-                      <span className="font-mono text-xs text-muted">{p.note}</span>
-                    </div>
-                    <h4 className="mt-3 text-xl font-semibold tracking-tight text-ink">
-                      {p.title}
-                    </h4>
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{p.text}</p>
-                    <ul className="mt-4 flex flex-wrap gap-1.5">
-                      {p.stack.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-full bg-paper-2 px-2.5 py-0.5 font-mono text-xs text-muted"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Bottom CTA + Next service */}
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl border border-rule bg-paper-2 p-7 sm:flex-row sm:items-center sm:p-10">
-            <div>
-              <p className="eyebrow text-cobalt">Next step</p>
-              <h3 className="display mt-2 text-2xl text-ink sm:text-4xl">
-                Let&apos;s map your workflow<span className="text-orange">.</span>
-              </h3>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a
-                  href={BOOK_HREF}
-                  {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="btn btn-primary"
-                >
-                  Book a discovery call <ArrowUpRight className="h-4 w-4" />
-                </a>
-                <Link to="/contact" className="btn btn-ghost">
-                  Send a message <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <Link
-              to={nextService.path}
-              className="group flex flex-col items-start rounded-2xl border border-rule bg-white px-5 py-4 transition hover:border-cobalt sm:items-end"
-            >
-              <span className="eyebrow text-muted">Next service · {nextService.num}</span>
-              <span className="mt-1 inline-flex items-center gap-1.5 text-base font-semibold text-ink group-hover:text-cobalt">
-                {nextService.title} <ArrowRight className="h-4 w-4" />
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {darkApproach ? (
+        <EvervaultSection
+          id={`${service.anchor}-approach`}
+          className="relative overflow-hidden border-t border-white/10 bg-obsidian py-16 text-white on-dark sm:py-24"
+          customCharacters={ev.chars}
+          gradientClass={ev.gradient}
+        >
+          {approachContent}
+        </EvervaultSection>
+      ) : (
+        <section className="border-t border-rule bg-paper py-16 sm:py-24">
+          {approachContent}
+        </section>
+      )}
 
       {kbDemoOpen && (
         <Suspense fallback={null}>

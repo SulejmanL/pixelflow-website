@@ -103,7 +103,7 @@ export const SERVICES: Service[] = [
     pitch: "Documentation your team and your customers can trust.",
     intro:
       "Knowledge bases go stale the moment the product moves faster than the docs. We audit, restructure and migrate them, then automate the part that usually breaks: keeping them current.",
-    theme: "tint",
+    theme: "navy",
     subs: [
       {
         title: "Audit & cleanup",
