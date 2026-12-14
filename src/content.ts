@@ -1,7 +1,7 @@
 export const EMAIL = "hello@pixelflow.cloud";
 
-/** Paste your Calendly (or Cal.com) link here when it exists. Empty = buttons scroll to the contact form. */
-export const CALENDLY_URL = "";
+/** Booking link. Empty = buttons scroll to the contact form. */
+export const CALENDLY_URL = "https://calendly.com/sulejman-lekovic/30min";
 export const BOOK_HREF = CALENDLY_URL || "#contact";
 export const BOOK_EXTERNAL = Boolean(CALENDLY_URL);
 
