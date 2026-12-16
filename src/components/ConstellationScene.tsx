@@ -59,10 +59,10 @@ const HUB_COLORS: Record<ServiceId, string> = {
 function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
   // Core anchor points along the right edge of the glass P (x ~ 0.25..0.29)
   const rawNodes: Array<Omit<GraphNode, "ox" | "oy" | "vx" | "vy" | "flash" | "phase">> = [
-    // 0, 1, 2: P emission anchors (upper/lower P bowl rim + glowing orange pixel cube)
-    { id: "p-top", nx: 0.275, ny: 0.36, r: 2.5, color: "#38bdf8", isCore: true },
-    { id: "p-mid", nx: 0.285, ny: 0.47, r: 2.5, color: "#60a5fa", isCore: true },
-    { id: "p-bot", nx: 0.165, ny: 0.67, r: 2.5, color: "#f97316", isCore: true },
+    // 0, 1, 2: P-flow emission anchors (upper/lower P bowl rim + glowing 'flow' base)
+    { id: "p-top", nx: 0.275, ny: 0.34, r: 2.5, color: "#38bdf8", isCore: true },
+    { id: "p-mid", nx: 0.285, ny: 0.46, r: 2.5, color: "#60a5fa", isCore: true },
+    { id: "p-bot", nx: 0.225, ny: 0.68, r: 2.5, color: "#38bdf8", isCore: true },
 
     // 3..7: 5 main interactive service hubs on staggered vertical tiers (pill centered below each node)
     { id: "ai", nx: 0.50, ny: 0.14, r: 7.5, color: HUB_COLORS.ai, serviceId: "ai", label: "AI Automations" },
@@ -759,36 +759,31 @@ export function ConstellationScene() {
       {/* Interactive 60fps Canvas layer */}
       <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
 
-      {/* Glassmorphic clickable Capital P Core Hub (left side of panel) */}
+      {/* Glassmorphic clickable P + flow Core Hub (left side of panel) */}
       <button
         type="button"
         onClick={handleIgniteP}
-        title="Click P to pulse the entire flow"
-        aria-label="Pixelflow P core — click to pulse all connections"
-        className="group absolute left-[4%] top-1/2 z-20 -translate-y-1/2 cursor-pointer rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:left-[6.5%] sm:p-2"
+        title="Click P flow to pulse the entire network"
+        aria-label="Pixelflow P flow core — click to pulse all connections"
+        className="group absolute left-[4%] top-1/2 z-20 -translate-y-1/2 cursor-pointer rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:left-[6.5%] sm:p-2"
       >
         <svg
           viewBox="0 0 120 156"
           fill="none"
-          className={`h-[8.25rem] w-auto transition-transform duration-300 group-hover:scale-[1.04] sm:h-[13rem] lg:h-[15.5rem] ${
+          className={`h-[8.5rem] w-auto transition-transform duration-300 group-hover:scale-[1.04] sm:h-[13.25rem] lg:h-[15.75rem] ${
             pIgniting ? "scale-[1.05]" : ""
           }`}
         >
           <defs>
-            <linearGradient id="pf-glass-stroke" x1="16" y1="10" x2="105" y2="108" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#7dd3fc" />
-              <stop offset="0.5" stopColor="#3b82f6" />
-              <stop offset="1" stopColor="#a78bfa" />
+            <linearGradient id="pf-glass-stroke" x1="20" y1="12" x2="102" y2="146" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#bae6fd" />
+              <stop offset="0.5" stopColor="#38bdf8" />
+              <stop offset="1" stopColor="#0ea5e9" />
             </linearGradient>
-            <linearGradient id="pf-glass-fill" x1="14" y1="10" x2="96" y2="108" gradientUnits="userSpaceOnUse">
+            <linearGradient id="pf-glass-fill" x1="22" y1="14" x2="98" y2="112" gradientUnits="userSpaceOnUse">
               <stop offset="0" stopColor="#38bdf8" stopOpacity="0.28" />
-              <stop offset="0.55" stopColor="#1448ff" stopOpacity="0.16" />
-              <stop offset="1" stopColor="#6366f1" stopOpacity="0.22" />
-            </linearGradient>
-            <linearGradient id="pf-orange-cube" x1="14" y1="118" x2="42" y2="146" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#fb923c" />
-              <stop offset="0.55" stopColor="#f97316" />
-              <stop offset="1" stopColor="#ea580c" />
+              <stop offset="0.55" stopColor="#0284c7" stopOpacity="0.18" />
+              <stop offset="1" stopColor="#0369a1" stopOpacity="0.24" />
             </linearGradient>
             <filter id="pf-glow" x="-35%" y="-35%" width="170%" height="170%">
               <feGaussianBlur stdDeviation="5" result="blur" />
@@ -797,8 +792,8 @@ export function ConstellationScene() {
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
-            <filter id="pf-orange-glow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="7" result="blur" />
+            <filter id="pf-flow-glow" x="-45%" y="-45%" width="190%" height="190%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -806,19 +801,36 @@ export function ConstellationScene() {
             </filter>
           </defs>
 
-          {/* Sculpted glass capital P outer + inner path */}
+          {/* Sculpted glowing cyan-blue P outer + inner path */}
           <path
-            d="M22 14 H62 C88 14 104 30 104 54 C104 78 88 94 62 94 H40 V106 C40 110 37 112 33 112 H22 C18 112 16 110 16 106 V20 C16 16 18 14 22 14 Z M40 36 V72 H61 C74 72 82 65 82 54 C82 43 74 36 61 36 H40 Z"
+            d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z M 47 34 V 68 H 66 C 77 68 83 61.5 83 51 C 83 40.5 77 34 66 34 H 47 Z"
             fillRule="evenodd"
             fill="url(#pf-glass-fill)"
             stroke="url(#pf-glass-stroke)"
-            strokeWidth="2.4"
+            strokeWidth="2.8"
+            strokeLinejoin="round"
             filter="url(#pf-glow)"
           />
 
-          {/* Animated white energy trace sweeping around P on click */}
+          {/* Signature internal curved flow channel inside the P stem */}
           <path
-            d="M22 14 H62 C88 14 104 30 104 54 C104 78 88 94 62 94 H40 V106 C40 110 37 112 33 112 H22 C18 112 16 110 16 106 V20 C16 16 18 14 22 14 Z"
+            d="M 21 97 C 28 94 33 85 37 78 C 40 72 43 69 47 68"
+            stroke="#7dd3fc"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            filter="url(#pf-flow-glow)"
+          />
+          <path
+            d="M 48 70 C 42 74 39 81 39 91 C 39 99 41 105 44 110"
+            stroke="#a5f3fc"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+            filter="url(#pf-flow-glow)"
+          />
+
+          {/* Animated white energy trace sweeping around P & flow channel on click */}
+          <path
+            d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z"
             fill="none"
             stroke="#ffffff"
             strokeWidth="3"
@@ -826,21 +838,26 @@ export function ConstellationScene() {
             className={pIgniting ? "pf-p-ignite" : "opacity-0"}
           />
 
-          {/* Glowing orange pixel cube foot */}
-          <rect
-            x="16"
-            y="120"
-            width="24"
-            height="24"
-            rx="6"
-            fill="url(#pf-orange-cube)"
-            stroke="#fed7aa"
-            strokeWidth="1.5"
-            filter="url(#pf-orange-glow)"
-            className={`transition-transform duration-300 origin-center ${
-              pIgniting ? "scale-110" : "group-hover:scale-105"
-            }`}
-          />
+          {/* Glowing outlined 'flow' wordmark beneath P (replacing the orange pixel dot) */}
+          <text
+            x="61"
+            y="144"
+            textAnchor="middle"
+            fontFamily="Outfit, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif"
+            fontWeight="700"
+            fontSize="35"
+            letterSpacing="1.5"
+            fill="#0ea5e9"
+            fillOpacity={pIgniting ? "0.38" : "0.2"}
+            stroke={pIgniting ? "#ffffff" : "#7dd3fc"}
+            strokeWidth="2"
+            strokeLinejoin="round"
+            filter="url(#pf-flow-glow)"
+            className="transition-all duration-300"
+            style={{ paintOrder: "stroke fill" }}
+          >
+            flow
+          </text>
         </svg>
       </button>
 

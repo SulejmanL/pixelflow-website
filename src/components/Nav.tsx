@@ -168,7 +168,7 @@ export function Nav() {
             className="group btn btn-brand !px-3.5 !py-2 text-xs sm:!px-5 sm:!py-2.5 sm:text-sm"
           >
             <span
-              className="h-2 w-2 rounded-[2.5px] bg-orange shadow-[0_0_8px_rgba(249,115,22,0.85)]"
+              className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"
               aria-hidden="true"
             />
             Book a call
