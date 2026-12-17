@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, CALENDLY_URL, EMAIL, SERVICES } from "../content";
+import { LAB_API_BASE } from "../lib/lab";
 import { Reveal } from "./Reveal";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -16,16 +17,20 @@ export function Contact() {
 
     setStatus("sending");
     try {
-      const body = new URLSearchParams();
-      data.forEach((v, k) => {
-        if (typeof v === "string") body.append(k, v);
-      });
-      const res = await fetch("/", {
+      const res = await fetch(`${LAB_API_BASE}/contact-form`, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") || "").trim(),
+          email: String(data.get("email") || "").trim(),
+          company: String(data.get("company") || "").trim(),
+          service: String(data.get("service") || "").trim(),
+          message: String(data.get("message") || "").trim(),
+          website: String(data.get("bot-field") || "").trim(),
+        }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean };
+      if (!res.ok || json.ok === false) throw new Error(String(res.status));
       form.reset();
       setStatus("sent");
     } catch {
@@ -75,13 +80,9 @@ export function Contact() {
           <Reveal delay={0.1}>
             <form
               name="contact"
-              method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
               onSubmit={onSubmit}
               className="space-y-4 rounded-3xl border border-rule bg-white p-6 shadow-[0_24px_50px_-28px_rgba(0,119,230,0.22)] sm:p-8"
             >
-              <input type="hidden" name="form-name" value="contact" />
               <p hidden>
                 <label>
                   Do not fill this out: <input name="bot-field" />
