@@ -11,6 +11,9 @@ const ServicesPage = lazy(() =>
 const ServiceDetailPage = lazy(() =>
   import("./pages/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage })),
 );
+const AILabPage = lazy(() =>
+  import("./pages/AILabPage").then((m) => ({ default: m.AILabPage })),
+);
 const WorkPage = lazy(() =>
   import("./pages/SectionPages").then((m) => ({ default: m.WorkPage })),
 );
@@ -63,6 +66,21 @@ function PageView() {
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <ServicesPage />
+        </Suspense>
+      </>
+    );
+  }
+
+  if (path === "/ai-lab") {
+    return (
+      <>
+        <RouteMeta
+          path="/ai-lab"
+          title="AI Lab | Live Done-For-You AI Demos | Pixelflow"
+          description="Try Pixelflow's done-for-you AI systems live: AI Reels, product photo to ad pack, and recording to help center article. We build, connect and run them for you."
+        />
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <AILabPage />
         </Suspense>
       </>
     );

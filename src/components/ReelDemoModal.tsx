@@ -11,53 +11,12 @@ import {
   X,
 } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF } from "../content";
+import { TurnstileWidget } from "./TurnstileWidget";
 
 const REEL_DEMO_API = "https://n8n.srv1528732.hstgr.cloud/webhook/reel-demo";
-const TURNSTILE_SITE_KEY = "0x4AAAAAAG0jmWULcDo6PN9w";
-const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 const POLL_MS = 6000;
 const MAX_POLLS = 50; // ~5 minutes
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
-
-type Turnstile = {
-  render: (
-    el: HTMLElement,
-    opts: {
-      sitekey: string;
-      callback: (token: string) => void;
-      "expired-callback": () => void;
-      "error-callback": () => void;
-      theme?: "light" | "dark" | "auto";
-    },
-  ) => string;
-  reset: (id?: string) => void;
-  remove: (id?: string) => void;
-};
-
-declare global {
-  interface Window {
-    turnstile?: Turnstile;
-  }
-}
-
-let turnstileLoader: Promise<void> | null = null;
-function loadTurnstile(): Promise<void> {
-  if (window.turnstile) return Promise.resolve();
-  if (!turnstileLoader) {
-    turnstileLoader = new Promise<void>((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = TURNSTILE_SRC;
-      s.async = true;
-      s.onload = () => resolve();
-      s.onerror = () => {
-        turnstileLoader = null;
-        reject(new Error("turnstile"));
-      };
-      document.head.appendChild(s);
-    });
-  }
-  return turnstileLoader;
-}
 
 type Plan = { brandName: string; hooks: string[]; scriptBeats: string[]; caption: string };
 type Phase = "form" | "rendering" | "done" | "error";
@@ -105,14 +64,12 @@ export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () =>
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [token, setToken] = useState("");
-  const [tsFailed, setTsFailed] = useState(false);
+  const [tsReset, setTsReset] = useState(0);
   const [plan, setPlan] = useState<Plan | null>(null);
   const [jobId, setJobId] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
   const [elapsed, setElapsed] = useState(0);
 
-  const tsBox = useRef<HTMLDivElement>(null);
-  const tsId = useRef<string | undefined>(undefined);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -128,37 +85,6 @@ export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () =>
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open, onClose]);
-
-  // Turnstile widget (only while the form is visible)
-  useEffect(() => {
-    if (!open || phase !== "form") return;
-    let cancelled = false;
-    loadTurnstile()
-      .then(() => {
-        if (cancelled || !tsBox.current || !window.turnstile) return;
-        tsId.current = window.turnstile.render(tsBox.current, {
-          sitekey: TURNSTILE_SITE_KEY,
-          theme: "light",
-          callback: (t) => setToken(t),
-          "expired-callback": () => setToken(""),
-          "error-callback": () => setToken(""),
-        });
-      })
-      .catch(() => {
-        if (!cancelled) setTsFailed(true);
-      });
-    return () => {
-      cancelled = true;
-      if (tsId.current && window.turnstile) {
-        try {
-          window.turnstile.remove(tsId.current);
-        } catch {
-          /* widget already gone */
-        }
-      }
-      tsId.current = undefined;
-    };
-  }, [open, phase]);
 
   // Poll the render job
   useEffect(() => {
@@ -255,8 +181,7 @@ export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () =>
       const data = await callApi(payload);
       if (!data.ok || !data.jobId) {
         setError(data.error || "Could not start your demo. Please try again.");
-        if (tsId.current && window.turnstile) window.turnstile.reset(tsId.current);
-        setToken("");
+        setTsReset((n) => n + 1);
         return;
       }
       setPlan(data.plan ?? null);
@@ -265,8 +190,7 @@ export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () =>
       setPhase("rendering");
     } catch {
       setError("Could not reach the demo server right now. Please try again in a moment.");
-      if (tsId.current && window.turnstile) window.turnstile.reset(tsId.current);
-      setToken("");
+      setTsReset((n) => n + 1);
     } finally {
       setSubmitting(false);
     }
@@ -421,12 +345,7 @@ export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () =>
                 />
               </div>
 
-              <div ref={tsBox} />
-              {tsFailed && (
-                <p className="text-xs text-muted">
-                  Security check could not load. Disable ad blockers for this page and reload.
-                </p>
-              )}
+              <TurnstileWidget onToken={setToken} resetSignal={tsReset} />
 
               {error && (
                 <div className="rounded-xl border border-orange/30 bg-orange/10 px-4 py-3 text-sm text-ink">

@@ -1,15 +1,18 @@
 import { lazy, Suspense, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, PROCESS, PROJECTS, SERVICES, type Service } from "../content";
+import {
+  getProjectVisual,
+  getSubVisual,
+  getToolIcon,
+  PROCESS_ICONS,
+  SERVICE_VISUALS,
+} from "../lib/serviceVisuals";
 import { EvervaultSection, type EvervaultVariant } from "../components/EvervaultBackground";
 import { Link } from "../lib/router";
 
 const KbDemoModal = lazy(() =>
   import("../components/KbDemoModal").then((m) => ({ default: m.KbDemoModal })),
-);
-
-const ReelDemoModal = lazy(() =>
-  import("../components/ReelDemoModal").then((m) => ({ default: m.ReelDemoModal })),
 );
 
 const THEME = {
@@ -28,18 +31,18 @@ const THEME = {
     chip: "border-rule bg-white text-ink/80",
   },
   dark: {
-    wrap: "bg-obsidian text-white",
+    wrap: "bg-gradient-to-br from-[#081b3d] via-[#0c2757] to-[#081d42] text-white",
     dark: true,
-    muted: "text-slate-400",
+    muted: "text-slate-300",
     card: "card-dark",
-    chip: "border-white/15 bg-white/5 text-slate-200",
+    chip: "border-sky-300/20 bg-white/[0.07] text-sky-100",
   },
   navy: {
-    wrap: "bg-navy text-white",
+    wrap: "bg-gradient-to-br from-[#081b3d] via-[#0c2757] to-[#081d42] text-white",
     dark: true,
-    muted: "text-slate-400",
+    muted: "text-slate-300",
     card: "card-dark",
-    chip: "border-white/15 bg-white/5 text-slate-200",
+    chip: "border-sky-300/20 bg-white/[0.07] text-sky-100",
   },
 } as const;
 
@@ -50,27 +53,27 @@ const EVERVAULT_META: Record<
   ai: {
     variant: "matrix",
     chars: "n8n{AI}webhook.agent->llm[01]#flow$apiΣ75",
-    gradient: "from-[#3b82f6] via-[#8b5cf6] to-[#fb923c]",
+    gradient: "from-[#0066e6] via-[#00b8ff] to-[#38bdf8]",
   },
   web: {
     variant: "constellation",
     chars: "",
-    gradient: "from-[#1448ff] via-[#38bdf8] to-[#f97316]",
+    gradient: "from-[#0077e6] via-[#38bdf8] to-[#06b6d4]",
   },
   kb: {
     variant: "kb-tree",
     chars: "",
-    gradient: "from-[#2563eb] via-[#6366f1] to-[#38bdf8]",
+    gradient: "from-[#0284c7] via-[#0ea5e9] to-[#38bdf8]",
   },
   cs: {
     variant: "cs-telemetry",
     chars: "",
-    gradient: "from-[#00a3e0] via-[#10b981] to-[#f97316]",
+    gradient: "from-[#10b981] via-[#0ea5e9] to-[#0077e6]",
   },
   seo: {
     variant: "seo-contours",
     chars: "",
-    gradient: "from-[#10b981] via-[#2563eb] to-[#f97316]",
+    gradient: "from-[#0ea5e9] via-[#0077e6] to-[#f97316]",
   },
 };
 
@@ -89,11 +92,12 @@ function formatDeliverTitle(service: Service): string {
  */
 export function ServiceDetailPage({ service }: { service: Service }) {
   const [kbDemoOpen, setKbDemoOpen] = useState(false);
-  const [reelDemoOpen, setReelDemoOpen] = useState(false);
   const t = THEME[service.theme];
   const ev = EVERVAULT_META[service.id];
+  const vis = SERVICE_VISUALS[service.id];
+  const ServiceIcon = vis.icon;
   const darkApproach = !t.dark;
-  const numColor = t.dark ? "text-orange" : "text-cobalt";
+  const numColor = t.dark ? "text-sky-300" : "text-cobalt";
 
   const idx = SERVICES.findIndex((s) => s.id === service.id);
   const nextService = SERVICES[(idx + 1) % SERVICES.length];
@@ -114,16 +118,24 @@ export function ServiceDetailPage({ service }: { service: Service }) {
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left: service overview */}
         <div className="min-w-0 lg:col-span-5">
-          <p className={`eyebrow mb-4 ${numColor}`}>{service.num} · Service</p>
+          <div className="mb-5 flex items-center gap-3.5">
+            <span
+              className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30`}
+            >
+              <ServiceIcon className="h-5 w-5" />
+            </span>
+            <p className={`eyebrow ${numColor}`}>
+              {service.num} · {vis.badgeText}
+            </p>
+          </div>
           <h1 className="display text-4xl sm:text-6xl">
             {service.title}
-            <span className="text-orange">.</span>
           </h1>
           <p className="mt-5 text-xl font-medium leading-snug">{service.pitch}</p>
           <p className={`mt-4 text-base leading-relaxed ${t.muted}`}>{service.intro}</p>
 
           <p className={`mt-6 flex items-start gap-2.5 text-sm leading-relaxed ${t.muted}`}>
-            <Check className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
             <span>
               <strong className={t.dark ? "text-white" : "text-ink"}>Best for: </strong>
               {service.bestFor}
@@ -131,11 +143,18 @@ export function ServiceDetailPage({ service }: { service: Service }) {
           </p>
 
           <ul className="mt-6 flex flex-wrap gap-2">
-            {service.tools.map((tool) => (
-              <li key={tool} className={`rounded-full border px-3 py-1 font-mono text-xs ${t.chip}`}>
-                {tool}
-              </li>
-            ))}
+            {service.tools.map((tool) => {
+              const ToolIcon = getToolIcon(tool);
+              return (
+                <li
+                  key={tool}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${t.chip}`}
+                >
+                  <ToolIcon className={`h-3.5 w-3.5 ${t.dark ? "text-sky-300" : "text-cobalt"}`} />
+                  {tool}
+                </li>
+              );
+            })}
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -152,7 +171,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                 onClick={() => setKbDemoOpen(true)}
                 className={`btn ${t.dark ? "btn-ghost-dark" : "btn-ghost"}`}
               >
-                <span className="h-2 w-2 rounded-full bg-orange" />
+                <span className="h-2 w-2 rounded-full bg-sky-400" />
                 Test on your site <ArrowRight className="h-4 w-4" />
               </button>
             )}
@@ -167,28 +186,40 @@ export function ServiceDetailPage({ service }: { service: Service }) {
               (service.id === "ai" && sub.title === "AI support assistants") ||
               (service.id === "kb" && sub.title === "AI-powered updates") ||
               isReelSub;
+            const demoBtnClass = `inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition hover:-translate-y-0.5 ${
+              t.dark
+                ? "border-cobalt/60 bg-cobalt/15 text-blue-200 hover:border-cobalt hover:bg-cobalt hover:text-white"
+                : "border-cobalt/40 bg-cobalt/10 text-cobalt hover:bg-cobalt hover:text-white"
+            }`;
+            const subVis = getSubVisual(sub.title, service.id);
+            const SubIcon = subVis.icon;
             return (
-              <article key={sub.title} className={`${t.card} flex h-full flex-col p-5 sm:p-7`}>
-                <p className={`eyebrow mb-4 ${numColor}`}>
-                  {service.num}.{i + 1}
-                </p>
+              <article key={sub.title} className={`group ${t.card} flex h-full flex-col p-5 sm:p-7`}>
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <span
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${subVis.bg} ${subVis.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                  >
+                    <SubIcon className="h-4.5 w-4.5" />
+                  </span>
+                  <p className={`eyebrow ${numColor}`}>
+                    {service.num}.{i + 1}
+                  </p>
+                </div>
                 <h2 className="text-xl font-semibold tracking-tight">{sub.title}</h2>
                 <p className={`mt-3 text-[0.95rem] leading-relaxed ${t.muted}`}>{sub.text}</p>
                 {showDemoBtn && (
                   <div className="mt-auto pt-5">
-                    <button
-                      type="button"
-                      onClick={() => (isReelSub ? setReelDemoOpen(true) : setKbDemoOpen(true))}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition hover:-translate-y-0.5 ${
-                        t.dark
-                          ? "border-cobalt/60 bg-cobalt/15 text-blue-200 hover:border-cobalt hover:bg-cobalt hover:text-white"
-                          : "border-cobalt/40 bg-cobalt/10 text-cobalt hover:bg-cobalt hover:text-white"
-                      }`}
-                    >
-                      <span className="h-1.5 w-1.5 rounded-full bg-orange" />
-                      {isReelSub ? "Try a free AI Reel" : "Test on your site"}{" "}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
+                    {isReelSub ? (
+                      <Link to="/ai-lab" className={demoBtnClass}>
+                        <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                        See it in the AI Lab <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    ) : (
+                      <button type="button" onClick={() => setKbDemoOpen(true)} className={demoBtnClass}>
+                        <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                        Test on your site <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                   </div>
                 )}
               </article>
@@ -201,52 +232,66 @@ export function ServiceDetailPage({ service }: { service: Service }) {
 
   const approachContent = (
     <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-      <p className={`eyebrow mb-4 ${darkApproach ? "text-orange" : "text-cobalt"}`}>Approach</p>
+      <p className={`eyebrow mb-4 ${darkApproach ? "text-sky-300" : "text-cobalt"}`}>Approach</p>
       <h2
         className={`display max-w-2xl text-3xl sm:text-5xl ${
           darkApproach ? "text-white" : "text-ink"
         }`}
       >
         How we deliver {formatDeliverTitle(service)}
-        <span className="text-orange">.</span>
       </h2>
 
       <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {PROCESS.map((p) => (
-          <li
-            key={p.step}
-            className={
-              darkApproach
-                ? "card-dark p-6"
-                : "rounded-2xl border border-rule bg-white p-6"
-            }
-          >
-            <span className={`eyebrow ${darkApproach ? "text-orange" : "text-cobalt"}`}>
-              {p.step}
-            </span>
-            <h3
-              className={`mt-3 text-lg font-semibold ${
-                darkApproach ? "text-white" : "text-ink"
+        {PROCESS.map((p, i) => {
+          const pi = PROCESS_ICONS[i % PROCESS_ICONS.length];
+          const PIcon = pi.icon;
+          return (
+            <li
+              key={p.step}
+              className={`group ${
+                darkApproach ? "card-dark p-6" : "card-light p-6"
               }`}
             >
-              {p.title}
-            </h3>
-            <p
-              className={`mt-2 text-sm leading-relaxed ${
-                darkApproach ? "text-slate-300" : "text-muted"
-              }`}
-            >
-              {p.text}
-            </p>
-          </li>
-        ))}
+              <div className="flex items-center justify-between">
+                <span
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${pi.bg} ${pi.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                >
+                  <PIcon className="h-4.5 w-4.5" />
+                </span>
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                    darkApproach
+                      ? "border-sky-300/20 bg-white/5 text-sky-300"
+                      : "border-rule bg-paper text-cobalt"
+                  }`}
+                >
+                  {p.step}
+                </span>
+              </div>
+              <h3
+                className={`mt-4 text-lg font-semibold ${
+                  darkApproach ? "text-white" : "text-ink"
+                }`}
+              >
+                {p.title}
+              </h3>
+              <p
+                className={`mt-2 text-sm leading-relaxed ${
+                  darkApproach ? "text-slate-300" : "text-muted"
+                }`}
+              >
+                {p.text}
+              </p>
+            </li>
+          );
+        })}
       </ol>
 
       {relatedWork.length > 0 && (
         <div className="mt-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className={`eyebrow mb-2 ${darkApproach ? "text-orange" : "text-cobalt"}`}>
+              <p className={`eyebrow mb-2 ${darkApproach ? "text-sky-300" : "text-cobalt"}`}>
                 Related work
               </p>
               <h3
@@ -268,53 +313,72 @@ export function ServiceDetailPage({ service }: { service: Service }) {
           </div>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {relatedWork.map((p) => (
-              <article
-                key={p.title}
-                className={`${darkApproach ? "card-dark" : "card-light"} flex flex-col p-6`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className={`eyebrow ${darkApproach ? "text-orange" : "text-cobalt"}`}>
-                    {p.tag}
-                  </span>
-                  <span
-                    className={`font-mono text-xs ${
-                      darkApproach ? "text-slate-400" : "text-muted"
-                    }`}
-                  >
-                    {p.note}
-                  </span>
-                </div>
-                <h4
-                  className={`mt-3 text-xl font-semibold tracking-tight ${
-                    darkApproach ? "text-white" : "text-ink"
-                  }`}
+            {relatedWork.map((p) => {
+              const pVis = getProjectVisual(p.title, p.services[0] ?? service.id);
+              const PIcon = pVis.icon;
+              return (
+                <article
+                  key={p.title}
+                  className={`group ${darkApproach ? "card-dark" : "card-light"} flex flex-col p-6`}
                 >
-                  {p.title}
-                </h4>
-                <p
-                  className={`mt-2.5 flex-1 text-sm leading-relaxed ${
-                    darkApproach ? "text-slate-300" : "text-muted"
-                  }`}
-                >
-                  {p.text}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {p.stack.map((tech) => (
-                    <li
-                      key={tech}
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs ${
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${pVis.bg} ${pVis.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                      >
+                        <PIcon className="h-5 w-5" />
+                      </span>
+                      <span className={`eyebrow ${darkApproach ? "text-sky-300" : "text-cobalt"}`}>
+                        {p.tag}
+                      </span>
+                    </div>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
                         darkApproach
-                          ? "border border-white/10 bg-white/5 text-slate-300"
-                          : "bg-paper-2 text-muted"
+                          ? "border-white/15 bg-white/5 text-slate-300"
+                          : "border-rule bg-paper text-muted"
                       }`}
                     >
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+                      {p.note}
+                    </span>
+                  </div>
+                  <h4
+                    className={`mt-4 text-xl font-semibold tracking-tight ${
+                      darkApproach ? "text-white" : "text-ink"
+                    }`}
+                  >
+                    {p.title}
+                  </h4>
+                  <p
+                    className={`mt-2.5 flex-1 text-sm leading-relaxed ${
+                      darkApproach ? "text-slate-300" : "text-muted"
+                    }`}
+                  >
+                    {p.text}
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-1.5">
+                    {p.stack.map((tech) => {
+                      const ToolIcon = getToolIcon(tech);
+                      return (
+                        <li
+                          key={tech}
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                            darkApproach
+                              ? "border-sky-300/20 bg-white/[0.06] text-sky-100"
+                              : "border-rule bg-paper text-ink/85"
+                          }`}
+                        >
+                          <ToolIcon
+                            className={`h-3.5 w-3.5 ${darkApproach ? "text-sky-300" : "text-cobalt"}`}
+                          />
+                          {tech}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         </div>
       )}
@@ -328,13 +392,13 @@ export function ServiceDetailPage({ service }: { service: Service }) {
         }`}
       >
         <div>
-          <p className={`eyebrow ${darkApproach ? "text-orange" : "text-cobalt"}`}>Next step</p>
+          <p className={`eyebrow ${darkApproach ? "text-sky-300" : "text-cobalt"}`}>Next step</p>
           <h3
             className={`display mt-2 text-2xl sm:text-4xl ${
               darkApproach ? "text-white" : "text-ink"
             }`}
           >
-            Let&apos;s map your workflow<span className="text-orange">.</span>
+            Let&apos;s map your workflow
           </h3>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <a
@@ -354,7 +418,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
           to={nextService.path}
           className={`group flex flex-col items-start rounded-2xl border px-5 py-4 transition sm:items-end ${
             darkApproach
-              ? "border-white/15 bg-white/[0.06] hover:border-orange"
+              ? "border-white/15 bg-white/[0.06] hover:border-sky-400"
               : "border-rule bg-white hover:border-cobalt"
           }`}
         >
@@ -364,7 +428,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
           <span
             className={`mt-1 inline-flex items-center gap-1.5 text-base font-semibold ${
               darkApproach
-                ? "text-white group-hover:text-orange"
+                ? "text-white group-hover:text-sky-300"
                 : "text-ink group-hover:text-cobalt"
             }`}
           >
@@ -396,7 +460,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
       {darkApproach ? (
         <EvervaultSection
           id={`${service.anchor}-approach`}
-          className="relative overflow-hidden border-t border-white/10 bg-obsidian py-16 text-white on-dark sm:py-24"
+          className="relative overflow-hidden border-t border-sky-400/20 bg-gradient-to-br from-[#081b3d] via-[#0c2757] to-[#081d42] py-16 text-white on-dark sm:py-24"
           variant={ev.variant}
           customCharacters={ev.chars}
           gradientClass={ev.gradient}
@@ -412,11 +476,6 @@ export function ServiceDetailPage({ service }: { service: Service }) {
       {kbDemoOpen && (
         <Suspense fallback={null}>
           <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
-        </Suspense>
-      )}
-      {reelDemoOpen && (
-        <Suspense fallback={null}>
-          <ReelDemoModal open={reelDemoOpen} onClose={() => setReelDemoOpen(false)} />
         </Suspense>
       )}
     </>

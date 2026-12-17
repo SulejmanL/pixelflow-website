@@ -34,22 +34,24 @@ export function Contact() {
   };
 
   const field =
-    "w-full rounded-xl border border-white/15 bg-black/40 px-4 py-3.5 text-base sm:text-[0.95rem] text-white placeholder:text-slate-500 outline-none transition focus:border-cobalt focus:bg-black/60";
+    "w-full rounded-xl border border-rule bg-paper px-4 py-3.5 text-base sm:text-[0.95rem] text-ink placeholder:text-muted/70 outline-none transition focus:border-cobalt focus:bg-white";
 
   return (
-    <section id="contact" className="on-dark relative overflow-hidden bg-obsidian text-white" aria-labelledby="contact-title">
-      <div className="grid-bg-dark absolute inset-0" aria-hidden="true" />
-      <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-cobalt/20 blur-[120px]" aria-hidden="true" />
+    <section id="contact" className="relative overflow-hidden bg-paper text-ink" aria-labelledby="contact-title">
+      <div className="grid-bg absolute inset-0" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(0,184,255,0.16)_0%,rgba(0,184,255,0)_70%)]"
+        aria-hidden="true"
+      />
 
-      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-14 px-5 py-16 sm:px-8 sm:py-28 lg:grid-cols-12">
+      <div className="relative mx-auto grid grid-cols-1 max-w-7xl gap-14 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-6">
           <Reveal>
-            <p className="eyebrow mb-5 text-periwinkle">Free 30-minute discovery call</p>
+            <p className="eyebrow mb-5 text-cobalt">Free 30-minute discovery call</p>
             <h2 id="contact-title" className="display text-5xl sm:text-7xl lg:text-8xl">
               Let&rsquo;s <span className="accent-serif">talk</span>
-              <span className="text-orange">.</span>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-400">
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
               Tell us what is slowing your team down, or what you want to launch. We reply within
               one business day.
             </p>
@@ -62,8 +64,8 @@ export function Contact() {
               >
                 {CALENDLY_URL ? "Book a discovery call" : "Send a message"} <ArrowUpRight className="h-4 w-4" />
               </a>
-              <a href={`mailto:${EMAIL}`} className="btn btn-ghost-dark">
-                <Mail className="h-4 w-4" /> {EMAIL}
+              <a href={`mailto:${EMAIL}`} className="btn btn-ghost">
+                <Mail className="h-4 w-4 text-cobalt" /> {EMAIL}
               </a>
             </div>
           </Reveal>
@@ -77,7 +79,7 @@ export function Contact() {
               data-netlify="true"
               netlify-honeypot="bot-field"
               onSubmit={onSubmit}
-              className="space-y-4 rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur sm:p-8"
+              className="space-y-4 rounded-3xl border border-rule bg-white p-6 shadow-[0_24px_50px_-28px_rgba(0,119,230,0.22)] sm:p-8"
             >
               <input type="hidden" name="form-name" value="contact" />
               <p hidden>
@@ -133,12 +135,12 @@ export function Contact() {
               </button>
 
               {status === "sent" && (
-                <p role="status" className="text-center text-sm text-emerald-400">
+                <p role="status" className="text-center text-sm font-medium text-emerald-700">
                   Thanks! Your message is on its way. We will reply within one business day.
                 </p>
               )}
               {status === "error" && (
-                <p role="alert" className="text-center text-sm text-rose-400">
+                <p role="alert" className="text-center text-sm font-medium text-rose-600">
                   Something went wrong. Please email us at{" "}
                   <a className="underline" href={`mailto:${EMAIL}`}>
                     {EMAIL}

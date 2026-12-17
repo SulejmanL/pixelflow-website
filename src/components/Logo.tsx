@@ -1,61 +1,88 @@
 import { useId } from "react";
 
-/** Standalone glowing cyan-blue P + flow emblem for cards, badges, and favicons. */
-export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
+/**
+ * High-craft neon cyan-blue P + flow emblem faithful to the brand artwork:
+ * deep sapphire luminous fill, glowing cyan outer & inner outline,
+ * signature curved flow channel in the stem, and rounded geometric 'flow' underneath.
+ */
+export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
   const id = useId();
   return (
     <svg viewBox="0 0 120 156" fill="none" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}-stroke`} x1="20" y1="12" x2="102" y2="146" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#7dd3fc" />
-          <stop offset="0.55" stopColor="#38bdf8" />
-          <stop offset="1" stopColor="#0ea5e9" />
+        <filter id={`${id}-glow`} x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="3.2" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <linearGradient id={`${id}-body`} x1="20" y1="12" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0ea5ff" stopOpacity="0.68" />
+          <stop offset="48%" stopColor="#0066db" stopOpacity="0.58" />
+          <stop offset="100%" stopColor="#023482" stopOpacity="0.72" />
         </linearGradient>
-        <linearGradient id={`${id}-fill`} x1="22" y1="14" x2="98" y2="112" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#38bdf8" stopOpacity="0.32" />
-          <stop offset="0.6" stopColor="#0284c7" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#0369a1" stopOpacity="0.28" />
+        <linearGradient id={`${id}-neon`} x1="18" y1="10" x2="106" y2="148" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#aef6ff" />
+          <stop offset="45%" stopColor="#38d9ff" />
+          <stop offset="100%" stopColor="#0ea5ff" />
+        </linearGradient>
+        <linearGradient id={`${id}-flow-fill`} x1="20" y1="118" x2="100" y2="148" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#38d9ff" stopOpacity="0.38" />
+          <stop offset="100%" stopColor="#0077e6" stopOpacity="0.45" />
         </linearGradient>
       </defs>
 
-      {/* Main P body with rounded outer & inner geometry */}
+      {/* Soft ambient cyan halo behind the P */}
       <path
         d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z M 47 34 V 68 H 66 C 77 68 83 61.5 83 51 C 83 40.5 77 34 66 34 H 47 Z"
         fillRule="evenodd"
-        fill={`url(#${id}-fill)`}
-        stroke={`url(#${id}-stroke)`}
-        strokeWidth="3.8"
+        stroke="#00b8ff"
+        strokeOpacity="0.45"
+        strokeWidth="7.5"
+        strokeLinejoin="round"
+        filter={`url(#${id}-glow)`}
+      />
+
+      {/* Main luminous P body */}
+      <path
+        d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z M 47 34 V 68 H 66 C 77 68 83 61.5 83 51 C 83 40.5 77 34 66 34 H 47 Z"
+        fillRule="evenodd"
+        fill={`url(#${id}-body)`}
+        stroke={`url(#${id}-neon)`}
+        strokeWidth="3.6"
         strokeLinejoin="round"
       />
 
-      {/* Signature internal curved flow channel inside the P stem */}
+      {/* Signature curved flow channel inside the P stem */}
       <path
-        d="M 21 97 C 28 94 33 85 37 78 C 40 72 43 69 47 68"
-        stroke="#7dd3fc"
-        strokeWidth="2.8"
+        d="M 21 97 C 27 94 31 87 35 80 C 39 73 43 69 47 68"
+        stroke="#aef6ff"
+        strokeWidth="3"
         strokeLinecap="round"
+        filter={`url(#${id}-glow)`}
       />
       <path
-        d="M 48 70 C 42 74 39 81 39 91 C 39 99 41 105 44 110"
-        stroke="#a5f3fc"
-        strokeWidth="2.4"
+        d="M 48 69 C 42 74 39 81 39 91 C 39 99 41 105 44 110"
+        stroke="#67e8f9"
+        strokeWidth="2.5"
         strokeLinecap="round"
       />
 
-      {/* Outlined glowing 'flow' wordmark beneath P */}
+      {/* Rounded geometric neon 'flow' wordmark */}
       <text
         x="61"
         y="144"
         textAnchor="middle"
-        fontFamily="Outfit, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif"
+        fontFamily="Comfortaa, Outfit, ui-sans-serif, sans-serif"
         fontWeight="700"
-        fontSize="35"
-        letterSpacing="1.5"
-        fill="#0ea5e9"
-        fillOpacity="0.24"
-        stroke="#7dd3fc"
-        strokeWidth="2.2"
+        fontSize="33"
+        letterSpacing="1.2"
+        fill={`url(#${id}-flow-fill)`}
+        stroke={`url(#${id}-neon)`}
+        strokeWidth="2.4"
         strokeLinejoin="round"
+        filter={`url(#${id}-glow)`}
         style={{ paintOrder: "stroke fill" }}
       >
         flow
@@ -65,30 +92,31 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
 }
 
 /**
- * Full wordmark: glowing P-flow emblem badge paired with refined `pixelflow` in Outfit.
+ * Full brand lockup: glowing neon P-flow emblem paired with crisp `pixel` + rounded cyan `flow`.
  */
 export function Logo({ className = "", dark = false }: { className?: string; dark?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-2.5 font-brand leading-none tracking-[-0.035em] select-none ${
+      className={`inline-flex items-center gap-2.5 leading-none select-none ${
         dark ? "text-white" : "text-ink"
       } ${className}`}
       aria-label="pixelflow"
     >
       <span
-        className="inline-flex h-[1.32em] w-[1.32em] shrink-0 items-center justify-center rounded-[0.32em] border border-sky-400/35 bg-[#070f24] p-[0.14em] shadow-[0_6px_18px_-6px_rgba(14,165,233,0.55)]"
+        className="relative inline-flex h-[1.48em] w-[1.48em] shrink-0 items-center justify-center rounded-[0.36em] border border-sky-400/45 bg-gradient-to-b from-[#061533] to-[#030918] p-[0.12em] shadow-[0_6px_20px_-4px_rgba(0,184,255,0.6),inset_0_1px_0_rgba(174,246,255,0.28)]"
         aria-hidden="true"
       >
         <LogoMark className="h-full w-full" />
       </span>
       <span className="inline-flex items-baseline">
-        <span className="font-bold">pixel</span>
+        <span className="font-brand font-bold tracking-[-0.035em]">pixel</span>
         <span
           className={
             dark
-              ? "font-semibold text-sky-300"
-              : "bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#38bdf8] bg-clip-text font-semibold text-transparent"
+              ? "font-bold tracking-[-0.02em] text-[#5ce1ff] drop-shadow-[0_0_12px_rgba(56,224,255,0.45)]"
+              : "bg-gradient-to-r from-[#0060df] via-[#0095f6] to-[#00c6ff] bg-clip-text font-bold tracking-[-0.02em] text-transparent"
           }
+          style={{ fontFamily: "var(--font-flow)" }}
         >
           flow
         </span>

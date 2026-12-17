@@ -37,7 +37,7 @@ export function MovingBorderCard({
       </div>
 
       <div
-        className={`relative h-full w-full border border-white/[0.07] bg-[#070c1a]/95 ${className}`}
+        className={`relative h-full w-full border border-sky-300/15 bg-[#0a214d]/95 ${className}`}
         style={{ borderRadius: `calc(${borderRadius} - 1.5px)` }}
       >
         {children}

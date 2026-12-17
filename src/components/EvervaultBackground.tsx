@@ -441,7 +441,7 @@ export function EvervaultSection({
     setActive(false);
   };
 
-  const maskImage = useMotionTemplate`radial-gradient(380px at ${mouseX}px ${mouseY}px, white, transparent)`;
+  const maskImage = useMotionTemplate`radial-gradient(340px at ${mouseX}px ${mouseY}px, white, transparent)`;
   const maskStyle = { maskImage, WebkitMaskImage: maskImage };
   const isMatrix = variant === "matrix";
   const fullText = isMatrix && seed ? seed + seed + seed : "";
@@ -460,17 +460,17 @@ export function EvervaultSection({
           <motion.div
             style={maskStyle}
             className={`absolute inset-0 bg-gradient-to-r ${gradientClass} transition-opacity duration-500 ${
-              active ? (isMatrix ? "opacity-90" : "opacity-65") : "opacity-0"
+              active ? (isMatrix ? "opacity-25" : "opacity-30") : "opacity-0"
             }`}
           />
           <motion.div
             style={maskStyle}
             className={`absolute inset-0 transition-opacity duration-500 ${
-              isMatrix ? "mix-blend-overlay" : ""
-            } ${active ? "opacity-100" : "opacity-0"}`}
+              isMatrix ? "mix-blend-screen" : ""
+            } ${active ? (isMatrix ? "opacity-30" : "opacity-45") : "opacity-0"}`}
           >
             {isMatrix ? (
-              <p className="absolute inset-0 font-mono text-xs font-bold leading-[1.15rem] tracking-wider break-all whitespace-pre-wrap text-white">
+              <p className="absolute inset-0 font-mono text-xs font-medium leading-[1.2rem] tracking-wider break-all whitespace-pre-wrap text-sky-200/80">
                 {fullText}
               </p>
             ) : (
@@ -479,6 +479,10 @@ export function EvervaultSection({
           </motion.div>
         </div>
       )}
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian/20 via-transparent to-obsidian/35"
+        aria-hidden="true"
+      />
       {children}
     </section>
   );

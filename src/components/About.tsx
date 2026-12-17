@@ -7,6 +7,7 @@ import {
   LINKS,
   PROCESS,
 } from "../content";
+import { getToolIcon, PROCESS_ICONS } from "../lib/serviceVisuals";
 import { Reveal } from "./Reveal";
 import { LogoMark } from "./Logo";
 
@@ -19,7 +20,6 @@ export function About() {
             <p className="eyebrow mb-5 text-cobalt">About the studio</p>
             <h2 id="about-title" className="display text-3xl sm:text-6xl">
               About <span className="accent-serif">pixelflow</span>
-              <span className="text-orange">.</span>
             </h2>
             <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed text-muted">
               We are an independent AI automation, web design and support operations studio. With
@@ -33,16 +33,29 @@ export function About() {
             </p>
           </Reveal>
 
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2">
-            {PROCESS.map((p, i) => (
-              <Reveal key={p.step} delay={i * 0.07}>
-                <li className="card-light h-full p-6">
-                  <p className="eyebrow text-cobalt">{p.step}</p>
-                  <h3 className="mt-3 text-xl font-semibold tracking-tight">{p.title}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{p.text}</p>
-                </li>
-              </Reveal>
-            ))}
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2">
+            {PROCESS.map((p, i) => {
+              const pi = PROCESS_ICONS[i % PROCESS_ICONS.length];
+              const PIcon = pi.icon;
+              return (
+                <Reveal key={p.step} delay={i * 0.06}>
+                  <li className="group card-light h-full p-6">
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${pi.bg} ${pi.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                      >
+                        <PIcon className="h-4.5 w-4.5" />
+                      </span>
+                      <span className="rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cobalt">
+                        {p.step}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-xl font-semibold tracking-tight">{p.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+                  </li>
+                </Reveal>
+              );
+            })}
           </ol>
         </div>
 
@@ -50,8 +63,8 @@ export function About() {
           <Reveal delay={0.1}>
             <div className="rounded-[1.5rem] border border-rule bg-white p-6 shadow-sm sm:p-8">
               <div className="flex items-center gap-4">
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-navy shadow-md shadow-navy/15">
-                  <LogoMark className="h-9 w-9" />
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-sky-400/40 bg-gradient-to-b from-[#061533] to-[#030918] p-2 shadow-[0_10px_28px_-6px_rgba(0,184,255,0.5)]">
+                  <LogoMark className="h-full w-full" />
                 </div>
                 <div>
                   <p className="eyebrow text-cobalt">Founder</p>
@@ -67,7 +80,7 @@ export function About() {
                     key={item.org}
                     className="relative border-l-2 border-rule pl-4 transition-colors hover:border-cobalt"
                   >
-                    <span className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-orange" />
+                    <span className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-cobalt" />
                     <div className="flex flex-wrap items-baseline justify-between gap-x-2">
                       <span className="text-sm font-semibold text-ink">{item.org}</span>
                       <span className="font-mono text-[11px] text-cobalt">{item.role}</span>
@@ -79,14 +92,18 @@ export function About() {
 
               <p className="eyebrow mt-7 text-muted">Core stack</p>
               <ul className="mt-3 flex flex-wrap gap-1.5">
-                {CORE_STACK.map((tool) => (
-                  <li
-                    key={tool}
-                    className="rounded-full border border-rule bg-paper px-3 py-1 font-mono text-[11px] font-medium text-ink/85"
-                  >
-                    {tool}
-                  </li>
-                ))}
+                {CORE_STACK.map((tool) => {
+                  const ToolIcon = getToolIcon(tool);
+                  return (
+                    <li
+                      key={tool}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink/85"
+                    >
+                      <ToolIcon className="h-3.5 w-3.5 text-cobalt" />
+                      {tool}
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-5 text-sm font-semibold">

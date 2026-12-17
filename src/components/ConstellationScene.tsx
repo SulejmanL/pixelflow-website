@@ -53,7 +53,7 @@ const HUB_COLORS: Record<ServiceId, string> = {
   web: "#60a5fa",
   kb: "#3b82f6",
   cs: "#22d3ee",
-  seo: "#f97316",
+  seo: "#2dd4bf",
 };
 
 function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
@@ -88,11 +88,11 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     { id: "s14", nx: 0.55, ny: 0.81, r: 3.6, color: "#60a5fa" },
     { id: "s15", nx: 0.66, ny: 0.77, r: 4.3, color: "#a78bfa" },
     { id: "s16", nx: 0.70, ny: 0.56, r: 4.0, color: "#a78bfa" },
-    { id: "s17", nx: 0.75, ny: 0.73, r: 3.6, color: "#f97316" },
-    { id: "s18", nx: 0.82, ny: 0.80, r: 3.8, color: "#f97316" },
-    { id: "s19", nx: 0.91, ny: 0.74, r: 3.6, color: "#f97316" },
-    { id: "s20", nx: 0.93, ny: 0.63, r: 3.5, color: "#f97316" },
-    { id: "s21", nx: 0.91, ny: 0.50, r: 3.6, color: "#fb923c" },
+    { id: "s17", nx: 0.75, ny: 0.73, r: 3.6, color: "#2dd4bf" },
+    { id: "s18", nx: 0.82, ny: 0.80, r: 3.8, color: "#22d3ee" },
+    { id: "s19", nx: 0.91, ny: 0.74, r: 3.6, color: "#38bdf8" },
+    { id: "s20", nx: 0.93, ny: 0.63, r: 3.5, color: "#2dd4bf" },
+    { id: "s21", nx: 0.91, ny: 0.50, r: 3.6, color: "#67e8f9" },
   ];
 
   const nodes: GraphNode[] = rawNodes.map((n, i) => ({
@@ -775,25 +775,32 @@ export function ConstellationScene() {
           }`}
         >
           <defs>
-            <linearGradient id="pf-glass-stroke" x1="20" y1="12" x2="102" y2="146" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#bae6fd" />
-              <stop offset="0.5" stopColor="#38bdf8" />
-              <stop offset="1" stopColor="#0ea5e9" />
+            <linearGradient id="pf-glass-stroke" x1="18" y1="10" x2="106" y2="148" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#c8f7ff" />
+              <stop offset="45%" stopColor="#4de1ff" />
+              <stop offset="100%" stopColor="#0ea5ff" />
             </linearGradient>
-            <linearGradient id="pf-glass-fill" x1="22" y1="14" x2="98" y2="112" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#38bdf8" stopOpacity="0.28" />
-              <stop offset="0.55" stopColor="#0284c7" stopOpacity="0.18" />
-              <stop offset="1" stopColor="#0369a1" stopOpacity="0.24" />
+            <linearGradient id="pf-glass-fill" x1="20" y1="12" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0ea5ff" stopOpacity="0.82" />
+              <stop offset="50%" stopColor="#0066db" stopOpacity="0.74" />
+              <stop offset="100%" stopColor="#022e73" stopOpacity="0.85" />
             </linearGradient>
+            <linearGradient id="pf-flow-fill" x1="20" y1="118" x2="100" y2="148" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#38d9ff" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#0077e6" stopOpacity="0.58" />
+            </linearGradient>
+            <filter id="pf-halo" x="-45%" y="-45%" width="190%" height="190%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+            </filter>
             <filter id="pf-glow" x="-35%" y="-35%" width="170%" height="170%">
-              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feGaussianBlur stdDeviation="3.4" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
             <filter id="pf-flow-glow" x="-45%" y="-45%" width="190%" height="190%">
-              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feGaussianBlur stdDeviation="2.6" result="blur" />
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
@@ -801,29 +808,40 @@ export function ConstellationScene() {
             </filter>
           </defs>
 
-          {/* Sculpted glowing cyan-blue P outer + inner path */}
+          {/* Soft ambient neon cyan outer halo */}
+          <path
+            d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z M 47 34 V 68 H 66 C 77 68 83 61.5 83 51 C 83 40.5 77 34 66 34 H 47 Z"
+            fillRule="evenodd"
+            stroke="#00b8ff"
+            strokeOpacity="0.72"
+            strokeWidth="8"
+            strokeLinejoin="round"
+            filter="url(#pf-halo)"
+          />
+
+          {/* Sculpted glowing cyan-blue P body */}
           <path
             d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z M 47 34 V 68 H 66 C 77 68 83 61.5 83 51 C 83 40.5 77 34 66 34 H 47 Z"
             fillRule="evenodd"
             fill="url(#pf-glass-fill)"
             stroke="url(#pf-glass-stroke)"
-            strokeWidth="2.8"
+            strokeWidth="3.6"
             strokeLinejoin="round"
             filter="url(#pf-glow)"
           />
 
           {/* Signature internal curved flow channel inside the P stem */}
           <path
-            d="M 21 97 C 28 94 33 85 37 78 C 40 72 43 69 47 68"
-            stroke="#7dd3fc"
-            strokeWidth="2.5"
+            d="M 21 97 C 27 94 31 87 35 80 C 39 73 43 69 47 68"
+            stroke="#c8f7ff"
+            strokeWidth="3"
             strokeLinecap="round"
             filter="url(#pf-flow-glow)"
           />
           <path
-            d="M 48 70 C 42 74 39 81 39 91 C 39 99 41 105 44 110"
-            stroke="#a5f3fc"
-            strokeWidth="2.1"
+            d="M 48 69 C 42 74 39 81 39 91 C 39 99 41 105 44 110"
+            stroke="#67e8f9"
+            strokeWidth="2.4"
             strokeLinecap="round"
             filter="url(#pf-flow-glow)"
           />
@@ -833,24 +851,23 @@ export function ConstellationScene() {
             d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z"
             fill="none"
             stroke="#ffffff"
-            strokeWidth="3"
+            strokeWidth="3.2"
             strokeLinecap="round"
             className={pIgniting ? "pf-p-ignite" : "opacity-0"}
           />
 
-          {/* Glowing outlined 'flow' wordmark beneath P (replacing the orange pixel dot) */}
+          {/* Glowing outlined rounded geometric 'flow' wordmark beneath P */}
           <text
             x="61"
             y="144"
             textAnchor="middle"
-            fontFamily="Outfit, 'Space Grotesk', ui-sans-serif, system-ui, sans-serif"
+            fontFamily="Comfortaa, Outfit, ui-sans-serif, sans-serif"
             fontWeight="700"
-            fontSize="35"
-            letterSpacing="1.5"
-            fill="#0ea5e9"
-            fillOpacity={pIgniting ? "0.38" : "0.2"}
-            stroke={pIgniting ? "#ffffff" : "#7dd3fc"}
-            strokeWidth="2"
+            fontSize="33"
+            letterSpacing="1.2"
+            fill="url(#pf-flow-fill)"
+            stroke={pIgniting ? "#ffffff" : "url(#pf-glass-stroke)"}
+            strokeWidth="2.4"
             strokeLinejoin="round"
             filter="url(#pf-flow-glow)"
             className="transition-all duration-300"

@@ -7,6 +7,7 @@ import { Link, useRouter } from "../lib/router";
 const TOP_LINKS = [
   { label: "Work", to: "/work" },
   { label: "About", to: "/about" },
+  { label: "AI Lab", to: "/ai-lab" },
   { label: "Contact", to: "/contact" },
 ];
 

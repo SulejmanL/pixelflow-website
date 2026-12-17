@@ -16,7 +16,7 @@ export function Hero() {
     <section id="top" className="relative isolate overflow-hidden pt-24 sm:pt-28">
       <div className="grid-bg absolute inset-0 -z-10" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -right-32 top-6 -z-10 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(20,72,255,0.14)_0%,rgba(20,72,255,0)_70%)]"
+        className="pointer-events-none absolute -right-32 top-6 -z-10 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(0,184,255,0.16)_0%,rgba(0,149,255,0)_70%)]"
         aria-hidden="true"
       />
 
@@ -32,7 +32,6 @@ export function Hero() {
             From manual
             <br />
             to <span className="accent-serif text-[1.08em]">flowing</span>
-            <span className="text-orange">.</span>
           </h1>
 
           <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
@@ -48,6 +47,12 @@ export function Hero() {
             >
               Book a discovery call <ArrowUpRight className="h-4 w-4" />
             </a>
+            <Link
+              to="/ai-lab"
+              className="btn btn-ghost"
+            >
+              Try the AI Lab
+            </Link>
             <a href="#services-overview" className="btn btn-ghost">
               See services <ArrowDown className="h-4 w-4" />
             </a>
