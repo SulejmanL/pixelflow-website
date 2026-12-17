@@ -1,4 +1,4 @@
-export const EMAIL = "hello@pixelflow.cloud";
+export const EMAIL = "sulejman@pixelflow.cloud";
 
 /** Booking link. Empty = buttons scroll to the contact form. */
 export const CALENDLY_URL = "https://calendly.com/sulejman-lekovic/30min";
