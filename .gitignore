@@ -13,6 +13,16 @@ dist-ssr
 archive
 bot
 *.local
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*service-account*.json
+*vertex*key*.json
+*credentials*.json
 
 # Editor directories and files
 .vscode/*

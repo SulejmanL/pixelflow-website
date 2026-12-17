@@ -3,17 +3,24 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, CALENDLY_URL, EMAIL, SERVICES } from "../content";
 import { LAB_API_BASE } from "../lib/lab";
 import { Reveal } from "./Reveal";
+import { TurnstileWidget } from "./TurnstileWidget";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "verify";
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
+  const [token, setToken] = useState("");
+  const [tsReset, setTsReset] = useState(0);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
     if (data.get("bot-field")) return;
+    if (!token) {
+      setStatus("verify");
+      return;
+    }
 
     setStatus("sending");
     try {
@@ -27,13 +34,18 @@ export function Contact() {
           service: String(data.get("service") || "").trim(),
           message: String(data.get("message") || "").trim(),
           website: String(data.get("bot-field") || "").trim(),
+          turnstileToken: token,
         }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean };
       if (!res.ok || json.ok === false) throw new Error(String(res.status));
       form.reset();
+      setToken("");
+      setTsReset((n) => n + 1);
       setStatus("sent");
     } catch {
+      setToken("");
+      setTsReset((n) => n + 1);
       setStatus("error");
     }
   };
@@ -127,6 +139,8 @@ export function Contact() {
                 <textarea className={field} name="message" rows={4} placeholder="A few lines about your project or problem" required />
               </label>
 
+              <TurnstileWidget onToken={setToken} resetSignal={tsReset} />
+
               <button
                 type="submit"
                 disabled={status === "sending"}
@@ -134,6 +148,12 @@ export function Contact() {
               >
                 {status === "sending" ? "Sending..." : "Send message"} <ArrowUpRight className="h-4 w-4" />
               </button>
+
+              {status === "verify" && (
+                <p role="alert" className="text-center text-sm font-medium text-amber-700">
+                  Please complete the security check above before sending.
+                </p>
+              )}
 
               {status === "sent" && (
                 <p role="status" className="text-center text-sm font-medium text-emerald-700">

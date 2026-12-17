@@ -300,7 +300,7 @@
       $('.epick').hidden = true;
       syncViewport();
     }
-    if (a === 'book') window.open(BOOKING_URL, '_blank', 'noopener');
+    if (a === 'book') window.open(BOOKING_URL, '_blank', 'noopener,noreferrer');
     if (a === 'send-lead') lead();
   });
 })();
