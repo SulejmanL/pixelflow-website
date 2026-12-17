@@ -1,0 +1,11 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/pixelbot-avatar.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/pixelbot.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
