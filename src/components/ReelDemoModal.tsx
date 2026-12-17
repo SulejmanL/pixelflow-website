@@ -11,9 +11,11 @@ import {
   X,
 } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF } from "../content";
+import { LAB_ENDPOINTS, LabOfflineError, postJson } from "../lib/lab";
+import { LabPausedNotice } from "./LabPausedNotice";
 import { TurnstileWidget } from "./TurnstileWidget";
 
-const REEL_DEMO_API = "https://n8n.srv1528732.hstgr.cloud/webhook/reel-demo";
+const REEL_DEMO_API = LAB_ENDPOINTS.reels;
 const POLL_MS = 6000;
 const MAX_POLLS = 50; // ~5 minutes
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -39,22 +41,26 @@ function fileToBase64(file: File): Promise<string> {
 }
 
 async function callApi(payload: Record<string, unknown>) {
-  const res = await fetch(REEL_DEMO_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  return (await res.json()) as {
+  return postJson<{
     ok: boolean;
     error?: string;
     status?: "processing" | "done" | "failed";
     jobId?: string;
     videoUrl?: string;
     plan?: Plan;
-  };
+  }>(REEL_DEMO_API, payload);
 }
 
-export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function ReelDemoModal({
+  open,
+  paused = false,
+  onClose,
+}: {
+  open: boolean;
+  paused?: boolean;
+  onClose: () => void;
+}) {
+  const [isPaused, setIsPaused] = useState(paused);
   const [phase, setPhase] = useState<Phase>("form");
   const [url, setUrl] = useState("");
   const [brief, setBrief] = useState("");
@@ -188,9 +194,13 @@ export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () =>
       setJobId(data.jobId);
       setElapsed(0);
       setPhase("rendering");
-    } catch {
-      setError("Could not reach the demo server right now. Please try again in a moment.");
-      setTsReset((n) => n + 1);
+    } catch (err) {
+      if (err instanceof LabOfflineError) {
+        setIsPaused(true);
+      } else {
+        setError("Could not reach the demo server right now. Please try again in a moment.");
+        setTsReset((n) => n + 1);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -261,7 +271,11 @@ export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () =>
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-          {phase === "form" && (
+          {isPaused ? (
+            <LabPausedNotice toolName="AI Reels Engine" onClose={onClose} />
+          ) : (
+            <>
+              {phase === "form" && (
             <div className="space-y-5">
               <div>
                 <label htmlFor="reel-url" className="block text-sm font-semibold text-ink">
@@ -432,6 +446,8 @@ export function ReelDemoModal({ open, onClose }: { open: boolean; onClose: () =>
                 <RotateCcw className="h-4 w-4" /> Try again
               </button>
             </div>
+          )}
+            </>
           )}
         </div>
 

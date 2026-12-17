@@ -10,10 +10,11 @@ import {
   Upload,
 } from "lucide-react";
 import { LabModalShell } from "./LabModalShell";
+import { LabPausedNotice } from "./LabPausedNotice";
 import { TurnstileWidget } from "./TurnstileWidget";
-import { LAB_API_BASE, postJson, resizeImage } from "../lib/lab";
+import { LAB_ENDPOINTS, LabOfflineError, postJson, resizeImage } from "../lib/lab";
 
-const API = `${LAB_API_BASE}/ad-pack-demo`;
+const API = LAB_ENDPOINTS.adpack;
 const POLL_MS = 6000;
 const MAX_POLLS = 50;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -48,7 +49,8 @@ const STYLES: { id: Style; label: string; hint: string }[] = [
   { id: "food", label: "Food & drink", hint: "Appetising" },
 ];
 
-export function AdPackDemoModal({ onClose }: { onClose: () => void }) {
+export function AdPackDemoModal({ paused = false, onClose }: { paused?: boolean; onClose: () => void }) {
+  const [isPaused, setIsPaused] = useState(paused);
   const [phase, setPhase] = useState<Phase>("form");
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -183,9 +185,13 @@ export function AdPackDemoModal({ onClose }: { onClose: () => void }) {
       setJobId(data.jobId || "");
       setVideoState(data.jobId && data.status === "processing" ? "rendering" : "idle");
       setPhase("done");
-    } catch {
-      setError("Could not reach the demo server right now. Please try again in a moment.");
-      setToken("");
+    } catch (err) {
+      if (err instanceof LabOfflineError) {
+        setIsPaused(true);
+      } else {
+        setError("Could not reach the demo server right now. Please try again in a moment.");
+        setToken("");
+      }
       setPhase("form");
     }
   };
@@ -199,7 +205,11 @@ export function AdPackDemoModal({ onClose }: { onClose: () => void }) {
       footerText="Want this running automatically for every product in your store?"
       onClose={onClose}
     >
-      {phase === "form" && (
+      {isPaused ? (
+        <LabPausedNotice toolName="Photo → Ad Pack" onClose={onClose} />
+      ) : (
+        <>
+          {phase === "form" && (
         <div className="space-y-5">
           <div>
             <p className="text-sm font-semibold text-ink">Product photo</p>
@@ -430,6 +440,8 @@ export function AdPackDemoModal({ onClose }: { onClose: () => void }) {
             <RotateCcw className="h-3.5 w-3.5" /> Back
           </button>
         </div>
+      )}
+        </>
       )}
     </LabModalShell>
   );

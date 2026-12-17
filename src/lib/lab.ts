@@ -1,12 +1,55 @@
 export const LAB_API_BASE = "https://n8n.srv1528732.hstgr.cloud/webhook";
 
+export const LAB_ENDPOINTS = {
+  reels: `${LAB_API_BASE}/reel-demo`,
+  adpack: `${LAB_API_BASE}/ad-pack-demo`,
+  sop: `${LAB_API_BASE}/sop-demo`,
+} as const;
+
+export type LabId = keyof typeof LAB_ENDPOINTS;
+export type LabStatus = "checking" | "online" | "paused";
+
+export class LabOfflineError extends Error {
+  constructor() {
+    super("Demo workflow is temporarily paused.");
+    this.name = "LabOfflineError";
+  }
+}
+
 export async function postJson<T>(url: string, payload: Record<string, unknown>): Promise<T> {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new LabOfflineError();
+  }
+  if (res.status === 404 || res.status >= 500) {
+    throw new LabOfflineError();
+  }
   return (await res.json()) as T;
+}
+
+/** Lightweight check that hits n8n validation without spending AI or Turnstile credits. */
+export async function isLabEndpointPaused(url: string): Promise<boolean> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "status", jobId: "ping" }),
+      signal: controller.signal,
+    });
+    return res.status === 404 || res.status >= 500;
+  } catch {
+    return true;
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 export function readAsBase64(file: Blob): Promise<string> {

@@ -12,10 +12,11 @@ import {
   Upload,
 } from "lucide-react";
 import { LabModalShell } from "./LabModalShell";
+import { LabPausedNotice } from "./LabPausedNotice";
 import { TurnstileWidget } from "./TurnstileWidget";
-import { LAB_API_BASE, postJson, readAsBase64 } from "../lib/lab";
+import { LAB_ENDPOINTS, LabOfflineError, postJson, readAsBase64 } from "../lib/lab";
 
-const API = `${LAB_API_BASE}/sop-demo`;
+const API = LAB_ENDPOINTS.sop;
 const MAX_MEDIA_BYTES = 8 * 1024 * 1024;
 const ALLOWED_TYPES = [
   "video/mp4",
@@ -67,7 +68,8 @@ function mimeFor(file: File): string {
   return EXT_TYPES[ext] ?? "";
 }
 
-export function SopDemoModal({ onClose }: { onClose: () => void }) {
+export function SopDemoModal({ paused = false, onClose }: { paused?: boolean; onClose: () => void }) {
+  const [isPaused, setIsPaused] = useState(paused);
   const [tab, setTab] = useState<Tab>("upload");
   const [file, setFile] = useState<File | null>(null);
   const [notes, setNotes] = useState("");
@@ -133,9 +135,13 @@ export function SopDemoModal({ onClose }: { onClose: () => void }) {
         return;
       }
       setSop(data.sop);
-    } catch {
-      setError("Could not reach the demo server right now. Please try again in a moment.");
-      setToken("");
+    } catch (err) {
+      if (err instanceof LabOfflineError) {
+        setIsPaused(true);
+      } else {
+        setError("Could not reach the demo server right now. Please try again in a moment.");
+        setToken("");
+      }
     } finally {
       setWorking(false);
     }
@@ -163,7 +169,11 @@ export function SopDemoModal({ onClose }: { onClose: () => void }) {
       footerText="Want this connected to Loom, Slack or your knowledge base?"
       onClose={onClose}
     >
-      {!sop ? (
+      {isPaused ? (
+        <LabPausedNotice toolName="Voice & Video → SOP" onClose={onClose} />
+      ) : (
+        <>
+          {!sop ? (
         <div className="space-y-5">
           <div className="grid grid-cols-2 gap-2 rounded-2xl border border-rule bg-paper-2 p-1.5">
             {(
@@ -397,6 +407,8 @@ export function SopDemoModal({ onClose }: { onClose: () => void }) {
             </button>
           </div>
         </div>
+      )}
+        </>
       )}
     </LabModalShell>
   );

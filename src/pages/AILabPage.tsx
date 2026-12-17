@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,16 +7,20 @@ import {
   Clapperboard,
   FileText,
   Image as ImageIcon,
+  Mail,
   Mic,
+  PauseCircle,
   Play,
   Rocket,
   Sparkles,
+  Video,
   Volume2,
   Workflow,
   Zap,
   type LucideIcon,
 } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, EMAIL } from "../content";
+import { isLabEndpointPaused, LAB_ENDPOINTS, type LabId, type LabStatus } from "../lib/lab";
 import { Reveal } from "../components/Reveal";
 
 const ReelDemoModal = lazy(() =>
@@ -29,7 +33,6 @@ const SopDemoModal = lazy(() =>
   import("../components/SopDemoModal").then((m) => ({ default: m.SopDemoModal })),
 );
 
-type LabId = "reels" | "adpack" | "sop";
 type Pill = { icon: LucideIcon; label: string };
 
 type LabProject = {
@@ -257,7 +260,32 @@ function StageVisual({ id }: { id: LabId }) {
 
 export function AILabPage() {
   const [active, setActive] = useState<LabId | null>(null);
+  const [statuses, setStatuses] = useState<Record<LabId, LabStatus>>({
+    reels: "checking",
+    adpack: "checking",
+    sop: "checking",
+  });
   const close = () => setActive(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const ids: LabId[] = ["reels", "adpack", "sop"];
+    void Promise.all(
+      ids.map(async (id) => {
+        const paused = await isLabEndpointPaused(LAB_ENDPOINTS[id]);
+        return [id, paused ? "paused" : "online"] as const;
+      }),
+    ).then((entries) => {
+      if (cancelled) return;
+      setStatuses(Object.fromEntries(entries) as Record<LabId, LabStatus>);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const anyPaused = Object.values(statuses).some((s) => s === "paused");
+  const allPaused = Object.values(statuses).every((s) => s === "paused");
 
   return (
     <>
@@ -309,15 +337,59 @@ export function AILabPage() {
                 Claim your free <span className="accent-serif">test run</span>
               </h2>
             </div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-800">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              1 free token unlocked per widget
-            </p>
+            {allPaused ? (
+              <p className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-amber-50 px-3.5 py-1.5 font-mono text-xs font-medium text-amber-800">
+                <span className="h-2 w-2 rounded-full bg-amber-500" />
+                Live demos temporarily paused
+              </p>
+            ) : (
+              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-800">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                1 free token unlocked per widget
+              </p>
+            )}
           </div>
+
+          {anyPaused && (
+            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-amber-300/70 bg-amber-50/80 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <PauseCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+                <div className="text-sm leading-relaxed text-ink/90">
+                  <p className="font-semibold text-ink">
+                    {allPaused
+                      ? "Self-serve demos are temporarily paused"
+                      : "Some live demos are temporarily paused"}
+                  </p>
+                  <p className="mt-0.5 text-muted">
+                    We paused automated runs to conserve AI compute credits. Want a live demonstration
+                    on your own brand, photo, or workflow? Email us or book a quick video call.
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+                <a
+                  href={BOOK_HREF}
+                  {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="btn btn-primary !py-2.5 text-xs"
+                >
+                  <Video className="h-3.5 w-3.5" />
+                  Book video demo
+                </a>
+                <a
+                  href={`mailto:${EMAIL}?subject=${encodeURIComponent("AI Lab Live Demo Request")}`}
+                  className="btn btn-ghost !py-2.5 text-xs"
+                >
+                  <Mail className="h-3.5 w-3.5 text-cobalt" />
+                  {EMAIL}
+                </a>
+              </div>
+            </div>
+          )}
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {PROJECTS.map((p) => {
               const Icon = p.icon;
+              const isPaused = statuses[p.id] === "paused";
               return (
                 <Reveal key={p.id} className="h-full">
                   <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
@@ -339,10 +411,17 @@ export function AILabPage() {
 
                       {/* Gamified HUD bar */}
                       <div className="relative z-10 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-200">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                          1 FREE RUN
-                        </span>
+                        {isPaused ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/45 bg-amber-400/20 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-amber-200">
+                            <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
+                            PAUSED · ON REQUEST
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-200">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                            1 FREE RUN
+                          </span>
+                        )}
                         <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
                           <Zap className="h-3 w-3 text-amber-300" />
                           {p.time}
@@ -403,7 +482,7 @@ export function AILabPage() {
                           onClick={() => setActive(p.id)}
                           className="btn btn-primary w-full justify-center !py-3 text-sm"
                         >
-                          {p.cta}
+                          {isPaused ? "Request live demo" : p.cta}
                           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                         </button>
                       </div>
@@ -469,17 +548,17 @@ export function AILabPage() {
 
       {active === "reels" && (
         <Suspense fallback={null}>
-          <ReelDemoModal open onClose={close} />
+          <ReelDemoModal open paused={statuses.reels === "paused"} onClose={close} />
         </Suspense>
       )}
       {active === "adpack" && (
         <Suspense fallback={null}>
-          <AdPackDemoModal onClose={close} />
+          <AdPackDemoModal paused={statuses.adpack === "paused"} onClose={close} />
         </Suspense>
       )}
       {active === "sop" && (
         <Suspense fallback={null}>
-          <SopDemoModal onClose={close} />
+          <SopDemoModal paused={statuses.sop === "paused"} onClose={close} />
         </Suspense>
       )}
     </>
