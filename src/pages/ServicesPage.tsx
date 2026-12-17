@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clapperboard, Sparkles } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { BOOK_EXTERNAL, BOOK_HREF, PROCESS, SERVICES } from "../content";
 import { Link } from "../lib/router";
@@ -7,8 +7,13 @@ const KbDemoModal = lazy(() =>
   import("../components/KbDemoModal").then((m) => ({ default: m.KbDemoModal })),
 );
 
+const ReelDemoModal = lazy(() =>
+  import("../components/ReelDemoModal").then((m) => ({ default: m.ReelDemoModal })),
+);
+
 export function ServicesPage() {
   const [kbDemoOpen, setKbDemoOpen] = useState(false);
+  const [reelDemoOpen, setReelDemoOpen] = useState(false);
 
   return (
     <div className="bg-paper pt-24 sm:pt-32">
@@ -63,6 +68,15 @@ export function ServicesPage() {
                     <Sparkles className="h-3.5 w-3.5" /> Test on your site
                   </button>
                 )}
+                {s.id === "ai" && (
+                  <button
+                    type="button"
+                    onClick={() => setReelDemoOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-orange/40 bg-orange/10 px-4 py-2 text-xs font-semibold text-ink transition hover:bg-orange hover:text-white"
+                  >
+                    <Clapperboard className="h-3.5 w-3.5" /> Try a free AI Reel
+                  </button>
+                )}
               </div>
             </article>
           ))}
@@ -104,6 +118,11 @@ export function ServicesPage() {
       {kbDemoOpen && (
         <Suspense fallback={null}>
           <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
+        </Suspense>
+      )}
+      {reelDemoOpen && (
+        <Suspense fallback={null}>
+          <ReelDemoModal open={reelDemoOpen} onClose={() => setReelDemoOpen(false)} />
         </Suspense>
       )}
     </div>

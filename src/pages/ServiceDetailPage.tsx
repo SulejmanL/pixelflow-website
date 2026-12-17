@@ -8,6 +8,10 @@ const KbDemoModal = lazy(() =>
   import("../components/KbDemoModal").then((m) => ({ default: m.KbDemoModal })),
 );
 
+const ReelDemoModal = lazy(() =>
+  import("../components/ReelDemoModal").then((m) => ({ default: m.ReelDemoModal })),
+);
+
 const THEME = {
   light: {
     wrap: "bg-paper text-ink",
@@ -85,6 +89,7 @@ function formatDeliverTitle(service: Service): string {
  */
 export function ServiceDetailPage({ service }: { service: Service }) {
   const [kbDemoOpen, setKbDemoOpen] = useState(false);
+  const [reelDemoOpen, setReelDemoOpen] = useState(false);
   const t = THEME[service.theme];
   const ev = EVERVAULT_META[service.id];
   const darkApproach = !t.dark;
@@ -157,9 +162,11 @@ export function ServiceDetailPage({ service }: { service: Service }) {
         {/* Right: 4 capabilities */}
         <div className="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-7">
           {service.subs.map((sub, i) => {
+            const isReelSub = service.id === "ai" && sub.title === "AI Reels & short video";
             const showDemoBtn =
               (service.id === "ai" && sub.title === "AI support assistants") ||
-              (service.id === "kb" && sub.title === "AI-powered updates");
+              (service.id === "kb" && sub.title === "AI-powered updates") ||
+              isReelSub;
             return (
               <article key={sub.title} className={`${t.card} flex h-full flex-col p-5 sm:p-7`}>
                 <p className={`eyebrow mb-4 ${numColor}`}>
@@ -171,7 +178,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                   <div className="mt-auto pt-5">
                     <button
                       type="button"
-                      onClick={() => setKbDemoOpen(true)}
+                      onClick={() => (isReelSub ? setReelDemoOpen(true) : setKbDemoOpen(true))}
                       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition hover:-translate-y-0.5 ${
                         t.dark
                           ? "border-cobalt/60 bg-cobalt/15 text-blue-200 hover:border-cobalt hover:bg-cobalt hover:text-white"
@@ -179,7 +186,8 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                       }`}
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-orange" />
-                      Test on your site <ArrowRight className="h-3.5 w-3.5" />
+                      {isReelSub ? "Try a free AI Reel" : "Test on your site"}{" "}
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 )}
@@ -404,6 +412,11 @@ export function ServiceDetailPage({ service }: { service: Service }) {
       {kbDemoOpen && (
         <Suspense fallback={null}>
           <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
+        </Suspense>
+      )}
+      {reelDemoOpen && (
+        <Suspense fallback={null}>
+          <ReelDemoModal open={reelDemoOpen} onClose={() => setReelDemoOpen(false)} />
         </Suspense>
       )}
     </>

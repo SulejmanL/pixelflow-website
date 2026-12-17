@@ -57,6 +57,10 @@ export const SERVICES: Service[] = [
         title: "Automated reporting",
         text: "Pull data from several sources into live Google Sheets or dashboards, replacing the weekly manual report.",
       },
+      {
+        title: "AI Reels & short video",
+        text: "Automated vertical video for Instagram, TikTok and Facebook: concept, hooks and a ready-to-post Reel generated from your site or product photo.",
+      },
     ],
     bestFor: "Support, ops and growth teams that lose hours to repetitive, error-prone tasks.",
     tools: ["n8n", "OpenAI", "Slack API", "Webhooks", "Google Sheets", "Zapier"],
