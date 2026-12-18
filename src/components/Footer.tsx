@@ -27,9 +27,9 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li><Link className="hover:text-cobalt" to="/services">Services</Link></li>
               <li><Link className="hover:text-cobalt" to="/work">Work</Link></li>
-              <li><Link className="hover:text-cobalt" to="/about">About</Link></li>
               <li><Link className="hover:text-cobalt" to="/ai-lab">AI Lab</Link></li>
               <li><Link className="hover:text-cobalt" to="/radar">Weekly Radar</Link></li>
+              <li><Link className="hover:text-cobalt" to="/about">About</Link></li>
               <li><Link className="hover:text-cobalt" to="/contact">Contact</Link></li>
             </ul>
           </nav>
