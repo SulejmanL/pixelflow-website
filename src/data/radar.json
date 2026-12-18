@@ -39,8 +39,8 @@
         "summary": "Zendesk is sunsetting AI agents - Essential and older bot builder, answers and intents tooling in favor of its newer AI agent experience. Its December release adds a conversation simulator and an AI agent launchpad for testing and setup.",
         "whyItMatters": "Treat the migration as a chance to audit the knowledge base the AI answers from. Outdated articles become wrong answers at scale, so fix the content first, then test the new agent with the simulator before going live.",
         "relatedServiceId": "kb",
-        "sourceName": "Zendesk Support",
-        "sourceUrl": "https://support.zendesk.com/hc/en-us"
+        "sourceName": "Zendesk Help Center",
+        "sourceUrl": "https://support.zendesk.com/hc/en-us/articles/10904648529690-Announcing-the-removal-of-AI-agents-Essential-and-legacy-functionality-Important-dates-and-migration-guidance"
       }
     ]
   }
