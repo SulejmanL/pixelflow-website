@@ -8,6 +8,7 @@ const TOP_LINKS = [
   { label: "Work", to: "/work" },
   { label: "About", to: "/about" },
   { label: "AI Lab", to: "/ai-lab" },
+  { label: "Radar", to: "/radar" },
   { label: "Contact", to: "/contact" },
 ];
 

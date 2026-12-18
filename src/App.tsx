@@ -4,6 +4,7 @@ import { Footer } from "./components/Footer";
 import { HomePage } from "./pages/HomePage";
 import { SERVICES } from "./content";
 import { RouterProvider, useRouter } from "./lib/router";
+import { getRadarBySlug } from "./lib/radar";
 
 const ServicesPage = lazy(() =>
   import("./pages/ServicesPage").then((m) => ({ default: m.ServicesPage })),
@@ -13,6 +14,12 @@ const ServiceDetailPage = lazy(() =>
 );
 const AILabPage = lazy(() =>
   import("./pages/AILabPage").then((m) => ({ default: m.AILabPage })),
+);
+const RadarPage = lazy(() =>
+  import("./pages/RadarPage").then((m) => ({ default: m.RadarPage })),
+);
+const RadarIssuePage = lazy(() =>
+  import("./pages/RadarPage").then((m) => ({ default: m.RadarIssuePage })),
 );
 const WorkPage = lazy(() =>
   import("./pages/SectionPages").then((m) => ({ default: m.WorkPage })),
@@ -84,6 +91,35 @@ function PageView() {
         </Suspense>
       </>
     );
+  }
+
+  if (path === "/radar") {
+    return (
+      <>
+        <RouteMeta
+          path="/radar"
+          title="Weekly Radar | AI, Automation & Search Updates | Pixelflow"
+          description="A weekly brief on AI, automation, Google Search and support tooling changes that matter to SaaS and ops teams, with practical takes and source links."
+        />
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <RadarPage />
+        </Suspense>
+      </>
+    );
+  }
+
+  if (path.startsWith("/radar/")) {
+    const issue = getRadarBySlug(path.slice("/radar/".length));
+    if (issue) {
+      return (
+        <>
+          <RouteMeta path={path} title={`${issue.title} | Pixelflow`} description={issue.description} />
+          <Suspense fallback={<div className="min-h-[60vh]" />}>
+            <RadarIssuePage issue={issue} />
+          </Suspense>
+        </>
+      );
+    }
   }
 
   if (path === "/work") {

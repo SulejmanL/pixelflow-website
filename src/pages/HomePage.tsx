@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { Hero } from "../components/Hero";
 import { AudienceStrip } from "../components/AudienceStrip";
+import { WeeklyRadarStrip } from "../components/WeeklyRadarStrip";
 import { BOOK_EXTERNAL, BOOK_HREF, SERVICES } from "../content";
 import { SERVICE_VISUALS } from "../lib/serviceVisuals";
 import { Link } from "../lib/router";
@@ -80,6 +81,8 @@ export function HomePage() {
               );
             })}
           </ol>
+
+          <WeeklyRadarStrip />
 
           {/* Compact AI Lab + Discovery CTA strip */}
           <div className="on-dark relative mt-12 overflow-hidden rounded-3xl border border-sky-400/25 bg-gradient-to-br from-[#081b3d] via-[#0c2757] to-[#081d42] px-6 py-8 text-white shadow-xl sm:mt-16 sm:px-10 sm:py-10">
