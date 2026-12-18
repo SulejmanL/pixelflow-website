@@ -127,8 +127,8 @@ export function Contact() {
                       <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
                         <Icon className="h-4.5 w-4.5" />
                       </span>
-                      <div>
-                        <div className="flex items-center gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span className="font-mono text-[10px] font-semibold text-cobalt">
                             STEP {item.code}
                           </span>
@@ -195,8 +195,8 @@ export function Contact() {
                     </label>
                   </p>
 
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="block">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="block min-w-0">
                       <span className={labelText}>Your name *</span>
                       <input
                         className={field}
@@ -220,8 +220,8 @@ export function Contact() {
                     </label>
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="block">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="block min-w-0">
                       <span className={labelText}>Company</span>
                       <input
                         className={field}

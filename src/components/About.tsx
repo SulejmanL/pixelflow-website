@@ -32,8 +32,8 @@ export function About() {
       />
 
       <section className="bg-paper py-14 sm:py-20" aria-label="Studio background and process">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
             <Reveal>
               <p className="eyebrow mb-3 text-cobalt">How we operate</p>
               <h2 className="display text-3xl text-ink sm:text-4xl">
@@ -46,13 +46,13 @@ export function About() {
               </p>
             </Reveal>
 
-            <ol className="mt-8 grid gap-5 sm:grid-cols-2">
+            <ol className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {PROCESS.map((p, i) => {
                 const pi = PROCESS_ICONS[i % PROCESS_ICONS.length];
                 const PIcon = pi.icon;
                 return (
-                  <Reveal key={p.step} delay={i * 0.06} className="h-full">
-                    <li className="group card-light h-full p-6">
+                  <Reveal key={p.step} delay={i * 0.06} className="h-full min-w-0">
+                    <li className="group card-light h-full min-w-0 p-5 sm:p-6">
                       <div className="flex items-center justify-between">
                         <span
                           className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${pi.bg} ${pi.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
@@ -74,31 +74,31 @@ export function About() {
             </ol>
           </div>
 
-          <aside className="lg:col-span-5">
+          <aside className="min-w-0 lg:col-span-5">
             <Reveal delay={0.1}>
               <div className="overflow-hidden rounded-3xl border border-rule bg-white shadow-sm">
                 {/* Split-Stage Sapphire HUD Founder Header */}
-                <div className="relative overflow-hidden bg-gradient-to-br from-[#091e47] via-[#0c2757] to-[#081b3d] px-6 py-5 text-white">
+                <div className="relative overflow-hidden bg-gradient-to-br from-[#091e47] via-[#0c2757] to-[#081b3d] px-5 py-5 text-white sm:px-6">
                   <div
                     className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55"
                     aria-hidden="true"
                   />
-                  <div className="relative z-10 flex items-center justify-between gap-2">
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-sky-200 uppercase">
-                      <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" />
                       Founder &amp; Principal
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-100 backdrop-blur-sm">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-100 backdrop-blur-sm">
                       <Globe className="h-3 w-3 text-sky-300" />
                       Worldwide
                     </span>
                   </div>
 
                   <div className="relative z-10 mt-4 flex items-center gap-4">
-                    <div className="flex h-15 w-15 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-sky-300/55 bg-gradient-to-br from-[#133f8e] via-[#0d2d6b] to-[#091f4e] p-1 shadow-[0_10px_24px_-6px_rgba(0,149,255,0.55),inset_0_1px_0_rgba(186,248,255,0.3)]">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-sky-300/55 bg-gradient-to-br from-[#133f8e] via-[#0d2d6b] to-[#091f4e] p-1 shadow-[0_10px_24px_-6px_rgba(0,149,255,0.55),inset_0_1px_0_rgba(186,248,255,0.3)] sm:h-15 sm:w-15">
                       <LogoMark variant="compact" className="h-full w-full" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <h3 className="text-xl font-semibold tracking-tight text-white">
                         Sulejman Leković
                       </h3>

@@ -68,8 +68,8 @@ export function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open || servicesOpen
-          ? "border-b border-rule bg-paper/90 backdrop-blur-xl"
-          : "border-b border-transparent bg-paper/75 backdrop-blur-md"
+          ? "border-b border-rule/90 bg-paper/95 shadow-[0_10px_28px_-18px_rgba(7,16,36,0.22)] backdrop-blur-xl"
+          : "border-b border-transparent bg-paper/80 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8">

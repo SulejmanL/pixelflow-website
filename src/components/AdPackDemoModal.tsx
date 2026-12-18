@@ -234,7 +234,7 @@ export function AdPackDemoModal({ paused = false, onClose }: { paused?: boolean;
             </label>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="adpack-name" className="block text-sm font-semibold text-ink">
                 Product name <span className="font-normal text-muted">(optional)</span>

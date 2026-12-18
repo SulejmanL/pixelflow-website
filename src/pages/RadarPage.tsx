@@ -140,21 +140,21 @@ function RadarCard({ item, index }: { item: RadarItem; index: number }) {
   const num = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
       {/* Dark AI-Lab-style HUD stage */}
-      <div className="relative overflow-hidden bg-[#091e47] px-5 pb-4 pt-4 text-white">
+      <div className="relative overflow-hidden bg-[#091e47] px-4 pb-4 pt-4 text-white sm:px-5">
         <div
           className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${cat.stage} opacity-95`}
           aria-hidden="true"
         />
         <div className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55" aria-hidden="true" />
-        <div className="relative z-10 flex items-center justify-between gap-2">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${cat.chip}`}
           >
-            <Icon className="h-3 w-3" /> {cat.label}
+            <Icon className="h-3 w-3 shrink-0" /> {cat.label}
           </span>
-          <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+          <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
             SIGNAL {num}
           </span>
         </div>
@@ -163,14 +163,14 @@ function RadarCard({ item, index }: { item: RadarItem; index: number }) {
       </div>
 
       {/* Crisp white body with glowing gradient icon tile */}
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex items-start gap-3.5">
           <span
             className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${cat.iconBg} ${cat.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
           >
             <Icon className="h-5 w-5" />
           </span>
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="eyebrow text-cobalt">
               {num} · {cat.label}
             </p>
@@ -323,7 +323,7 @@ export function RadarPage() {
               })}
             </div>
 
-            <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
               {items.map((item, i) => (
                 <RadarCard key={item.headline} item={item} index={i} />
               ))}
@@ -388,7 +388,7 @@ export function RadarIssuePage({ issue }: { issue: RadarIssue }) {
 
       <section className="bg-paper py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {issue.items.map((item, i) => (
               <RadarCard key={item.headline} item={item} index={i} />
             ))}

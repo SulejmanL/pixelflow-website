@@ -177,11 +177,11 @@ export function ProjectStageVisual({ title }: { title: string }) {
   }
 
   return (
-    <div className="relative overflow-hidden bg-[#091e47] px-5 pb-4 pt-3.5 text-white">
+    <div className="relative overflow-hidden bg-[#091e47] px-4 pb-4 pt-3.5 text-white sm:px-5">
       <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${accent} opacity-95`} aria-hidden="true" />
       <div className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55" aria-hidden="true" />
 
-      <div className="relative z-10 flex items-center justify-between gap-2">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-200 uppercase">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
           Shipped architecture

@@ -391,19 +391,19 @@ export function AILabPage() {
             </div>
           )}
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {PROJECTS.map((p) => {
               const Icon = p.icon;
               const isPaused = statuses[p.id] === "paused";
               return (
-                <Reveal key={p.id} className="h-full">
-                  <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
+                <Reveal key={p.id} className="h-full min-w-0">
+                  <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
                     {/* High-contrast Gamified Visual Stage */}
                     <button
                       type="button"
                       onClick={() => setActive(p.id)}
                       aria-label={`Open ${p.title} demo`}
-                      className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-5 pb-4 pt-4 text-left text-white focus:outline-none"
+                      className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-4 pb-4 pt-4 text-left text-white focus:outline-none sm:px-5"
                     >
                       <div
                         className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${p.stageAccent} opacity-95`}
@@ -415,7 +415,7 @@ export function AILabPage() {
                       />
 
                       {/* Gamified HUD bar */}
-                      <div className="relative z-10 flex items-center justify-between gap-2">
+                      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                         {isPaused ? (
                           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/45 bg-amber-400/20 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-amber-200">
                             <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
@@ -448,11 +448,11 @@ export function AILabPage() {
                         >
                           <Icon className="h-5 w-5 drop-shadow-sm" />
                         </span>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt">
                             {p.num} · {p.category}
                           </p>
-                          <h3 className="mt-0.5 truncate text-xl font-semibold tracking-tight text-ink">
+                          <h3 className="mt-0.5 text-lg leading-snug font-semibold tracking-tight text-ink sm:text-xl">
                             {p.title}
                           </h3>
                         </div>
@@ -506,9 +506,9 @@ export function AILabPage() {
           <h2 className="display max-w-2xl text-3xl text-ink sm:text-5xl">
             From live test to <span className="accent-serif">hands-off pipeline</span>
           </h2>
-          <ol className="mt-10 grid gap-5 md:grid-cols-3">
+          <ol className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {STEPS.map((s) => (
-              <li key={s.step} className="card-light p-6">
+              <li key={s.step} className="card-light min-w-0 p-5 sm:p-6">
                 <span className="inline-flex rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cobalt">
                   {s.step}
                 </span>

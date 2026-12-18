@@ -43,7 +43,7 @@ export function ServicesPage() {
 
       <section className="bg-paper py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
             {SERVICES.map((s, idx) => {
               const vis = SERVICE_VISUALS[s.id];
               const Icon = vis.icon;
@@ -56,12 +56,12 @@ export function ServicesPage() {
               return (
                 <article
                   key={s.id}
-                  className={`group flex flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)] ${spanClass}`}
+                  className={`group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)] ${spanClass}`}
                 >
                   {/* AI-Lab Split-Stage Sapphire HUD Header */}
                   <Link
                     to={s.path}
-                    className="relative block overflow-hidden bg-[#091e47] px-5 pb-4 pt-4 text-white"
+                    className="relative block overflow-hidden bg-[#091e47] px-4 pb-4 pt-4 text-white sm:px-5"
                   >
                     <div
                       className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${vis.stageAccent} opacity-95`}
@@ -71,12 +71,12 @@ export function ServicesPage() {
                       className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55"
                       aria-hidden="true"
                     />
-                    <div className="relative z-10 flex items-center justify-between gap-2">
+                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-400/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-sky-200 uppercase">
-                        <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" />
                         {vis.badgeText}
                       </span>
-                      <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+                      <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
                         {s.subs.length} MODULES
                       </span>
                     </div>
@@ -85,19 +85,19 @@ export function ServicesPage() {
                   </Link>
 
                   {/* Crisp White Card Body */}
-                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                    <div>
-                      <div className="flex items-center gap-3.5">
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
+                    <div className="min-w-0">
+                      <div className="flex items-start gap-3.5">
                         <span
-                          className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                          className={`mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12`}
                         >
                           <Icon className="h-5 w-5" />
                         </span>
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <span className="eyebrow text-cobalt">
                             {s.num} · {vis.badgeText}
                           </span>
-                          <h2 className="display mt-0.5 text-2xl text-ink">{s.title}</h2>
+                          <h2 className="display mt-0.5 text-xl text-ink sm:text-2xl">{s.title}</h2>
                         </div>
                       </div>
 
@@ -163,12 +163,12 @@ export function ServicesPage() {
           <h2 className="display max-w-2xl text-3xl text-ink sm:text-5xl">
             Small, <span className="accent-serif">reviewable</span> steps
           </h2>
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS.map((p, i) => {
               const pi = PROCESS_ICONS[i % PROCESS_ICONS.length];
               const PIcon = pi.icon;
               return (
-                <li key={p.step} className="group card-light p-6">
+                <li key={p.step} className="group card-light min-w-0 p-5 sm:p-6">
                   <div className="flex items-center justify-between">
                     <span
                       className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${pi.bg} ${pi.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}

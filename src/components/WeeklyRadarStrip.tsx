@@ -32,12 +32,12 @@ export function WeeklyRadarStrip() {
         </h3>
       </div>
 
-      <ul className="grid divide-y divide-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <ul className="grid grid-cols-1 divide-y divide-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {issue.items.slice(0, 3).map((item) => {
           const cat = RADAR_CATEGORIES[item.category];
           const Icon = cat.icon;
           return (
-            <li key={item.headline} className="group p-5 transition-colors hover:bg-paper/60 sm:p-6">
+            <li key={item.headline} className="group min-w-0 p-5 transition-colors hover:bg-paper/60 sm:p-6">
               <div className="flex items-center gap-2.5">
                 <span
                   className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${cat.iconBg} ${cat.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
@@ -57,7 +57,7 @@ export function WeeklyRadarStrip() {
         })}
       </ul>
 
-      <div className="flex items-center justify-between gap-3 border-t border-rule bg-paper px-6 py-3 text-xs text-muted sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule bg-paper px-5 py-3 text-xs text-muted sm:px-8">
         <span className="inline-flex items-center gap-1.5">
           <Radar className="h-3.5 w-3.5 text-cobalt" /> Curated weekly for SaaS, support and ops teams
         </span>

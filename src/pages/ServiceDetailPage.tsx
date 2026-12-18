@@ -142,13 +142,13 @@ export function ServiceDetailPage({ service }: { service: Service }) {
           </span>
         }
         title={
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
             <span
-              className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30`}
+              className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30 sm:h-14 sm:w-14`}
             >
-              <ServiceIcon className="h-6 w-6" />
+              <ServiceIcon className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
-            <h1 className="display text-3xl text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="display min-w-0 flex-1 basis-[14rem] text-3xl text-ink sm:text-5xl lg:text-6xl">
               {service.h1}
             </h1>
           </div>
@@ -216,7 +216,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
             What we <span className="accent-serif">build &amp; wire</span>
           </h2>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {service.subs.map((sub, i) => {
               const isReelSub = service.id === "ai" && sub.title === "AI Reels & short video";
               const showDemoBtn =
@@ -226,7 +226,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
               const subVis = getSubVisual(sub.title, service.id);
               const SubIcon = subVis.icon;
               return (
-                <article key={sub.title} className="group card-light flex h-full flex-col p-6">
+                <article key={sub.title} className="group card-light flex h-full min-w-0 flex-col p-5 sm:p-6">
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <span
                       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${subVis.bg} ${subVis.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
@@ -287,17 +287,17 @@ export function ServiceDetailPage({ service }: { service: Service }) {
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
               {relatedWork.map((p) => {
                 const pVis = getProjectVisual(p.title, p.services[0] ?? service.id);
                 const PIcon = pVis.icon;
                 return (
                   <article
                     key={p.title}
-                    className="group flex flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)]"
+                    className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)]"
                   >
                     <ProjectStageVisual title={p.title} />
-                    <div className="flex flex-1 flex-col p-6">
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <span
@@ -360,12 +360,12 @@ export function ServiceDetailPage({ service }: { service: Service }) {
               </h2>
             </div>
 
-            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
               {service.faqs.map((faq, idx) => (
                 <details
                   key={faq.q}
                   open={idx === 0}
-                  className="group rounded-2xl border border-rule bg-white p-5 shadow-2xs transition hover:border-cobalt/40 sm:p-6"
+                  className="group min-w-0 rounded-2xl border border-rule bg-white p-5 shadow-2xs transition hover:border-cobalt/40 sm:p-6"
                 >
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-semibold leading-snug text-ink [&::-webkit-details-marker]:hidden">
                     <span>{faq.q}</span>
@@ -395,7 +395,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
             <div className="relative z-10">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="eyebrow text-sky-300">Principal-led delivery</p>
-                <span className="rounded-full border border-sky-300/25 bg-white/8 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-sky-200 uppercase">
+                <span className="hidden rounded-full border border-sky-300/25 bg-white/8 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-sky-200 uppercase sm:inline-flex">
                   Interactive surface · Move cursor
                 </span>
               </div>
@@ -404,12 +404,12 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                 How we deliver <span className="accent-serif">{formatDeliverTitle(service)}</span>
               </h2>
 
-              <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {service.serviceSteps.map((p, i) => {
                   const pi = PROCESS_ICONS[i % PROCESS_ICONS.length];
                   const PIcon = pi.icon;
                   return (
-                    <li key={p.step} className="group card-dark p-6">
+                    <li key={p.step} className="group card-dark min-w-0 p-5 sm:p-6">
                       <div className="flex items-center justify-between">
                         <span
                           className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${pi.bg} ${pi.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
@@ -450,7 +450,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
 
                 <Link
                   to={nextService.path}
-                  className="group flex flex-col items-start rounded-2xl border border-white/18 bg-white/[0.07] px-5 py-4 transition hover:border-sky-300 sm:items-end"
+                  className="group flex w-full flex-col items-start rounded-2xl border border-white/18 bg-white/[0.07] px-5 py-4 transition hover:border-sky-300 sm:w-auto sm:items-end"
                 >
                   <span className="eyebrow text-sky-200/80">
                     Next module · {nextService.num}

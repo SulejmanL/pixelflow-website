@@ -49,7 +49,7 @@ export function HomePage() {
           </div>
 
           {/* 3 + 2 Split-Stage Bento Grid matching AI Lab & Radar cards */}
-          <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+          <ol className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
             {SERVICES.map((s, idx) => {
               const vis = SERVICE_VISUALS[s.id];
               const Icon = vis.icon;
@@ -60,13 +60,13 @@ export function HomePage() {
                     ? "md:col-span-2 lg:col-span-3"
                     : "lg:col-span-3";
               return (
-                <li key={s.id} className={colSpan}>
+                <li key={s.id} className={`min-w-0 ${colSpan}`}>
                   <Link
                     to={s.path}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)]"
+                    className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)]"
                   >
                     {/* Top Sapphire HUD Stage */}
-                    <div className="relative overflow-hidden bg-[#091e47] px-5 pb-3.5 pt-3.5 text-white">
+                    <div className="relative overflow-hidden bg-[#091e47] px-4 pb-3.5 pt-3.5 text-white sm:px-5">
                       <div
                         className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${vis.stageAccent} opacity-95`}
                         aria-hidden="true"
@@ -75,12 +75,12 @@ export function HomePage() {
                         className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55"
                         aria-hidden="true"
                       />
-                      <div className="relative z-10 flex items-center justify-between gap-2">
+                      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-sky-200 uppercase">
-                          <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-300" />
                           {vis.badgeText}
                         </span>
-                        <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+                        <span className="shrink-0 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
                           MODULE {s.num}
                         </span>
                       </div>
@@ -90,10 +90,10 @@ export function HomePage() {
 
                     {/* Crisp White Card Body */}
                     <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                      <div>
-                        <div className="flex items-center gap-3.5">
+                      <div className="min-w-0">
+                        <div className="flex items-start gap-3.5">
                           <span
-                            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                            className={`mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
                           >
                             <Icon className="h-5 w-5" />
                           </span>
@@ -101,9 +101,9 @@ export function HomePage() {
                             <p className="eyebrow text-cobalt">
                               {s.num} · {s.subs.length} deliverables
                             </p>
-                            <h3 className="mt-0.5 flex items-center justify-between gap-2 text-xl font-semibold tracking-tight text-ink">
-                              <span className="truncate">{s.title}</span>
-                              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cobalt" />
+                            <h3 className="mt-0.5 flex items-start justify-between gap-2 text-lg leading-snug font-semibold tracking-tight text-ink sm:text-xl">
+                              <span className="min-w-0 break-words">{s.title}</span>
+                              <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cobalt" />
                             </h3>
                           </div>
                         </div>
@@ -115,7 +115,7 @@ export function HomePage() {
                         {s.tools.slice(0, 4).map((tool) => (
                           <span
                             key={tool}
-                            className="rounded-lg border border-rule bg-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ink/85"
+                            className="max-w-full rounded-lg border border-rule bg-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ink/85"
                           >
                             {tool}
                           </span>

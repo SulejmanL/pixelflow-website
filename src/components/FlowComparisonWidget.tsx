@@ -128,7 +128,7 @@ export function FlowComparisonWidget() {
               type="button"
               onClick={() => setMode("manual")}
               aria-pressed={!isFlowing}
-              className={`inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 font-mono text-[11px] font-semibold transition-all sm:px-4 sm:py-1.5 sm:text-xs ${
+              className={`inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 font-mono text-[10.5px] font-semibold transition-all sm:px-4 sm:py-1.5 sm:text-xs ${
                 !isFlowing
                   ? "bg-amber-400 text-ink shadow-sm"
                   : "text-slate-300 hover:text-white"
@@ -143,7 +143,7 @@ export function FlowComparisonWidget() {
               type="button"
               onClick={() => setMode("flowing")}
               aria-pressed={isFlowing}
-              className={`inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 font-mono text-[11px] font-semibold transition-all sm:px-4 sm:py-1.5 sm:text-xs ${
+              className={`inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 font-mono text-[10.5px] font-semibold transition-all sm:px-4 sm:py-1.5 sm:text-xs ${
                 isFlowing
                   ? "bg-gradient-to-r from-[#0066e6] to-[#00b8ff] text-white shadow-[0_6px_20px_-4px_rgba(0,184,255,0.65)]"
                   : "text-slate-300 hover:text-white"
@@ -214,11 +214,11 @@ export function FlowComparisonWidget() {
         </div>
 
         {/* 3-Node Pipeline Visualization */}
-        <ol className="mt-6 grid gap-3 md:grid-cols-3">
+        <ol className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-3">
           {(isFlowing ? current.flowing.steps : current.manual.steps).map((step, idx) => (
             <li
               key={step}
-              className={`relative flex items-center gap-3 rounded-2xl border p-4 transition-all ${
+              className={`relative flex min-w-0 items-center gap-3 rounded-2xl border p-4 transition-all ${
                 isFlowing
                   ? "border-cobalt/25 bg-gradient-to-br from-cobalt/[0.05] to-sky-400/[0.05]"
                   : "border-rule bg-paper"

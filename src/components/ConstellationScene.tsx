@@ -857,7 +857,7 @@ export function ConstellationScene({
               type="button"
               onClick={() => handleSelectService(h.id)}
               style={{ left: h.left, top: h.top }}
-              className={`absolute z-20 -translate-x-1/2 translate-y-3 cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold backdrop-blur-md transition-all duration-200 sm:translate-y-3.5 sm:px-3 sm:py-1 sm:text-xs ${
+              className={`absolute z-20 -translate-x-1/2 translate-y-3 cursor-pointer whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold backdrop-blur-md transition-all duration-200 sm:translate-y-3.5 sm:px-3 sm:py-1 sm:text-xs ${
                 isActive
                   ? "scale-105 border-white bg-white text-ink shadow-[0_10px_26px_-4px_rgba(56,189,248,0.65)]"
                   : dimmed

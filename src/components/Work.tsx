@@ -90,26 +90,26 @@ export function Work() {
           </div>
 
           {/* Split-Stage Project Cards */}
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {shown.map((p, i) => {
               const pVis = getProjectVisual(p.title, p.services[0] ?? "ai");
               const Icon = pVis.icon;
               return (
-                <Reveal key={p.title} delay={i * 0.05} className="h-full">
-                  <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)]">
+                <Reveal key={p.title} delay={i * 0.05} className="h-full min-w-0">
+                  <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)]">
                     <ProjectStageVisual title={p.title} />
 
-                    <div className="flex flex-1 flex-col p-6 sm:p-7">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3.5">
+                    <div className="flex flex-1 flex-col p-5 sm:p-7">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="flex min-w-0 flex-1 items-start gap-3.5">
                           <span
-                            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${pVis.bg} ${pVis.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                            className={`mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${pVis.bg} ${pVis.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
                           >
                             <Icon className="h-5 w-5" />
                           </span>
-                          <div>
+                          <div className="min-w-0 flex-1">
                             <p className="eyebrow text-cobalt">{p.tag}</p>
-                            <h2 className="mt-0.5 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                            <h2 className="mt-0.5 text-lg leading-snug font-semibold tracking-tight text-ink sm:text-2xl">
                               {p.title}
                             </h2>
                           </div>
@@ -158,10 +158,10 @@ export function Work() {
               Trusted inside <span className="accent-serif">real SaaS operations</span>
             </h2>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
               {TESTIMONIALS.map((t, i) => (
-                <Reveal key={t.name} delay={i * 0.06} className="h-full">
-                  <figure className="flex h-full flex-col justify-between rounded-3xl border border-rule bg-white p-6 shadow-sm">
+                <Reveal key={t.name} delay={i * 0.06} className="h-full min-w-0">
+                  <figure className="flex h-full min-w-0 flex-col justify-between rounded-3xl border border-rule bg-white p-5 shadow-sm sm:p-6">
                     <div>
                       <div className="mb-4 flex items-center justify-between">
                         <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">

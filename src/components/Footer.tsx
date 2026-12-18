@@ -66,7 +66,7 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-label="Studio">
+          <nav aria-label="Studio" className="min-w-0">
             <p className="eyebrow mb-4 text-cobalt">Studio</p>
             <ul className="space-y-2.5 text-sm">
               <li><Link className="hover:text-cobalt" to="/services">Services</Link></li>
@@ -78,7 +78,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Services">
+          <nav aria-label="Services" className="min-w-0">
             <p className="eyebrow mb-4 text-cobalt">Services</p>
             <ul className="space-y-2.5 text-sm">
               <li><Link className="font-medium hover:text-cobalt" to="/services">All services</Link></li>
@@ -90,7 +90,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Connect">
+          <nav aria-label="Connect" className="min-w-0">
             <p className="eyebrow mb-4 text-cobalt">Connect</p>
             <ul className="space-y-2.5 text-sm">
               {CONNECT_LINKS.map(({ label, href, external = true, iconBg, iconGlow, Icon }) => (
