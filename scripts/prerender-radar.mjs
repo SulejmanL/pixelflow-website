@@ -77,7 +77,16 @@ function breadcrumbSchema(items) {
   };
 }
 
-function renderDocument({ title, description, path, body, jsonLd, ogType = "website", noindex = false }) {
+function renderDocument({
+  title,
+  description,
+  path,
+  body,
+  jsonLd,
+  headExtra = "",
+  ogType = "website",
+  noindex = false,
+}) {
   const url = `${ORIGIN}${path === "/" ? "/" : path}`;
   let html = rawTemplate
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
@@ -89,6 +98,10 @@ function renderDocument({ title, description, path, body, jsonLd, ogType = "webs
     .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, `$1${esc(description)}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
     .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/, `$1${esc(description)}$2`);
+
+  if (headExtra) {
+    html = html.replace("</head>", `    ${headExtra}\n  </head>`);
+  }
 
   if (noindex) {
     html = html.replace("</head>", '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
@@ -127,6 +140,8 @@ writeRoute(
     title: "Pixelflow | AI & n8n Automation, Knowledge Base & Support Ops",
     description:
       "Principal-led studio building n8n & AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO.",
+    headExtra:
+      '<link rel="preload" as="image" type="image/webp" imagesrcset="/pflow-emblem-144.webp 142w, /pflow-emblem-192.webp 176w, /pflow-emblem.webp 260w" imagesizes="(max-width: 639px) 81px, (max-width: 1023px) 150px, 175px" media="(min-width: 640px)" fetchpriority="high" />',
     body: `<section><h1>From manual to flowing: AI &amp; n8n Automation, Knowledge Bases &amp; Support Ops for SaaS</h1><p>Principal-led studio building n8n workflows, docs-grounded AI assistants, knowledge base migrations, support operations and fast React websites, without manual copy-pasting.</p><p><a href="${esc(
       BOOK_HREF,
     )}">Book a discovery call</a> · <a href="/ai-lab">Try the AI Lab</a></p></section><section><h2>Built for</h2><ul>${AUDIENCES.map(
