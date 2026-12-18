@@ -58,7 +58,7 @@ const SCENARIOS: Scenario[] = [
     servicePath: "/knowledge-base",
     serviceLabel: "Knowledge Base Systems",
     manual: {
-      headline: "Product ships Friday — docs stay outdated for months",
+      headline: "Product ships Friday while docs stay outdated for months",
       steps: ["Dev ships in Slack / GitHub", "Support chases product team", "Stale articles create tickets"],
       pain: "Customers & agents stop trusting the Help Center",
       latency: "Manual · Weeks behind release",

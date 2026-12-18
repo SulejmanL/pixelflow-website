@@ -13,17 +13,35 @@ export const LINKS = {
 
 export type ServiceId = "ai" | "web" | "kb" | "cs" | "seo";
 
+export type ServiceFaq = {
+  q: string;
+  a: string;
+};
+
+export type ProcessStep = {
+  step: string;
+  title: string;
+  text: string;
+};
+
 export type Service = {
   id: ServiceId;
   anchor: string;
   path: string;
+  legacyPaths?: string[];
   num: string;
   title: string;
+  shortTitle?: string;
+  h1: string;
+  seoTitle: string;
+  seoDescription: string;
   accent: string;
   pitch: string;
   intro: string;
   theme: "light" | "tint" | "dark" | "navy";
   subs: { title: string; text: string }[];
+  serviceSteps: ProcessStep[];
+  faqs: ServiceFaq[];
   bestFor: string;
   tools: string[];
 };
@@ -35,35 +53,79 @@ export const SERVICES: Service[] = [
     path: "/ai-automations",
     num: "01",
     title: "AI Automations",
+    h1: "AI & n8n Workflow Automation Services",
+    seoTitle: "n8n & AI Workflow Automation Services for SaaS | Pixelflow",
+    seoDescription:
+      "Custom n8n workflow automation, docs-grounded AI support agents, Slack bots and Zapier-to-n8n migrations built directly for SaaS and ops teams.",
     accent: "Automations",
-    pitch: "Turn repetitive manual work into workflows that run on their own.",
+    pitch: "Turn repetitive manual work into n8n and AI workflows that run reliably on their own.",
     intro:
-      "We design and build automations with n8n, webhooks, APIs and LLMs, so your team stops copy-pasting between tools and starts handling the work that actually needs a human.",
+      "We design and build production automations with n8n, webhooks, REST APIs and LLMs, so your team stops copy-pasting across tabs and focuses on work that actually needs human judgment.",
     theme: "dark",
     subs: [
       {
         title: "Workflow automation",
-        text: "n8n pipelines that connect your apps: triggers, data syncing, notifications, lead capture and hand-offs between tools.",
+        text: "Cloud or self-hosted n8n pipelines for data syncing, CRM & helpdesk hand-offs, lead enrichment, alerts and Zapier-to-n8n migrations.",
       },
       {
         title: "AI support assistants",
-        text: "Chatbots and assistants with context memory, answers grounded in your docs, and a clear escalation to a human when it matters.",
+        text: "RAG chatbots and internal copilots grounded strictly in your verified docs, with session memory, audit logs and clean human escalation.",
       },
       {
         title: "Slack bots & internal tools",
-        text: "Slash commands, message triggers and interactive alerts that bring your tickets, tasks and updates into the channels your team already uses.",
+        text: "Slash commands, thread triggers and interactive approvals that move ticketing, QA and ops actions straight into your Slack channels.",
       },
       {
         title: "Automated reporting",
-        text: "Pull data from several sources into live Google Sheets or dashboards, replacing the weekly manual report.",
+        text: "Scheduled pipelines that pull Intercom, ClickUp, CRM and billing metrics into live Google Sheets or WBR dashboards automatically.",
       },
       {
         title: "AI Reels & short video",
-        text: "Automated vertical video for Instagram, TikTok and Facebook: concept, hooks and a ready-to-post Reel generated from your site or product photo.",
+        text: "Growth creative pipelines that turn product URLs or photos into ready-to-post 9:16 Reels and ad assets for Instagram, TikTok and Meta.",
       },
     ],
-    bestFor: "Support, ops and growth teams that lose hours to repetitive, error-prone tasks.",
-    tools: ["n8n", "OpenAI", "Slack API", "Webhooks", "Google Sheets", "Zapier"],
+    serviceSteps: [
+      {
+        step: "01",
+        title: "Audit triggers & APIs",
+        text: "We map every manual hand-off, webhook payload, rate limit and failure mode across your current tools before writing a single node.",
+      },
+      {
+        step: "02",
+        title: "Build modular n8n flows",
+        text: "We wire clean, versioned workflows with retries, error alerts and strict prompt guardrails in an isolated staging environment.",
+      },
+      {
+        step: "03",
+        title: "Replay real edge cases",
+        text: "Every AI prompt and webhook branch is stress-tested against real historical tickets and malformed inputs before going live.",
+      },
+      {
+        step: "04",
+        title: "Deploy & document",
+        text: "You get full ownership of your n8n workflows, credentials setup, monitoring alerts and a clear runbook your team can extend.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Should our team use self-hosted n8n, n8n Cloud, or stay on Zapier?",
+        a: "Zapier works for simple two-step triggers, but costs spike quickly at SaaS volume. We migrate high-volume multi-step pipelines and AI agents to n8n (Cloud or Docker self-hosted on your own infrastructure), cutting per-task bills while giving you full data control, branching logic and error recovery.",
+      },
+      {
+        q: "How do you stop AI support chatbots from hallucinating answers?",
+        a: "We ground every assistant strictly in your approved knowledge base using retrieval guardrails. If the verified answer is not in your documentation or confidence drops below threshold, the bot declines to guess and escalates the full conversation context to your team in Slack or your helpdesk.",
+      },
+      {
+        q: "Who owns the workflows, API keys and prompts once you ship?",
+        a: "You own 100% of the workflows, prompts and infrastructure. We build inside your workspace (or hand over container configs and exported JSON blueprints) with zero vendor lock-in, or can maintain and tune the pipelines for you on an ongoing basis.",
+      },
+      {
+        q: "How long does a typical n8n or AI workflow engagement take?",
+        a: "A focused single-workflow build (such as a Slack escalation bot, automated WBR report or Zapier migration) typically ships in 1 to 2 weeks, while multi-system AI support assistants with knowledge base cleanup take 2 to 4 weeks.",
+      },
+    ],
+    bestFor: "SaaS support, RevOps and growth teams losing 10–25+ hours a week to repetitive cross-tool tasks.",
+    tools: ["n8n", "OpenAI / Gemini", "Slack API", "Webhooks", "Google Sheets", "Docker"],
   },
   {
     id: "web",
@@ -71,31 +133,75 @@ export const SERVICES: Service[] = [
     path: "/web-design",
     num: "02",
     title: "Web Design",
+    h1: "SaaS Web Design & Fast React Websites",
+    seoTitle: "SaaS Web Design & Fast React / 3D Websites | Pixelflow",
+    seoDescription:
+      "High-converting B2B & SaaS web design built with React, Vite, Tailwind and tasteful 3D motion, tuned for fast Core Web Vitals and organic search.",
     accent: "Design",
-    pitch: "Fast, modern websites that look like your brand and convert.",
+    pitch: "Fast, modern marketing websites built to convert buyers and pass Core Web Vitals.",
     intro:
-      "From identity to launch: a clean design, built with modern tooling, responsive on every screen, and set up so you can actually find it, update it and measure it.",
+      "From visual identity to technical launch: crisp Swiss-grid UI built with modern React tooling, responsive on every device, and wired with clean SEO, analytics and lead capture from day one.",
     theme: "light",
     subs: [
       {
         title: "Brand & UI design",
-        text: "Logo direction, color and type system, and a consistent component style so the site feels like one product.",
+        text: "Logo refinement, typography, color tokens and a cohesive component system so your marketing site feels as sharp as your product.",
       },
       {
         title: "Marketing & portfolio sites",
-        text: "Single-page and multi-page sites built with React and Vite, or WordPress when your team needs a familiar editor.",
+        text: "High-speed single-page and multi-page sites built with React, TypeScript and Vite, or clean WordPress builds when editors need a familiar CMS.",
       },
       {
         title: "Interactive & 3D experiences",
-        text: "Tasteful motion, Spline or Three.js scenes and micro-interactions that add personality without slowing the page down.",
+        text: "Tasteful Canvas, Three.js or Spline visuals and product simulators that explain what you do without tanking mobile load times.",
       },
       {
         title: "Launch & care",
-        text: "Domain and DNS setup, contact forms, analytics, deployment and handover, plus small updates after you go live.",
+        text: "Cloudflare or Netlify edge deployment, DNS, security headers, Turnstile spam-protected forms, GA4 analytics and post-launch updates.",
       },
     ],
-    bestFor: "Founders, small businesses and studios that have outgrown a template.",
-    tools: ["React", "Vite", "Tailwind", "Three.js", "Spline", "WordPress"],
+    serviceSteps: [
+      {
+        step: "01",
+        title: "Positioning & wireframe",
+        text: "We clarify your buyer journey, core conversion actions and page hierarchy before designing visual components.",
+      },
+      {
+        step: "02",
+        title: "Component & motion build",
+        text: "We code responsive React + Tailwind layouts and GPU-friendly interactive stages you can test live on a preview link.",
+      },
+      {
+        step: "03",
+        title: "Vitals & SEO hardening",
+        text: "Every route is prerendered, compressed and audited against mobile Core Web Vitals, accessibility contrast and security headers.",
+      },
+      {
+        step: "04",
+        title: "Edge launch & handover",
+        text: "We connect your domain, forms, analytics and Search Console, then hand over a clean codebase or handle ongoing updates.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Why build a B2B marketing site in React and Vite instead of a heavy page builder?",
+        a: "Template builders often ship megabytes of unused scripts and plugins that hurt mobile Core Web Vitals. A lean React + Vite build with static route prerendering loads almost instantly on mobile, supports custom interactive product demos, and stays effortless to maintain.",
+      },
+      {
+        q: "Do interactive visuals or 3D scenes hurt mobile PageSpeed scores?",
+        a: "Not when built properly. We lazy-load heavy assets, throttle off-screen animations, serve next-gen WebP artwork and respect reduced-motion preferences so mobile LCP and Total Blocking Time stay fast.",
+      },
+      {
+        q: "Are technical SEO, Schema markup and security headers included at launch?",
+        a: "Yes. Every site ships with static HTML prerendering, per-page metadata, Open Graph cards, Schema.org JSON-LD, XML sitemaps, strict Content-Security-Policy headers and Cloudflare Turnstile form protection.",
+      },
+      {
+        q: "Can you redesign our existing site without losing current Google rankings?",
+        a: "Yes. Before launch we map every indexed URL, preserve high-performing copy intent, and configure 301 permanent redirects so existing search equity transfers cleanly to your new pages.",
+      },
+    ],
+    bestFor: "SaaS founders, technical studios and growing SMBs that have outgrown slow, generic templates.",
+    tools: ["React", "Vite", "Tailwind", "TypeScript", "Three.js", "WordPress"],
   },
   {
     id: "kb",
@@ -103,109 +209,246 @@ export const SERVICES: Service[] = [
     path: "/knowledge-base",
     num: "03",
     title: "Knowledge Base Systems",
+    shortTitle: "Knowledge Base",
+    h1: "Knowledge Base Migration & AI-Synced Docs",
+    seoTitle: "Knowledge Base Migration & Help Center Systems | Pixelflow",
+    seoDescription:
+      "SaaS knowledge base audits, zero-loss migrations (Guru, Zendesk, Intercom, Notion) and Slack-to-KB AI draft automation that keeps help centers accurate.",
     accent: "Knowledge Base",
-    pitch: "Documentation your team and your customers can trust.",
+    pitch: "Search-ready documentation your customers, support agents and AI bots can actually trust.",
     intro:
-      "Knowledge bases go stale the moment the product moves faster than the docs. We audit, restructure and migrate them, then automate the part that usually breaks: keeping them current.",
+      "Help centers rot the moment product releases outpace documentation, and outdated docs poison AI chatbots at scale. We audit, migrate and restructure your knowledge base, then automate keeping it current.",
     theme: "navy",
     subs: [
       {
         title: "Audit & cleanup",
-        text: "Review every article, keep what is accurate, fix what is outdated and retire what is no longer needed.",
+        text: "Review every existing card or article, verify technical accuracy against the live product, merge duplicates and retire stale guides.",
       },
       {
         title: "Platform migration",
-        text: "Move content between tools (for example Guru to an internal system) without losing the knowledge that matters.",
+        text: "Zero-loss migrations across Guru, Zendesk, Intercom, Notion or custom help centers, preserving formatting, media and URL redirects.",
       },
       {
         title: "Structure & templates",
-        text: "A clear taxonomy, article templates and a consistent tone so answers are easy to write and easy to find.",
+        text: "Clear category taxonomy, repeatable SOP/article templates and a consistent editorial voice so answers are fast to write and find.",
       },
       {
         title: "AI-powered updates",
-        text: "Bots that turn product and developer updates into draft knowledge cards, so support gets new information without chasing it.",
+        text: "Slack and release-note bots that turn finished engineering threads into structured draft knowledge cards ready for one-click review.",
       },
     ],
-    bestFor: "SaaS and support teams whose docs fall behind every release.",
-    tools: ["Guru", "Notion", "Help centers", "n8n", "Slack", "OpenAI"],
+    serviceSteps: [
+      {
+        step: "01",
+        title: "Content & taxonomy audit",
+        text: "We inventory every article, ticket driver and broken link, designing a clean category architecture mapped to real customer questions.",
+      },
+      {
+        step: "02",
+        title: "Migrate & standardize",
+        text: "We migrate cards, screenshots and metadata into your target platform, applying consistent templates and URL redirect maps.",
+      },
+      {
+        step: "03",
+        title: "Validate every article",
+        text: "Each migrated guide is checked for accuracy, internal links and AI-retrieval readiness before switching public traffic over.",
+      },
+      {
+        step: "04",
+        title: "Wire release-to-docs sync",
+        text: "We connect Slack or release channels to an automated AI drafting pipeline so new product changes turn into doc drafts immediately.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Which knowledge base platforms do you migrate from and to?",
+        a: "We handle migrations across Guru, Zendesk Guide, Intercom Articles, Notion, Confluence and custom Markdown or internal documentation systems. That includes cleaning legacy HTML, re-hosting images and validating every card.",
+      },
+      {
+        q: "Will migrating our public Help Center hurt our organic SEO traffic?",
+        a: "Only if URL changes go unmapped. We export your full legacy URL inventory, map 1-to-1 301 redirects, preserve title/heading search intent and submit updated sitemaps so public help articles keep their rankings.",
+      },
+      {
+        q: "How does automated Slack-to-Knowledge-Base drafting work in practice?",
+        a: "When an engineering and support thread resolves in Slack (or a release note posts), our n8n + LLM workflow extracts the product change, formats it into your exact article template and posts a draft card for human approval, with zero blank-page writing.",
+      },
+      {
+        q: "Why audit our knowledge base before launching an AI support agent?",
+        a: "Every modern AI agent (Zendesk AI, Intercom Fin or custom RAG) pulls answers directly from your help center. Fixing contradictory or outdated articles first is the single highest-leverage way to raise AI resolution accuracy.",
+      },
+    ],
+    bestFor: "SaaS product and support teams whose help center falls behind every release or blocks AI rollout.",
+    tools: ["Guru", "Notion", "Zendesk", "Intercom", "n8n", "Slack"],
   },
   {
     id: "cs",
-    anchor: "cs-operations",
-    path: "/cs-operations",
+    anchor: "support-operations",
+    path: "/support-operations",
+    legacyPaths: ["/cs-operations"],
     num: "04",
-    title: "CS Operations",
-    accent: "Operations",
-    pitch: "Support processes that stay fast and consistent as you grow.",
+    title: "Customer Support Operations",
+    shortTitle: "Support Operations",
+    h1: "Customer Support Operations Consulting",
+    seoTitle: "Customer Support Operations & Helpdesk Consulting | Pixelflow",
+    seoDescription:
+      "SaaS customer support operations (SupportOps) consulting: Zendesk & Intercom triage, SLA escalation workflows, WBR dashboards and team enablement.",
+    accent: "Support Ops",
+    pitch: "Support workflows, triage rules and helpdesk tooling that stay fast as ticket volume grows.",
     intro:
-      "Years inside SaaS support taught us where queues, hand-offs and tooling usually break. We help you fix the process first, then tune the tools around it.",
+      "Seven-plus years inside B2B SaaS technical support taught us exact points where queues, escalations and reporting break. We fix the operational process first, then wire Zendesk, Intercom, ClickUp and Slack around it.",
     theme: "navy",
     subs: [
       {
         title: "Process & escalation design",
-        text: "Clear triage, tiering and escalation paths so every ticket reaches the right person with the right context.",
+        text: "Clear Tier-1 to Tier-3 triage, bug-reproduction checklists and SLA escalation paths so tickets reach engineering with full context.",
       },
       {
         title: "Tooling setup & integration",
-        text: "Configure and connect your helpdesk, task manager and chat so information flows without manual re-entry.",
+        text: "Configure and connect Intercom, Zendesk, Salesforce, ClickUp and Slack so customer context flows automatically without double entry.",
       },
       {
         title: "Metrics & reporting",
-        text: "Response time, workload and satisfaction tracked in one place, ready for weekly business reviews.",
+        text: "First Response Time, resolution speed, backlog and CSAT consolidated from helpdesk and task tools into live WBR dashboards.",
       },
       {
         title: "Team enablement",
-        text: "Playbooks, macros and onboarding material so new teammates become productive quickly.",
+        text: "Practical playbooks, high-empathy macros and onboarding SOPs that cut new-hire ramp time and keep responses consistent.",
       },
     ],
-    bestFor: "Growing SaaS teams that want better support without simply adding headcount.",
+    serviceSteps: [
+      {
+        step: "01",
+        title: "Queue & SLA diagnosis",
+        text: "We review ticket tags, backlog bottlenecks, Tier-2/3 escalations and reporting gaps inside your live helpdesk.",
+      },
+      {
+        step: "02",
+        title: "Redesign routing & tools",
+        text: "We rebuild triage rules, intake forms, macros and bi-directional Slack/ClickUp integrations in small, safe iterations.",
+      },
+      {
+        step: "03",
+        title: "Pilot with live agents",
+        text: "Workflows and automated WBR dashboards are validated alongside your support leads during real shift traffic.",
+      },
+      {
+        step: "04",
+        title: "Playbooks & handover",
+        text: "We deliver clear SOPs, macro libraries and dashboard ownership so your team runs the upgraded operation effortlessly.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is this Customer Support Operations (SupportOps) or Customer Success management?",
+        a: "Our core focus is Technical & Customer Support Operations (SupportOps): helpdesk architecture, ticket triage, Tier-1 to engineering escalations, self-service deflection, SLA reporting and AI readiness. Getting those foundations right directly protects retention and Customer Success outcomes.",
+      },
+      {
+        q: "Which helpdesks and project management stacks do you work with?",
+        a: "We work hands-on across Intercom, Zendesk, Salesforce Service Cloud, ClickUp, Asana, Slack, Google Sheets and Power BI, connecting them via native integrations, webhooks and custom n8n automations.",
+      },
+      {
+        q: "Can you automate our Weekly Business Review (WBR) support reporting?",
+        a: "Yes. Instead of leads spending 1–2 hours every Monday exporting CSVs from Intercom, ClickUp and spreadsheets, we build automated pipelines and live dashboards that keep FRT, resolution volume and SLA trends ready in minutes.",
+      },
+      {
+        q: "How do we lower response times without immediately hiring more agents?",
+        a: "Most queue slowdowns come from three leaks: repeated Tier-1 questions missing from the KB, incomplete escalations bouncing between support and engineering, and manual context lookup. Fixing triage, macros and docs-grounded AI removes those leaks first.",
+      },
+    ],
+    bestFor: "Growing SaaS teams scaling support quality and SLA speed without simply adding headcount.",
     tools: ["Intercom", "Zendesk", "Salesforce", "ClickUp", "Asana", "Slack"],
   },
   {
     id: "seo",
-    anchor: "seo",
-    path: "/seo",
+    anchor: "technical-seo",
+    path: "/technical-seo",
+    legacyPaths: ["/seo"],
     num: "05",
-    title: "Foundational SEO",
-    accent: "SEO",
-    pitch: "A technically healthy site search engines can crawl and understand.",
+    title: "Technical SEO",
+    h1: "Technical SEO Audits & On-Page Foundations",
+    seoTitle: "Technical SEO Audit & On-Page SEO for SaaS | Pixelflow",
+    seoDescription:
+      "Technical SEO audits, Core Web Vitals optimization, SPA prerendering, Schema.org structured data and search-ready SaaS help centers.",
+    accent: "Technical SEO",
+    pitch: "A fast, crawlable, schema-rich site that search engines and AI answer engines understand.",
     intro:
-      "Not a content treadmill: the essential groundwork. We make sure your pages are indexable, fast, well structured and clearly described, so good content has a chance to rank.",
+      "Not a bloated content treadmill, just high-leverage technical and on-page foundations. We fix indexation leaks, Core Web Vitals, search-intent structure and help center discoverability so your pages actually rank.",
     theme: "light",
     subs: [
       {
         title: "Technical SEO audit",
-        text: "Crawl, indexation, redirects, broken links, mobile usability and Core Web Vitals, with a prioritized fix list.",
+        text: "Deep crawlability, indexation, SPA rendering, redirect chains, canonical tags and mobile Core Web Vitals audit with a prioritized fix list.",
       },
       {
         title: "On-page foundations",
-        text: "Titles, meta descriptions, heading structure, internal links and structured data for your key pages.",
+        text: "Search-intent keyword mapping, high-CTR titles and meta descriptions, semantic H1–H3 hierarchy, internal linking and Schema.org JSON-LD.",
       },
       {
         title: "Site structure & hygiene",
-        text: "Sitemap, robots rules, canonical tags and URL structure that keep search engines focused on what matters.",
+        text: "Clean XML sitemaps, robots.txt, 404/301 hygiene and URL architecture that focus crawl budget on your highest-value commercial pages.",
       },
       {
         title: "Search-ready help centers",
-        text: "Make your knowledge base and docs discoverable so customers find answers before they open a ticket.",
+        text: "Optimize public documentation and FAQs so prospects and customers discover verified answers on Google and AI search before opening tickets.",
       },
     ],
-    bestFor: "New or redesigned sites, and teams that want a solid base before investing in content.",
-    tools: ["Semrush", "Search Console", "Schema.org", "Core Web Vitals"],
+    serviceSteps: [
+      {
+        step: "01",
+        title: "Crawl & Search Console audit",
+        text: "We inspect raw HTML rendering, Search Console coverage, Core Web Vitals bottlenecks and keyword intent gaps across every route.",
+      },
+      {
+        step: "02",
+        title: "Fix code & on-page structure",
+        text: "We patch canonicals, prerendering, redirects, image/bundle weight, Schema.org JSON-LD and page-level keyword headings directly.",
+      },
+      {
+        step: "03",
+        title: "Verify Vitals & Rich Results",
+        text: "Every page is validated against PageSpeed Insights, Schema markup validators and clean crawl simulations before deployment.",
+      },
+      {
+        step: "04",
+        title: "Indexing & monitoring guide",
+        text: "We submit updated sitemaps in Search Console and hand over a practical checklist to keep new pages fast and search-ready.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What is included in a Pixelflow Technical SEO Audit?",
+        a: "We audit raw HTML crawlability (especially React/SPA client-side rendering traps), Search Console indexation, canonicals and redirects, mobile PageSpeed / Core Web Vitals, Schema.org structured data, internal linking and commercial keyword mapping, delivered with exact code fixes.",
+      },
+      {
+        q: "Do you actually implement the technical SEO fixes in code, or just hand over a PDF?",
+        a: "Both options work, though most teams hire us because we implement the fixes directly in React, Vite, WordPress, Netlify or Cloudflare instead of just handing over a generic 60-page automated export.",
+      },
+      {
+        q: "Does technical SEO also help visibility in ChatGPT, Perplexity and Google AI Overviews?",
+        a: "Yes. AI search crawlers often do not execute complex client-side JavaScript. Prerendering clean semantic HTML, adding explicit FAQ sections and wiring accurate Organization, Service and Article JSON-LD makes your site directly readable and citable by AI engines.",
+      },
+      {
+        q: "Why optimize a SaaS Help Center or Knowledge Base for SEO?",
+        a: "Public help articles capture high-intent long-tail searches from both prospects comparing features (e.g., integrations, security, migrations) and active users self-solving issues. That drives qualified organic traffic while deflecting repetitive support tickets.",
+      },
+    ],
+    bestFor: "SaaS sites, SPA/redesign launches and teams fixing technical bottlenecks before scaling content.",
+    tools: ["Search Console", "Semrush", "PageSpeed Insights", "Schema.org"],
   },
 ];
 
 export const AUDIENCES = [
-  { label: "SaaS companies", note: "Support, docs and ops" },
-  { label: "SEO companies & agencies", note: "Audits, tooling, reporting" },
-  { label: "Small & medium businesses", note: "Websites and automation" },
-  { label: "Teams adopting AI", note: "Practical, not hype" },
+  { label: "B2B SaaS teams", note: "Automations, docs & SupportOps" },
+  { label: "SEO & digital agencies", note: "n8n pipelines, audits & reporting" },
+  { label: "Growing SMBs", note: "Fast React sites & AI workflows" },
+  { label: "Ops leaders adopting AI", note: "Production systems, zero hype" },
 ];
 
 export type Project = {
   title: string;
   tag: string;
   services: ServiceId[];
+  metric: string;
   text: string;
   stack: string[];
   note: string;
@@ -213,36 +456,40 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    title: "Knowledge base migration & auto-update bot",
-    tag: "Knowledge Base · AI",
+    title: "Knowledge base migration & Slack auto-draft bot",
+    tag: "Knowledge Base · AI Automation",
     services: ["kb", "ai"],
-    text: "Migrated a SaaS support knowledge base from Guru into an internal system, validating every card. Then built a bot that turns developer updates in Slack into draft knowledge cards.",
-    stack: ["Guru", "Slack", "AI", "Internal KB"],
-    note: "Real project · SEOmonitor",
+    metric: "~600 cards migrated · Instant Slack → KB drafts",
+    text: "Migrated and individually validated ~600 SaaS support cards from Guru into an internal knowledge base with zero lost context. Then built an AI Slack bot that generates structured draft knowledge cards immediately after a dev-and-support Slack thread concludes.",
+    stack: ["Guru", "Slack API", "AI", "Internal KB"],
+    note: "Client Case · SEOmonitor",
   },
   {
-    title: "AI customer support chatbot",
-    tag: "AI Automations",
+    title: "Containerized Slack support & ops automations",
+    tag: "AI Automations · Support Ops",
     services: ["ai", "cs"],
-    text: "A support assistant built on n8n and the OpenAI API. It handles common questions, keeps conversation context, logs to Google Sheets and escalates complex requests to a human in Slack.",
-    stack: ["n8n", "OpenAI", "Slack", "Google Sheets"],
-    note: "Private build",
-  },
-  {
-    title: "Slack bot automations",
-    tag: "AI Automations · CS Ops",
-    services: ["ai", "cs"],
-    text: "Slash commands, message triggers and interactive notifications piped from ticketing and task tools into Slack, running on containerised cloud infrastructure.",
+    metric: "4 core workflows · ~20 hrs/week saved",
+    text: "Automated four recurring ticketing and task-routing workflows directly inside Slack via slash commands, webhook triggers and interactive alerts on containerized Docker + n8n cloud infrastructure, saving roughly 20 hours a week of manual cross-tool updates.",
     stack: ["n8n", "Webhooks", "Docker", "Slack API"],
-    note: "Private build",
+    note: "NDA Client · B2B SaaS",
   },
   {
-    title: "Reporting & operations dashboards",
-    tag: "CS Ops · Web",
+    title: "Unified WBR reporting & support operations dashboard",
+    tag: "Support Ops · Web",
     services: ["cs", "web"],
-    text: "Frontend dashboards for weekly business reviews, ClickUp integrations and update tracking, consolidating several data sources into live operational metrics.",
-    stack: ["React", "TypeScript", "GitHub Actions", "ClickUp"],
-    note: "Private build",
+    metric: "3 live sources · WBR prep cut 90 min → 10 min",
+    text: "Consolidated Intercom reports, ClickUp reports and Google Sheets into a unified React and TypeScript operations dashboard, cutting Weekly Business Review (WBR) preparation from 90 minutes of manual spreadsheet merging down to under 10 minutes.",
+    stack: ["React", "TypeScript", "Intercom", "ClickUp", "Google Sheets"],
+    note: "NDA Client · SaaS Ops",
+  },
+  {
+    title: "Docs-grounded AI customer support assistant",
+    tag: "AI Automations · Support Ops",
+    services: ["ai", "cs"],
+    metric: "< 10s response · Grounded answers + Slack hand-off",
+    text: "Production AI support assistant built on n8n and LLM APIs (powering live assistants like Flo on this site). Answers recurring Tier-1 questions strictly from verified documentation, keeps multi-turn context, logs to Google Sheets and escalates complex requests to a human in Slack.",
+    stack: ["n8n", "OpenAI / Gemini", "Slack", "Google Sheets"],
+    note: "Production System · Pixelflow",
   },
 ];
 
@@ -255,43 +502,53 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      "One of Sulejman's most outstanding qualities is his eagerness to learn and develop his skills. He actively sought out opportunities for growth and improvement, whether through additional training programs, attending relevant workshops, or undertaking self-directed learning. Sulejman consistently sought feedback from his colleagues and supervisors, displaying a genuine desire to further refine his abilities and contribute at a higher level.",
-    name: "Mickovski Nenad",
-    role: "Senior Compliance and Fraud Analyst",
-  },
-  {
-    quote:
       "His contributions working the PBi tool have been exceptional, on top of the default technical support and gentle customer care approach he's taken with our user base.",
     name: "Katarina Arsenijević",
     role: "Chief Growth & Strategy Officer at Launch Control",
   },
 ];
 
-export const PROCESS = [
-  { step: "01", title: "Map", text: "We walk through the current process, tools and pain points, and agree on what success looks like." },
-  { step: "02", title: "Build", text: "We design and build in small, reviewable steps, so you see working results early." },
-  { step: "03", title: "Verify", text: "Everything is tested against real cases before it touches your customers or your team." },
-  { step: "04", title: "Hand over", text: "Clear documentation and a walkthrough, so your team can run and evolve it independently." },
+export const PROCESS: ProcessStep[] = [
+  {
+    step: "01",
+    title: "Map",
+    text: "We walk through your live workflow, tools and bottlenecks directly, without account managers, and define clear success metrics.",
+  },
+  {
+    step: "02",
+    title: "Build",
+    text: "We design and build in small, reviewable milestones, working directly with the founder from day one.",
+  },
+  {
+    step: "03",
+    title: "Verify",
+    text: "Every automation, migration card and page is tested against real edge cases before touching your customers or team.",
+  },
+  {
+    step: "04",
+    title: "Hand over",
+    text: "You get clean documentation, monitoring and a live walkthrough so your team owns and runs the system with confidence.",
+  },
 ];
 
 export const EXPERIENCE_HIGHLIGHTS = [
   {
     org: "Pixelflow",
-    role: "Founder · AI, Web & Ops",
+    role: "Founder · AI, Web & Support Ops",
     summary:
-      "Designing n8n automations, AI support assistants, fast websites, knowledge bases and foundational SEO for SaaS and SMB teams.",
+      "Designing and building n8n automations, docs-grounded AI assistants, knowledge base migrations, fast React websites and technical SEO for SaaS and SMB teams.",
   },
   {
     org: "SEOmonitor",
     role: "Knowledge Base & AI Ops",
     summary:
-      "Led the Guru-to-internal knowledge base migration and built an AI Slack bot turning developer updates into draft knowledge cards.",
+      "Led a ~600-card Guru-to-internal knowledge base migration and built an AI Slack bot generating draft knowledge cards immediately from dev-support threads.",
   },
   {
     org: "Launch Control",
-    role: "Technical Support & Reporting",
+    role: "Technical Support & BI Reporting",
     summary:
-      "Technical customer care, Power BI operational reporting and scalable support workflows for a fast-growing SaaS user base.",
+      "Technical SaaS customer support, Power BI operational reporting and scalable escalation workflows for a high-volume software user base.",
   },
 ];
 

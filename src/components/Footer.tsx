@@ -60,7 +60,8 @@ export function Footer() {
               {EMAIL}
             </a>
             <p className="mt-3 max-w-xs text-sm text-muted">
-              AI automation, web design, knowledge bases, CS operations and foundational SEO.
+              Principal-led AI &amp; n8n automation, knowledge bases, customer support operations,
+              fast React websites and technical SEO.
             </p>
           </div>
 

@@ -7,6 +7,11 @@ export default defineConfig({
   build: {
     // Split long-lived vendor bundles so reloads reuse browser cache instead of re-fetching app code.
     chunkSizeWarningLimit: 900,
+    modulePreload: {
+      resolveDependencies(_filename, deps) {
+        return deps.filter((d) => !d.includes('vendor-motion') && !d.includes('vendor-three'))
+      },
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {

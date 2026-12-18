@@ -115,7 +115,7 @@ const STEPS = [
   {
     step: "01",
     title: "Play with a free credit",
-    text: "Pick any widget above and run it on your real brand, photo, or recording — no call required.",
+    text: "Pick any widget above and run it on your real brand, photo, or recording. No call required.",
   },
   {
     step: "02",
@@ -305,6 +305,9 @@ export function AILabPage() {
           </span>
           <h1 className="display mt-6 max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
             The AI <span className="accent-serif">Lab</span>
+            <span className="mt-3 block font-sans text-base font-semibold tracking-tight text-cobalt-deep sm:text-xl">
+              Live Done-For-You AI Reels, Product Ad Pack &amp; Video-to-SOP Generators
+            </span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg font-medium leading-snug text-ink/85 sm:text-xl">
             Test our done-for-you systems live on your own brand in under two minutes.
@@ -359,8 +362,8 @@ export function AILabPage() {
                 <div className="text-sm leading-relaxed text-ink/90">
                   <p className="font-semibold text-ink">
                     {allPaused
-                      ? "Self-serve runs are paused — live brand demos available on request"
-                      : "Some self-serve runs are paused — live brand demos available on request"}
+                      ? "Self-serve runs are paused. Live brand demos are available on request"
+                      : "Some self-serve runs are paused. Live brand demos are available on request"}
                   </p>
                   <p className="mt-0.5 text-muted">
                     Automated tokens are paused to conserve AI compute credits. Book a quick video

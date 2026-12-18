@@ -13,7 +13,7 @@ const EXPECTATIONS = [
     code: "01",
     icon: Clock,
     title: "Reply within 1 business day",
-    text: "You hear back directly from Sulejman with concrete thoughts — never an automated sales drip.",
+    text: "You hear back directly from Sulejman with concrete thoughts, never an automated sales drip.",
   },
   {
     code: "02",
@@ -84,11 +84,11 @@ export function Contact() {
         eyebrow="Free 30-minute discovery call · < 1 business day reply"
         title={
           <h1 className="display max-w-3xl text-4xl text-ink sm:text-6xl lg:text-7xl">
-            Let&rsquo;s <span className="accent-serif">talk</span>
+            Book a Call or <span className="accent-serif">Send a Brief</span>
           </h1>
         }
-        lead="Tell us what is slowing your team down, or what you want to launch next."
-        description="Book a 30-minute video call directly on Calendly or send a short project brief through the console below."
+        lead="Tell us which manual workflow, help center migration or web build is slowing your team down."
+        description="Book a 30-minute architecture call directly with Sulejman on Calendly, or send a short project brief through the console below."
         actions={
           <>
             <a
@@ -233,7 +233,7 @@ export function Contact() {
                     </label>
 
                     <label className="block">
-                      <span className={labelText}>Focus module</span>
+                      <span className={labelText}>Service you need</span>
                       <select className={field} name="service" defaultValue="">
                         <option value="">Select a service (optional)</option>
                         {SERVICES.map((s) => (

@@ -107,7 +107,7 @@ export function KbDemoModal({ open, onClose }: { open: boolean; onClose: () => v
       setMessages([
         {
           role: "model",
-          text: `Ready! I indexed ${data.pagesCount} page${data.pagesCount === 1 ? "" : "s"} from ${data.sourceLabel}.\n\nAsk me anything a customer would ask — I'll answer strictly from that content.`,
+          text: `Ready! I indexed ${data.pagesCount} page${data.pagesCount === 1 ? "" : "s"} from ${data.sourceLabel}.\n\nAsk me anything a customer would ask and I'll answer strictly from that content.`,
         },
       ]);
     } catch {
@@ -434,7 +434,7 @@ export function KbDemoModal({ open, onClose }: { open: boolean; onClose: () => v
               <ul className="max-h-32 overflow-y-auto border-b border-rule bg-white px-5 py-2.5 text-xs space-y-1">
                 {pages.map((p) => (
                   <li key={p.url} className="truncate text-muted">
-                    <span className="font-medium text-ink">{p.title}</span> —{" "}
+                    <span className="font-medium text-ink">{p.title}</span> ·{" "}
                     <span className="font-mono text-[11px]">{p.url}</span>
                   </li>
                 ))}
@@ -499,7 +499,7 @@ export function KbDemoModal({ open, onClose }: { open: boolean; onClose: () => v
                 </div>
               ) : (
                 <p className="text-center text-xs text-muted">
-                  Demo session limit reached — ready to build this for your full knowledge base?
+                  Demo session limit reached. Ready to build this for your full knowledge base?
                 </p>
               )}
             </div>

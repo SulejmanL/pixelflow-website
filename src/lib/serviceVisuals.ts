@@ -93,7 +93,7 @@ export const SERVICE_VISUALS: Record<ServiceId, ServiceVisual> = {
     iconBg: "from-[#10b981] via-[#0ea5e9] to-[#0077e6]",
     iconGlow: "shadow-[0_10px_24px_-6px_rgba(16,185,129,0.5)]",
     stageAccent: "from-[#10b981]/30 via-[#0ea5e9]/25 to-[#0077e6]/30",
-    badgeText: "CS OPS",
+    badgeText: "SUPPORT OPS",
   },
   seo: {
     icon: SearchCheck,

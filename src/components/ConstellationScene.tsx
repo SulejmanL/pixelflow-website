@@ -69,8 +69,8 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     { id: "ai", nx: 0.52, ny: 0.21, r: 7.5, color: HUB_COLORS.ai, serviceId: "ai", label: "AI Automations" },
     { id: "web", nx: 0.79, ny: 0.28, r: 7.5, color: HUB_COLORS.web, serviceId: "web", label: "Web Design" },
     { id: "kb", nx: 0.60, ny: 0.44, r: 8.2, color: HUB_COLORS.kb, serviceId: "kb", label: "Knowledge Base" },
-    { id: "cs", nx: 0.55, ny: 0.64, r: 7.5, color: HUB_COLORS.cs, serviceId: "cs", label: "CS Operations" },
-    { id: "seo", nx: 0.82, ny: 0.58, r: 7.5, color: HUB_COLORS.seo, serviceId: "seo", label: "SEO" },
+    { id: "cs", nx: 0.55, ny: 0.64, r: 7.5, color: HUB_COLORS.cs, serviceId: "cs", label: "Support Ops" },
+    { id: "seo", nx: 0.82, ny: 0.58, r: 7.5, color: HUB_COLORS.seo, serviceId: "seo", label: "Technical SEO" },
 
     // 8..28: Cohesive brand-aligned satellite nodes (Sky, Cobalt, Cyan, Emerald, Aqua — zero off-brand purple)
     { id: "s1", nx: 0.39, ny: 0.24, r: 4.1, color: "#38bdf8" },
@@ -734,7 +734,12 @@ export function ConstellationScene({
       drawFrame(now);
     };
 
+    let bootTimer = 0;
     const onPageHide = () => {
+      if (bootTimer) {
+        window.clearTimeout(bootTimer);
+        bootTimer = 0;
+      }
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
@@ -742,13 +747,17 @@ export function ConstellationScene({
     };
     window.addEventListener("pagehide", onPageHide);
 
-    if (prefersReduced) {
-      drawFrame(performance.now());
-    } else {
-      rafId = requestAnimationFrame(loop);
+    // Paint frame 1 immediately for instant visual readiness, then start 60fps ambient loop after initial settle so mobile TBT stays minimal.
+    drawFrame(performance.now());
+    if (!prefersReduced) {
+      bootTimer = window.setTimeout(() => {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(loop);
+      }, 650);
     }
 
     return () => {
+      if (bootTimer) window.clearTimeout(bootTimer);
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
@@ -768,8 +777,8 @@ export function ConstellationScene({
     { id: "ai", label: "AI Automations", left: "52%", top: "21%", dot: HUB_COLORS.ai },
     { id: "web", label: "Web Design", left: "79%", top: "28%", dot: HUB_COLORS.web },
     { id: "kb", label: "Knowledge Base", left: "60%", top: "44%", dot: HUB_COLORS.kb },
-    { id: "cs", label: "CS Operations", left: "55%", top: "64%", dot: HUB_COLORS.cs },
-    { id: "seo", label: "SEO", left: "82%", top: "58%", dot: HUB_COLORS.seo },
+    { id: "cs", label: "Support Ops", left: "55%", top: "64%", dot: HUB_COLORS.cs },
+    { id: "seo", label: "Technical SEO", left: "82%", top: "58%", dot: HUB_COLORS.seo },
   ];
 
   return (
@@ -824,7 +833,7 @@ export function ConstellationScene({
           type="button"
           onClick={handleIgniteP}
           title="Click P flow to pulse the entire network"
-          aria-label="Pixelflow P flow core — click to pulse all connections"
+          aria-label="Pixelflow P flow core: click to pulse all connections"
           className="group absolute left-[2%] top-[49%] z-20 -translate-y-1/2 cursor-pointer rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:left-[5.5%] sm:top-[52%] sm:p-1.5"
         >
           <LogoMark

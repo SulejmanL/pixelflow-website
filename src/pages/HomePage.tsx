@@ -29,13 +29,14 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="eyebrow mb-3 text-cobalt">Core capabilities</p>
+              <p className="eyebrow mb-3 text-cobalt-deep">Core capabilities · Principal-led delivery</p>
               <h2 id="services-title" className="display max-w-3xl text-3xl text-ink sm:text-5xl">
-                Five services. <span className="accent-serif">One</span> flow
+                AI workflows, docs, support &amp; web in <span className="accent-serif">one</span> flow
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-                Instead of juggling separate freelancers for automation, design, documentation,
-                support and search, you work with one studio that wires them together.
+                Instead of juggling separate freelancers for n8n automation, knowledge base
+                migration, helpdesk operations, React web design and technical SEO, you work
+                directly with one hands-on studio that wires them together.
               </p>
             </div>
 
@@ -146,9 +147,9 @@ export function HomePage() {
                   <Sparkles className="h-3.5 w-3.5 text-sky-300" />
                   Free 30-minute discovery call · Live AI Lab
                 </p>
-                <h3 className="display mt-2.5 text-2xl sm:text-4xl">
+                <h2 className="display mt-2.5 text-2xl sm:text-4xl">
                   Ready to move from manual to <span className="accent-serif">flowing</span>?
-                </h3>
+                </h2>
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <a

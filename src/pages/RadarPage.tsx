@@ -14,20 +14,43 @@ import { Link } from "../lib/router";
 
 function IssueJsonLd({ issue }: { issue: RadarIssue }) {
   useEffect(() => {
+    const url = `https://pixelflow.cloud${RADAR_BASE}/${issue.slug}`;
     const el = document.createElement("script");
     el.type = "application/ld+json";
     el.id = "radar-jsonld";
     el.text = JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Article",
-      headline: issue.title,
-      description: issue.description,
-      datePublished: issue.publishedAt,
-      dateModified: issue.publishedAt,
-      keywords: issue.keywords.join(", "),
-      mainEntityOfPage: `https://pixelflow.cloud${RADAR_BASE}/${issue.slug}`,
-      author: { "@type": "Person", name: "Sulejman Lekovic" },
-      publisher: { "@type": "Organization", name: "pixelflow", url: "https://pixelflow.cloud/" },
+      "@graph": [
+        {
+          "@type": "Article",
+          headline: issue.title,
+          description: issue.description,
+          image: "https://pixelflow.cloud/og-image.png",
+          datePublished: issue.publishedAt,
+          dateModified: issue.publishedAt,
+          keywords: issue.keywords.join(", "),
+          mainEntityOfPage: url,
+          author: {
+            "@type": "Person",
+            "@id": "https://pixelflow.cloud/#founder",
+            name: "Sulejman Leković",
+          },
+          publisher: {
+            "@type": "Organization",
+            "@id": "https://pixelflow.cloud/#organization",
+            name: "Pixelflow",
+            url: "https://pixelflow.cloud/",
+          },
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://pixelflow.cloud/" },
+            { "@type": "ListItem", position: 2, name: "Weekly Radar", item: "https://pixelflow.cloud/radar" },
+            { "@type": "ListItem", position: 3, name: issue.title, item: url },
+          ],
+        },
+      ],
     });
     document.head.appendChild(el);
     return () => el.remove();
@@ -359,7 +382,7 @@ export function RadarIssuePage({ issue }: { issue: RadarIssue }) {
         <p className="mt-5 max-w-2xl text-lg font-medium leading-snug text-ink/85">{issue.tldr}</p>
         <p className="mt-3 font-mono text-xs text-muted">
           Published <time dateTime={issue.publishedAt}>{formatRadarDate(issue.publishedAt)}</time> by
-          Sulejman Lekovic
+          Sulejman Leković
         </p>
       </Hero>
 

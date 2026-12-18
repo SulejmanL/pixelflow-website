@@ -7,8 +7,8 @@ type LogoMarkProps = {
 };
 
 /**
- * Renders the authentic Pixelflow P-flow neon emblem extracted with lossless alpha transparency
- * directly from the master brand artwork (`/pflow-emblem.png`).
+ * Renders the authentic Pixelflow P-flow neon emblem served as responsive next-gen WebP
+ * with lossless-alpha PNG fallback so mobile/desktop LCP & navbar icons stay razor-sharp at <30 KB.
  */
 export function LogoMark({
   className = "h-10 w-10",
@@ -18,22 +18,34 @@ export function LogoMark({
   const isHero = variant === "hero";
 
   return (
-    <img
-      src="/pflow-emblem.png"
-      alt=""
-      width={322}
-      height={458}
-      draggable={false}
-      decoding="async"
-      className={`object-contain select-none transition-all duration-300 ${
-        isHero
-          ? igniting
-            ? "brightness-125 drop-shadow-[0_0_24px_rgba(140,240,255,0.88)]"
-            : "drop-shadow-[0_0_14px_rgba(0,180,255,0.35)]"
-          : ""
-      } ${className}`}
-      aria-hidden="true"
-    />
+    <picture className="contents">
+      {isHero ? (
+        <source
+          type="image/webp"
+          srcSet="/pflow-emblem-192.webp 192w, /pflow-emblem.webp 322w"
+          sizes="(max-width: 639px) 96px, 200px"
+        />
+      ) : (
+        <source type="image/webp" srcSet="/pflow-emblem-96.webp" />
+      )}
+      <img
+        src={isHero ? "/pflow-emblem.png" : "/pflow-emblem-96.webp"}
+        alt=""
+        width={isHero ? 322 : 96}
+        height={isHero ? 458 : 137}
+        draggable={false}
+        decoding="async"
+        fetchPriority={isHero ? "high" : undefined}
+        className={`object-contain select-none transition-all duration-300 ${
+          isHero
+            ? igniting
+              ? "brightness-125 drop-shadow-[0_0_24px_rgba(140,240,255,0.88)]"
+              : "drop-shadow-[0_0_14px_rgba(0,180,255,0.35)]"
+            : ""
+        } ${className}`}
+        aria-hidden="true"
+      />
+    </picture>
   );
 }
 

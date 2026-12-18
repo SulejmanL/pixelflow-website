@@ -1,6 +1,6 @@
-import { lazy, Suspense, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Sparkles } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF, PROCESS, PROJECTS, SERVICES, type Service } from "../content";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, Sparkles } from "lucide-react";
+import { BOOK_EXTERNAL, BOOK_HREF, PROJECTS, SERVICES, type Service } from "../content";
 import {
   getProjectVisual,
   getSubVisual,
@@ -49,10 +49,53 @@ const EVERVAULT_META: Record<
 };
 
 function formatDeliverTitle(service: Service): string {
-  if (service.id === "seo") return "Foundational SEO";
-  if (service.id === "cs") return "CS operations";
-  if (service.id === "ai") return "AI automations";
+  if (service.id === "seo") return "technical SEO";
+  if (service.id === "cs") return "support operations";
+  if (service.id === "ai") return "AI & n8n automations";
   return service.title.toLowerCase();
+}
+
+function ServiceJsonLd({ service }: { service: Service }) {
+  useEffect(() => {
+    const url = `https://pixelflow.cloud${service.path}`;
+    const el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.id = "service-jsonld";
+    el.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": `${url}#service`,
+          name: service.h1,
+          serviceType: service.title,
+          description: service.seoDescription,
+          url,
+          provider: { "@id": "https://pixelflow.cloud/#organization" },
+          areaServed: "Worldwide",
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://pixelflow.cloud/" },
+            { "@type": "ListItem", position: 2, name: "Services", item: "https://pixelflow.cloud/services" },
+            { "@type": "ListItem", position: 3, name: service.title, item: url },
+          ],
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: service.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    });
+    document.head.appendChild(el);
+    return () => el.remove();
+  }, [service]);
+  return null;
 }
 
 /**
@@ -75,17 +118,24 @@ export function ServiceDetailPage({ service }: { service: Service }) {
 
   return (
     <>
+      <ServiceJsonLd service={service} />
       <PageHero
         id={service.anchor}
         topSlot={
-          <Link
-            to="/services"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-muted transition hover:text-cobalt"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" /> All services
-          </Link>
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-xs font-semibold text-muted">
+            <Link to="/" className="transition hover:text-cobalt-deep">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-1.5 transition hover:text-cobalt-deep"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Services
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-ink">{service.title}</span>
+          </nav>
         }
-        eyebrow={`Module ${service.num} · ${vis.badgeText}`}
+        eyebrow={`Service ${service.num} · ${vis.badgeText}`}
         statusRight={
           <span className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-white px-3 py-1 font-mono text-xs font-semibold text-ink/80">
             {service.subs.length} deliverables
@@ -98,8 +148,8 @@ export function ServiceDetailPage({ service }: { service: Service }) {
             >
               <ServiceIcon className="h-6 w-6" />
             </span>
-            <h1 className="display text-3xl text-ink sm:text-6xl lg:text-[4.15rem]">
-              {service.title}
+            <h1 className="display text-3xl text-ink sm:text-5xl lg:text-6xl">
+              {service.h1}
             </h1>
           </div>
         }
@@ -264,7 +314,11 @@ export function ServiceDetailPage({ service }: { service: Service }) {
                       <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">
                         {p.title}
                       </h3>
-                      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">{p.text}</p>
+                      <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-800">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        {p.metric}
+                      </p>
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.text}</p>
                       <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-rule pt-4">
                         {p.stack.map((tech) => {
                           const ToolIcon = getToolIcon(tech);
@@ -288,6 +342,45 @@ export function ServiceDetailPage({ service }: { service: Service }) {
         </section>
       )}
 
+      {/* Service-specific Frequently Asked Questions */}
+      {service.faqs.length > 0 && (
+        <section
+          id={`${service.anchor}-faq`}
+          className="border-t border-rule bg-paper py-14 sm:py-20"
+          aria-labelledby={`${service.anchor}-faq-heading`}
+        >
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="max-w-2xl">
+              <p className="eyebrow mb-3 text-cobalt-deep">Common questions</p>
+              <h2
+                id={`${service.anchor}-faq-heading`}
+                className="display text-3xl text-ink sm:text-4xl"
+              >
+                {service.title} <span className="accent-serif">FAQ</span>
+              </h2>
+            </div>
+
+            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+              {service.faqs.map((faq, idx) => (
+                <details
+                  key={faq.q}
+                  open={idx === 0}
+                  className="group rounded-2xl border border-rule bg-white p-5 shadow-2xs transition hover:border-cobalt/40 sm:p-6"
+                >
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-semibold leading-snug text-ink [&::-webkit-details-marker]:hidden">
+                    <span>{faq.q}</span>
+                    <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-cobalt-deep transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 border-t border-rule pt-3 text-sm leading-relaxed text-muted">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Framed Sapphire Evervault Interactive Section */}
       <section className="border-t border-rule bg-paper py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -301,7 +394,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
             <div className="grid-bg-dark pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
             <div className="relative z-10">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="eyebrow text-sky-300">Delivery approach</p>
+                <p className="eyebrow text-sky-300">Principal-led delivery</p>
                 <span className="rounded-full border border-sky-300/25 bg-white/8 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-sky-200 uppercase">
                   Interactive surface · Move cursor
                 </span>
@@ -312,7 +405,7 @@ export function ServiceDetailPage({ service }: { service: Service }) {
               </h2>
 
               <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {PROCESS.map((p, i) => {
+                {service.serviceSteps.map((p, i) => {
                   const pi = PROCESS_ICONS[i % PROCESS_ICONS.length];
                   const PIcon = pi.icon;
                   return (

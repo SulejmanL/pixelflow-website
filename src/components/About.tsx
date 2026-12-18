@@ -18,14 +18,17 @@ export function About() {
     <>
       <PageHero
         id="about"
-        eyebrow="Independent studio · AI, web & operations"
+        eyebrow="Founder-led studio · AI, knowledge bases & support ops"
         title={
           <h1 className="display max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
             About <BrandWordmark />
+            <span className="mt-3 block font-sans text-base font-semibold tracking-tight text-cobalt-deep sm:text-xl">
+              Practical AI Automation, Knowledge Base &amp; Support Operations Studio
+            </span>
           </h1>
         }
-        lead="Practical automation, fast websites and resilient support operations — built directly by the engineer doing the work."
-        description="With more than seven years inside SaaS technical support and operations, we build systems that remove manual bottlenecks without adding organizational overhead."
+        lead="Practical systems built directly by the founder doing the work, with no account managers and no bloated hand-offs."
+        description="With more than seven years inside B2B SaaS technical support, knowledge management and BI reporting, Pixelflow removes manual operational bottlenecks without adding agency overhead."
       />
 
       <section className="bg-paper py-14 sm:py-20" aria-label="Studio background and process">
@@ -37,9 +40,9 @@ export function About() {
                 Direct collaboration, <span className="accent-serif">verifiable</span> delivery
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-                We work directly alongside the people who run your operations — no account managers
-                and no bloated hand-offs. We map the bottleneck, ship in small reviewable steps and
-                leave your team able to run and evolve the system confidently.
+                We work directly alongside the people who run your operations, with no account
+                managers and no bloated hand-offs. We map the bottleneck, ship in small reviewable
+                steps and leave your team able to run and evolve the system confidently.
               </p>
             </Reveal>
 

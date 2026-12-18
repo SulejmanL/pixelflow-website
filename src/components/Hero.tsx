@@ -26,22 +26,25 @@ export function Hero() {
         {/* Copy — instant 0ms LCP with AI-Lab cobalt HUD pill */}
         <div className="relative z-10 min-w-0 lg:col-span-5">
           <span className="hud-pill">
-            <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
-            <span>AI · Web design · Docs · CS ops · SEO</span>
+            <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt-deep" aria-hidden="true" />
+            <span>n8n &amp; AI · Knowledge Bases · Support Ops · Web &amp; SEO</span>
           </span>
 
           <h1 className="display mt-5 text-[2.45rem] leading-[1.04] text-ink sm:mt-6 sm:text-6xl lg:text-[4.35rem]">
             From manual
             <br />
             to <span className="accent-serif">flowing</span>
+            <span className="mt-3 block font-sans text-[0.98rem] font-semibold leading-snug tracking-[-0.015em] text-cobalt-deep sm:mt-4 sm:text-lg">
+              AI &amp; n8n Automation, Knowledge Bases &amp; Support Ops for SaaS
+            </span>
           </h1>
 
-          <p className="mt-4 max-w-[30rem] text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
-            We build AI workflows, fast websites, knowledge bases and support operations that scale
-            with you — without manual copy-pasting.
+          <p className="mt-4 max-w-[31rem] text-base leading-relaxed text-muted sm:mt-5 sm:text-lg">
+            Principal-led studio building n8n workflows, docs-grounded AI assistants, knowledge base
+            migrations, support operations and fast React websites, without manual copy-pasting.
           </p>
 
-          <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+          <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
               href={BOOK_HREF}
               {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -56,7 +59,7 @@ export function Hero() {
           </div>
 
           <p className="mt-6 font-mono text-[11px] font-medium tracking-wide text-muted">
-            <span className="text-cobalt">●</span> Free 30-min discovery call · Live interactive demos
+            <span className="text-cobalt-deep">●</span> Direct founder delivery · Free 30-min discovery call
           </p>
         </div>
 
@@ -74,7 +77,7 @@ export function Hero() {
       <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8">
         <div className="flex items-center gap-2 rounded-2xl border border-rule bg-white/90 p-2 shadow-sm backdrop-blur">
           <span className="hidden shrink-0 px-2.5 font-mono text-[10px] font-semibold tracking-wider text-muted uppercase sm:inline-block">
-            Trace module:
+            Explore service:
           </span>
           <ul className="flex min-w-0 flex-1 flex-nowrap gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible">
             {SERVICES.map((s) => {
@@ -90,8 +93,8 @@ export function Hero() {
                       aria-pressed={isSelected}
                       className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
                         isSelected
-                          ? "border-cobalt bg-cobalt text-white shadow-sm"
-                          : "border-rule/80 bg-paper text-ink/85 hover:border-cobalt/50 hover:bg-white hover:text-cobalt"
+                          ? "border-cobalt-deep bg-cobalt-deep text-white shadow-sm"
+                          : "border-rule/80 bg-paper text-ink/85 hover:border-cobalt/50 hover:bg-white hover:text-cobalt-deep"
                       }`}
                     >
                       <span
@@ -99,7 +102,7 @@ export function Hero() {
                         style={{ backgroundColor: isSelected ? "#ffffff" : HUB_COLORS[s.id] }}
                       />
                       <Icon className="h-3.5 w-3.5" />
-                      <span>{s.title}</span>
+                      <span>{s.shortTitle ?? s.title}</span>
                     </button>
                   </div>
                 </li>
@@ -108,9 +111,9 @@ export function Hero() {
           </ul>
           <Link
             to={activeService ? (SERVICES.find((s) => s.id === activeService)?.path ?? "/services") : "/services"}
-            className="hidden items-center gap-1 rounded-xl px-3 py-1.5 font-mono text-[11px] font-semibold text-cobalt transition hover:bg-cobalt/10 lg:inline-flex"
+            className="hidden items-center gap-1 rounded-xl px-3 py-1.5 font-mono text-[11px] font-semibold text-cobalt-deep transition hover:bg-cobalt/10 lg:inline-flex"
           >
-            {activeService ? "Open module" : "All services"} <ArrowRight className="h-3.5 w-3.5" />
+            {activeService ? "View service" : "All services"} <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>

@@ -1,9 +1,11 @@
 import { lazy, Suspense, useEffect } from "react";
+import { ArrowRight, Compass, Sparkles } from "lucide-react";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
+import { PageHero } from "./components/PageHero";
 import { HomePage } from "./pages/HomePage";
 import { SERVICES } from "./content";
-import { RouterProvider, useRouter } from "./lib/router";
+import { Link, RouterProvider, useRouter } from "./lib/router";
 import { getRadarBySlug } from "./lib/radar";
 
 const ServicesPage = lazy(() =>
@@ -31,30 +33,117 @@ const ContactPage = lazy(() =>
   import("./pages/SectionPages").then((m) => ({ default: m.ContactPage })),
 );
 
-function RouteMeta({ title, description, path }: { title: string; description: string; path: string }) {
+function setMetaAttr(selector: string, attr: string, value: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
+function RouteMeta({
+  title,
+  description,
+  path,
+  noindex = false,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+}) {
   useEffect(() => {
+    const url = `https://pixelflow.cloud${path === "/" ? "/" : path}`;
     document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", description);
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute("href", `https://pixelflow.cloud${path === "/" ? "/" : path}`);
+    setMetaAttr('meta[name="description"]', "content", description);
+    setMetaAttr('link[rel="canonical"]', "href", url);
+    setMetaAttr('meta[property="og:title"]', "content", title);
+    setMetaAttr('meta[property="og:description"]', "content", description);
+    setMetaAttr('meta[property="og:url"]', "content", url);
+    setMetaAttr('meta[name="twitter:title"]', "content", title);
+    setMetaAttr('meta[name="twitter:description"]', "content", description);
+
+    // Remove build-time route schema if user navigates client-side to a different route
+    const prerenderSchema = document.getElementById("prerender-route-schema");
+    if (prerenderSchema && prerenderSchema.getAttribute("data-path") !== path) {
+      prerenderSchema.remove();
     }
-  }, [title, description, path]);
+
+    let robots = document.querySelector('meta[name="robots"]');
+    if (noindex) {
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.setAttribute("name", "robots");
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute("content", "noindex, nofollow");
+    } else if (robots) {
+      robots.remove();
+    }
+  }, [title, description, path, noindex]);
   return null;
+}
+
+function NotFoundPage({ path }: { path: string }) {
+  return (
+    <>
+      <RouteMeta
+        path={path}
+        title="Page Not Found (404) | Pixelflow"
+        description="The page you requested could not be found. Explore Pixelflow's AI automation, knowledge base migration, customer support operations and web design services."
+        noindex
+      />
+      <PageHero
+        eyebrow="Error 404 · Route not found"
+        title={
+          <h1 className="display max-w-3xl text-4xl text-ink sm:text-6xl">
+            This route doesn&apos;t <span className="accent-serif">exist</span>
+          </h1>
+        }
+        lead="The link may have moved or the URL was mistyped."
+        description="Jump back to the homepage, inspect our five core technical services, or test a live engine inside the AI Lab."
+        actions={
+          <>
+            <Link to="/" className="btn btn-primary">
+              <Compass className="h-4 w-4" /> Back to homepage
+            </Link>
+            <Link to="/services" className="btn btn-ghost">
+              Explore services <ArrowRight className="h-4 w-4 text-cobalt-deep" />
+            </Link>
+            <Link to="/ai-lab" className="btn btn-ghost">
+              <Sparkles className="h-4 w-4 text-cobalt-deep" /> Try the AI Lab
+            </Link>
+          </>
+        }
+      />
+    </>
+  );
 }
 
 function PageView() {
   const { path } = useRouter();
-  const matchedService = SERVICES.find((s) => s.path === path);
+
+  if (path === "/") {
+    return (
+      <>
+        <RouteMeta
+          path="/"
+          title="Pixelflow | AI & n8n Automation, Knowledge Base & Support Ops"
+          description="Principal-led studio building n8n & AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO."
+        />
+        <HomePage />
+      </>
+    );
+  }
+
+  const matchedService = SERVICES.find(
+    (s) => s.path === path || s.legacyPaths?.includes(path),
+  );
 
   if (matchedService) {
     return (
       <>
         <RouteMeta
           path={matchedService.path}
-          title={`${matchedService.title} | Pixelflow`}
-          description={`${matchedService.pitch} ${matchedService.intro}`}
+          title={matchedService.seoTitle}
+          description={matchedService.seoDescription}
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <ServiceDetailPage service={matchedService} />
@@ -68,8 +157,8 @@ function PageView() {
       <>
         <RouteMeta
           path="/services"
-          title="Services | Pixelflow"
-          description="Explore Pixelflow's five core services: AI Automations, Web Design, Knowledge Base Systems, CS Operations and Foundational SEO."
+          title="AI Automation, Docs, Support Ops & Web Services | Pixelflow"
+          description="Explore Pixelflow's five connected services: n8n & AI automation, knowledge base migration, customer support operations, fast React web design and technical SEO."
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <ServicesPage />
@@ -83,8 +172,8 @@ function PageView() {
       <>
         <RouteMeta
           path="/ai-lab"
-          title="AI Lab | Live Done-For-You AI Demos | Pixelflow"
-          description="Try Pixelflow's done-for-you AI systems live: AI Reels, product photo to ad pack, and recording to help center article. We build, connect and run them for you."
+          title="AI Lab: Free AI Reels, Ad Creative & SOP Demos | Pixelflow"
+          description="Test Pixelflow's done-for-you AI systems live on your brand: AI 9:16 Reels, product photo to ad pack, and screen recording to Help Center SOP guide."
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <AILabPage />
@@ -98,8 +187,8 @@ function PageView() {
       <>
         <RouteMeta
           path="/radar"
-          title="Weekly Radar | AI, Automation & Search Updates | Pixelflow"
-          description="A weekly brief on AI, automation, Google Search and support tooling changes that matter to SaaS and ops teams, with practical takes and source links."
+          title="Weekly Radar: AI, n8n & Google Search Brief | Pixelflow"
+          description="Weekly practical brief on AI agents, n8n workflow automation, Google Search updates and support tooling changes that affect B2B SaaS and ops teams."
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <RadarPage />
@@ -127,8 +216,8 @@ function PageView() {
       <>
         <RouteMeta
           path="/work"
-          title="Work & Testimonials | Pixelflow"
-          description="Real automation, knowledge base, web and support operations systems shipped by Pixelflow."
+          title="Case Studies: n8n, AI Support & KB Migration Work | Pixelflow"
+          description="Real SaaS case studies: ~600-card Guru knowledge base migration, Slack auto-draft bots, ~20 hr/week support automations and live WBR operations dashboards."
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <WorkPage />
@@ -142,8 +231,8 @@ function PageView() {
       <>
         <RouteMeta
           path="/about"
-          title="About | Pixelflow"
-          description="Meet Sulejman Leković and the practical, verifiable process behind Pixelflow."
+          title="About Pixelflow & Sulejman Leković | AI & Support Ops Studio"
+          description="Meet founder Sulejman Leković and see how Pixelflow builds verifiable n8n automations, knowledge bases, support operations and fast React websites."
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <AboutPage />
@@ -157,8 +246,8 @@ function PageView() {
       <>
         <RouteMeta
           path="/contact"
-          title="Contact | Pixelflow"
-          description="Book a 30-minute discovery call or send a message to Pixelflow."
+          title="Book an AI & Support Ops Discovery Call | Pixelflow"
+          description="Book a free 30-minute architecture call with Sulejman Leković or send a project brief for n8n automation, knowledge base migration, SupportOps or web design."
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
           <ContactPage />
@@ -167,16 +256,7 @@ function PageView() {
     );
   }
 
-  return (
-    <>
-      <RouteMeta
-        path="/"
-        title="Pixelflow | AI Automation, Web Design, Knowledge Base & CS Operations"
-        description="Pixelflow is an AI automation, web design, knowledge base, customer support operations and foundational SEO studio for SaaS teams and growing businesses."
-      />
-      <HomePage />
-    </>
-  );
+  return <NotFoundPage path={path} />;
 }
 
 export default function App() {

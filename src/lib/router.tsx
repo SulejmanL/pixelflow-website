@@ -16,16 +16,27 @@ type RouterCtx = {
 
 const Ctx = createContext<RouterCtx>({ path: "/", navigate: () => {} });
 
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/cs-operations": "/support-operations",
+  "/seo": "/technical-seo",
+};
+
 function normalizePath(p: string): string {
   const clean = p.split("#")[0].split("?")[0] || "/";
-  if (clean.length > 1 && clean.endsWith("/")) return clean.slice(0, -1);
-  return clean;
+  const trimmed = clean.length > 1 && clean.endsWith("/") ? clean.slice(0, -1) : clean;
+  return LEGACY_REDIRECTS[trimmed] ?? trimmed;
 }
 
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
 
   useEffect(() => {
+    const canonicalPath = normalizePath(window.location.pathname);
+    if (window.location.pathname !== canonicalPath && !(window.location.pathname === "/" && canonicalPath === "/")) {
+      const suffix = `${window.location.search}${window.location.hash}`;
+      window.history.replaceState({}, "", `${canonicalPath}${suffix}`);
+    }
+
     const onPop = () => {
       setPath(normalizePath(window.location.pathname));
       window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });

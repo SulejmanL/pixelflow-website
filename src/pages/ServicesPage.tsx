@@ -16,14 +16,14 @@ export function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Core capabilities · 5 connected systems"
+        eyebrow="Core capabilities · Principal-led technical systems"
         title={
           <h1 className="display max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
-            Five services. <span className="accent-serif">One</span> flow
+            AI Automation, Docs, Support Ops &amp; Web <span className="accent-serif">Services</span>
           </h1>
         }
-        lead="Automation, web design, documentation, support operations and technical SEO built to work together."
-        description="Pick a dedicated service module below to inspect deliverables, tooling, interactive demos and how we wire it into your stack."
+        lead="Five connected systems, scoped, built and verified directly with zero agency hand-offs."
+        description="Pick a service below to inspect deliverables, stack integrations, interactive demos, FAQs and real production builds."
         actions={
           <>
             <a
@@ -191,9 +191,9 @@ export function ServicesPage() {
             <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
               <div>
                 <p className="eyebrow text-sky-300">Free 30-minute discovery call</p>
-                <h3 className="display mt-2 max-w-xl text-2xl sm:text-4xl">
-                  Not sure which module to <span className="accent-serif">start with</span>?
-                </h3>
+                <h2 className="display mt-2 max-w-xl text-2xl sm:text-4xl">
+                  Not sure which system to <span className="accent-serif">start with</span>?
+                </h2>
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <a

@@ -349,7 +349,7 @@ export function AdPackDemoModal({ paused = false, onClose }: { paused?: boolean;
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {images.map((im) => (
                   <figure key={im.label} className="overflow-hidden rounded-2xl border border-rule bg-white">
-                    <img src={im.dataUrl} alt={`${adCopy.productTitle} — ${im.label}`} className="aspect-[4/5] w-full object-cover" />
+                    <img src={im.dataUrl} alt={`${adCopy.productTitle}: ${im.label}`} className="aspect-[4/5] w-full object-cover" />
                     <figcaption className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
                       <span className="font-semibold text-ink">{im.label}</span>
                       <a
@@ -394,7 +394,7 @@ export function AdPackDemoModal({ paused = false, onClose }: { paused?: boolean;
               )}
               {videoState === "failed" && (
                 <p className="rounded-xl border border-rule bg-white px-4 py-3 text-sm text-muted">
-                  The video could not be rendered this time — your images and ad copy above are ready to use.
+                  The video could not be rendered this time, though your images and ad copy above are ready to use.
                 </p>
               )}
               {videoState === "idle" && (

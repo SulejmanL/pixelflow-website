@@ -1,5 +1,4 @@
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
-import { useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 
 const DEFAULT_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
@@ -413,17 +412,17 @@ export function EvervaultSection({
   children,
 }: EvervaultSectionProps) {
   const patternId = useId();
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [seed, setSeed] = useState("");
   const lastScramble = useRef(0);
 
   const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    const el = sectionRef.current ?? e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--ev-x", `${Math.round(e.clientX - rect.left)}px`);
+    el.style.setProperty("--ev-y", `${Math.round(e.clientY - rect.top)}px`);
     if (!mounted) setMounted(true);
     if (!active) setActive(true);
 
@@ -441,13 +440,14 @@ export function EvervaultSection({
     setActive(false);
   };
 
-  const maskImage = useMotionTemplate`radial-gradient(340px at ${mouseX}px ${mouseY}px, white, transparent)`;
-  const maskStyle = { maskImage, WebkitMaskImage: maskImage };
+  const radialMask = "radial-gradient(340px at var(--ev-x, 0px) var(--ev-y, 0px), white, transparent)";
+  const maskStyle: CSSProperties = { maskImage: radialMask, WebkitMaskImage: radialMask };
   const isMatrix = variant === "matrix";
   const fullText = isMatrix && seed ? seed + seed + seed : "";
 
   return (
     <section
+      ref={sectionRef}
       id={id}
       className={className}
       aria-labelledby={ariaLabelledBy}
@@ -457,13 +457,13 @@ export function EvervaultSection({
     >
       {mounted && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden select-none" aria-hidden="true">
-          <motion.div
+          <div
             style={maskStyle}
             className={`absolute inset-0 bg-gradient-to-r ${gradientClass} transition-opacity duration-500 ${
               active ? (isMatrix ? "opacity-25" : "opacity-30") : "opacity-0"
             }`}
           />
-          <motion.div
+          <div
             style={maskStyle}
             className={`absolute inset-0 transition-opacity duration-500 ${
               isMatrix ? "mix-blend-screen" : ""
@@ -476,7 +476,7 @@ export function EvervaultSection({
             ) : (
               <ThematicSvgPattern variant={variant} patternId={patternId} />
             )}
-          </motion.div>
+          </div>
         </div>
       )}
       <div

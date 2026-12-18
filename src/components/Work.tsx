@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight, Quote } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Quote } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, PROJECTS, SERVICES, TESTIMONIALS, type ServiceId } from "../content";
 import { Link } from "../lib/router";
 import { getProjectVisual, getToolIcon } from "../lib/serviceVisuals";
@@ -27,14 +27,14 @@ export function Work() {
     <>
       <PageHero
         id="work"
-        eyebrow="Selected work · Production systems"
+        eyebrow="Case studies · Production SaaS & AI systems"
         title={
           <h1 className="display max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
-            Systems that <span className="accent-serif">shipped</span>
+            Case Studies &amp; Systems That <span className="accent-serif">Shipped</span>
           </h1>
         }
-        lead="Real automation, knowledge base, web and support operations builds running in production."
-        description="Most client pipelines run inside private workspaces, so live walkthroughs and architecture details are shared on a discovery call."
+        lead="Verified n8n automations, knowledge base migrations, AI support assistants and live operational dashboards running in production."
+        description="Because most client pipelines operate inside private SaaS workspaces, full node architectures and live walkthroughs are shared directly on a discovery call."
       />
 
       <section className="bg-paper py-14 sm:py-20" aria-label="Projects and client feedback">
@@ -77,7 +77,7 @@ export function Work() {
                     : "border-rule bg-white text-ink/85 hover:border-cobalt hover:text-cobalt"
                 }`}
               >
-                <span>{s.title}</span>
+                <span>{s.shortTitle ?? s.title}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] ${
                     filter === s.id ? "bg-white/20 text-white" : "bg-paper text-cobalt"
@@ -119,7 +119,12 @@ export function Work() {
                         </span>
                       </div>
 
-                      <p className="mt-4 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+                      <p className="mt-3.5 inline-flex w-fit items-center gap-1.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-800">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        {p.metric}
+                      </p>
+
+                      <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
                         {p.text}
                       </p>
 
@@ -148,12 +153,12 @@ export function Work() {
 
           {/* High-Contrast Editorial Testimonials */}
           <div className="mt-16">
-            <p className="eyebrow mb-3 text-cobalt">Colleague &amp; leadership feedback</p>
+            <p className="eyebrow mb-3 text-cobalt-deep">SaaS leadership endorsements</p>
             <h2 className="display max-w-2xl text-3xl text-ink sm:text-4xl">
-              Trusted inside <span className="accent-serif">real operations</span>
+              Trusted inside <span className="accent-serif">real SaaS operations</span>
             </h2>
 
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
               {TESTIMONIALS.map((t, i) => (
                 <Reveal key={t.name} delay={i * 0.06} className="h-full">
                   <figure className="flex h-full flex-col justify-between rounded-3xl border border-rule bg-white p-6 shadow-sm">
