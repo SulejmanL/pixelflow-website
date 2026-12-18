@@ -4,7 +4,54 @@
   const MAX_QUESTIONS_PER_SESSION = 20; // saves free-tier quota
   const STORE_KEY = 'pixelflow_chat_v1';
   const WELCOME = "Hey there! 👋 I'm Flo from Pixelflow.\n\nAsk me anything about our services, process, or how we can help your team.";
-  const EMOJIS = ['😊', '👋', '👍', '🙌', '🚀', '💡', '✨', '🤔', '🙏', '🔥', '💬', '📅'];
+  const EMOJIS = [
+    '😊', '😄', '👋', '🙌', '👍', '🤝', '🙏', '🎉',
+    '🚀', '⚡', '💡', '✨', '🔥', '🎯', '💬', '📅'
+  ];
+  const PF_STICKERS = [
+    {
+      ch: '🎬',
+      label: 'AI Reels',
+      grad: 'linear-gradient(135deg, #f97316 0%, #ec4899 52%, #6366f1 100%)',
+      glow: 'rgba(249,115,22,.48)',
+      svg: '<rect x="3" y="8" width="18" height="13" rx="2.5"/><path d="M3 12h18M7 3l3 5M14 3l3 5"/><polygon points="10,14 15,16.5 10,19" fill="currentColor" stroke="none"/>'
+    },
+    {
+      ch: '📸',
+      label: 'Photo → Ad Pack',
+      grad: 'linear-gradient(135deg, #1448ff 0%, #2563eb 52%, #06b6d4 100%)',
+      glow: 'rgba(20,72,255,.48)',
+      svg: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.2"/>'
+    },
+    {
+      ch: '📄',
+      label: 'Docs & SOP',
+      grad: 'linear-gradient(135deg, #10b981 0%, #0ea5e9 52%, #1448ff 100%)',
+      glow: 'rgba(16,185,129,.45)',
+      svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>'
+    },
+    {
+      ch: '🤖',
+      label: 'AI Automations',
+      grad: 'linear-gradient(135deg, #0066e6 0%, #0095ff 52%, #38bdf8 100%)',
+      glow: 'rgba(0,149,255,.5)',
+      svg: '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="9" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9M12 14v1"/>'
+    },
+    {
+      ch: '🌐',
+      label: 'Web & 3D',
+      grad: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 52%, #6366f1 100%)',
+      glow: 'rgba(37,99,235,.48)',
+      svg: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>'
+    },
+    {
+      ch: '🔎',
+      label: 'SEO & Radar',
+      grad: 'linear-gradient(135deg, #06b6d4 0%, #0ea5e9 52%, #0077e6 100%)',
+      glow: 'rgba(14,165,233,.48)',
+      svg: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11l1.8 1.8 3.4-3.4"/>'
+    }
+  ];
   const AVATAR = new URL('pixelbot-avatar.jpg?v=5', document.currentScript.src).href;
 
   const root = document.createElement('div');
@@ -52,11 +99,20 @@
   button.act.alt { background: #eef4fc; color: #0b2d6b; border: 1px solid rgba(0,112,224,.28); box-shadow: none; }
   button.act.alt:hover, button.act.alt.open { background: rgba(0,112,224,.14); border-color: #0070e0; color: #0066e6; }
   button.act:disabled { opacity: .6; cursor: default; transform: none; }
-  button.emo { width: 40px; height: 40px; padding: 0; border: 1px solid #c5d3e8; border-radius: 12px; background: #f6f8fc; font-size: 18px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color .18s ease, background .18s ease; }
-  button.emo:hover { border-color: #0070e0; background: #eef4fc; }
-  .epick { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px; margin: 0 12px 8px; background: #fff; border: 1px solid #d5dfef; border-radius: 14px; box-shadow: 0 8px 22px -6px rgba(13,45,107,.14); }
-  .epick button { border: 0; background: none; font-size: 20px; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
-  .epick button:hover { background: #eef4fc; transform: scale(1.1); }
+  button.emo { width: 40px; height: 40px; padding: 0; border: 1px solid #c5d3e8; border-radius: 12px; background: #f6f8fc; font-size: 19px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+  button.emo:hover, button.emo.open { border-color: #0070e0; background: #eef4fc; transform: translateY(-1px); }
+  .epick { display: flex; flex-direction: column; gap: 8px; padding: 10px 11px; margin: 0 12px 8px; background: #fff; border: 1px solid #d5dfef; border-radius: 16px; box-shadow: 0 10px 26px -8px rgba(13,45,107,.16); }
+  .epick-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+  .epick-grid button { border: 0; background: none; font-size: 20px; width: 100%; height: 34px; border-radius: 9px; cursor: pointer; line-height: 1; display: inline-flex; align-items: center; justify-content: center; transition: background .15s ease, transform .15s ease; }
+  .epick-grid button:hover { background: #eef4fc; transform: scale(1.16); }
+  .epick-pf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; border-top: 1px solid #e8eef8; padding-top: 8px; }
+  .epick-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #0070e0; padding-left: 2px; white-space: nowrap; }
+  .epick-pf-list { display: flex; align-items: center; gap: 7px; }
+  .pf-sbtn { border: 0; padding: 0; width: 24px; height: 24px; border-radius: 7px; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 10px -3px var(--glow, rgba(0,119,230,.45)); transition: transform .18s ease, filter .18s ease; }
+  .pf-sbtn:hover { transform: translateY(-1.5px) scale(1.12); filter: brightness(1.06); }
+  .pf-sbtn svg, .pf-inl svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pf-inl { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5.5px; color: #fff; vertical-align: -3px; margin: 0 1px; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 3px 8px -2px var(--glow, rgba(0,119,230,.4)); }
+  .pf-inl svg { width: 11px; height: 11px; stroke-width: 2; }
   .row .wide { flex: 1; }
   .form { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 10px; }
   .hp { position: absolute; left: -9999px; }
@@ -88,7 +144,13 @@
       <input data-f="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="act" data-a="send-lead">Send</button>
     </div>
-    <div class="epick" hidden>${EMOJIS.map((e) => `<button type="button" data-e="${e}" aria-label="Insert ${e}">${e}</button>`).join('')}</div>
+    <div class="epick" hidden>
+      <div class="epick-grid">${EMOJIS.map((e) => `<button type="button" data-e="${e}" aria-label="Insert ${e}">${e}</button>`).join('')}</div>
+      <div class="epick-pf">
+        <span class="epick-tag">Pixelflow</span>
+        <div class="epick-pf-list">${PF_STICKERS.map((s) => `<button type="button" class="pf-sbtn" data-e="${s.ch}" title="${s.label}" aria-label="Insert ${s.label}" style="background:${s.grad};--glow:${s.glow}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.svg}</svg></button>`).join('')}</div>
+      </div>
+    </div>
     <div class="row">
       <button class="emo" type="button" data-a="emoji" aria-label="Choose emoji">😊</button>
       <input data-f="q" maxlength="500" placeholder="Ask about our services" aria-label="Ask about our services">
@@ -113,10 +175,15 @@
     } catch { /* ignore storage errors */ }
   };
 
+  const STICKER_MAP = new Map(PF_STICKERS.map((s) => [s.ch, `<span class="pf-inl" title="${s.label}" style="background:${s.grad};--glow:${s.glow}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.svg}</svg></span>`]));
+  const STICKER_RE = new RegExp(PF_STICKERS.map((s) => s.ch).join('|'), 'g');
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const styleText = (s) => esc(s).replace(STICKER_RE, (m) => STICKER_MAP.get(m) || m);
+
   const renderMsg = (text, me) => {
     const el = document.createElement('div');
     el.className = me ? 'msg me' : 'msg';
-    el.textContent = text;
+    el.innerHTML = styleText(text);
     $('.log').appendChild(el);
     $('.log').scrollTop = $('.log').scrollHeight;
     return el;
@@ -164,6 +231,7 @@
     history = [];
     add(WELCOME, false);
     $('.epick').hidden = true;
+    $('[data-a="emoji"]').classList.remove('open');
   };
 
   const post = async (body) => {
@@ -211,13 +279,13 @@
     const wait = addTyping();
     try {
       const r = await post({ type: 'chat', message: q, history });
-      wait.textContent = r.reply;
+      wait.innerHTML = styleText(r.reply);
       messages.push({ text: r.reply, me: false });
       if (r.ok) history.push({ role: 'user', text: q }, { role: 'model', text: r.reply });
       save();
     } catch {
       const err = 'Something went wrong. Please try again.';
-      wait.textContent = err;
+      wait.innerHTML = styleText(err);
       messages.push({ text: err, me: false });
       save();
     }
@@ -289,6 +357,7 @@
       const inp = f('q');
       inp.value = (inp.value + btn.dataset.e).slice(0, 500);
       $('.epick').hidden = true;
+      $('[data-a="emoji"]').classList.remove('open');
       inp.focus();
       return;
     }
@@ -297,12 +366,17 @@
     if (a === 'ask') ask();
     if (a === 'close') toggle(false);
     if (a === 'reset') resetChat();
-    if (a === 'emoji') $('.epick').hidden = !$('.epick').hidden;
+    if (a === 'emoji') {
+      const nextHidden = !$('.epick').hidden;
+      $('.epick').hidden = nextHidden;
+      btn.classList.toggle('open', !nextHidden);
+    }
     if (a === 'form') {
       const nextHidden = !$('.form').hidden;
       $('.form').hidden = nextHidden;
       $('[data-a="form"]').classList.toggle('open', !nextHidden);
       $('.epick').hidden = true;
+      $('[data-a="emoji"]').classList.remove('open');
       syncViewport();
     }
     if (a === 'book') window.open(BOOKING_URL, '_blank', 'noopener,noreferrer');
