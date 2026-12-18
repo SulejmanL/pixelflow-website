@@ -22,20 +22,23 @@ export function LogoMark({
       {isHero ? (
         <source
           type="image/webp"
-          srcSet="/pflow-emblem-192.webp 192w, /pflow-emblem.webp 322w"
-          sizes="(max-width: 639px) 96px, 200px"
+          srcSet="/pflow-emblem-144.webp 142w, /pflow-emblem-192.webp 192w, /pflow-emblem.webp 256w"
+          sizes="(max-width: 639px) 81px, (max-width: 1023px) 150px, 175px"
         />
       ) : (
-        <source type="image/webp" srcSet="/pflow-emblem-96.webp" />
+        <source
+          type="image/webp"
+          srcSet="/pflow-emblem-64.webp 56w, /pflow-emblem-96.webp 96w"
+          sizes="32px"
+        />
       )}
       <img
-        src={isHero ? "/pflow-emblem.png" : "/pflow-emblem-96.webp"}
+        src={isHero ? "/pflow-emblem-144.webp" : "/pflow-emblem-64.webp"}
         alt=""
-        width={isHero ? 322 : 96}
-        height={isHero ? 458 : 137}
+        width={isHero ? 142 : 56}
+        height={isHero ? 202 : 80}
         draggable={false}
         decoding="async"
-        fetchPriority={isHero ? "high" : undefined}
         className={`object-contain select-none transition-all duration-300 ${
           isHero
             ? igniting

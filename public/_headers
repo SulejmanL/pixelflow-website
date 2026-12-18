@@ -4,13 +4,13 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self' blob: data: https://n8n.srv1528732.hstgr.cloud; connect-src 'self' https://n8n.srv1528732.hstgr.cloud https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.spline.design; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com; media-src 'self' blob: data: https://n8n.srv1528732.hstgr.cloud; connect-src 'self' https://n8n.srv1528732.hstgr.cloud https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://www.google.com https://*.spline.design; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
 /pflow-emblem*
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=31536000, immutable
 
 /logo-*.png
   Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
@@ -19,13 +19,13 @@
   Cache-Control: public, max-age=2592000
 
 /og-image.png
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
 
 /pixelbot-avatar.jpg
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=31536000
 
 /pixelbot.js
   Cache-Control: public, max-age=0, must-revalidate
 
 /favicon.svg
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000

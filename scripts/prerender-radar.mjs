@@ -55,15 +55,15 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const navHtml = `<header><nav aria-label="Primary"><a href="/">Pixelflow</a><ul><li><a href="/services">Services</a></li>${SERVICES.map(
-  (s) => `<li><a href="${s.path}">${esc(s.title)}</a></li>`,
+const navHtml = `<header class="fixed inset-x-0 top-0 z-50 border-b border-rule bg-paper/90"><nav aria-label="Primary" class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8"><a href="/" class="font-bold text-lg text-ink">pixelflow</a><ul class="hidden items-center gap-4 text-sm font-medium md:flex"><li><a href="/services">Services</a></li>${SERVICES.map(
+  (s) => `<li><a href="${s.path}">${esc(s.shortTitle ?? s.title)}</a></li>`,
 ).join(
   "",
 )}<li><a href="/work">Work</a></li><li><a href="/ai-lab">AI Lab</a></li><li><a href="/radar">Weekly Radar</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav></header>`;
 
-const footerHtml = `<footer><p>Pixelflow: Principal-led AI &amp; n8n automation, knowledge base migration, customer support operations, fast React websites and technical SEO.</p><p>Contact: <a href="mailto:${esc(
+const footerHtml = `<footer class="border-t border-rule bg-paper px-5 py-12 text-sm text-muted sm:px-8"><div class="mx-auto max-w-7xl"><p>Pixelflow: Principal-led AI &amp; n8n automation, knowledge base migration, customer support operations, fast React websites and technical SEO.</p><p class="mt-2">Contact: <a href="mailto:${esc(
   EMAIL,
-)}">${esc(EMAIL)}</a> · <a href="${esc(BOOK_HREF)}">Book a 30-minute discovery call</a></p></footer>`;
+)}">${esc(EMAIL)}</a> · <a href="${esc(BOOK_HREF)}">Book a 30-minute discovery call</a></p></div></footer>`;
 
 function breadcrumbSchema(items) {
   return {
@@ -103,7 +103,7 @@ function renderDocument({ title, description, path, body, jsonLd, ogType = "webs
     );
   }
 
-  const shell = `${navHtml}<main id="main-content">${body}</main>${footerHtml}`;
+  const shell = `${navHtml}<main id="main-content" class="mx-auto max-w-7xl px-5 pt-24 pb-16 sm:px-8 sm:pt-28">${body}</main>${footerHtml}`;
   return html.replace('<div id="root"></div>', `<div id="root">${shell}</div>`);
 }
 

@@ -370,22 +370,25 @@ export function ConstellationScene({
       adj[e.to].add(e.from);
     });
 
-    let width = wrap.clientWidth;
-    let height = wrap.clientHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
+    let width = 1;
+    let height = 1;
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    let initialDrawn = false;
 
-    const resize = () => {
-      width = Math.max(wrap.clientWidth, 1);
-      height = Math.max(wrap.clientHeight, 1);
-      dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
+    // Receive dimensions asynchronously from ResizeObserver contentRect to avoid 58ms synchronous forced reflow on mount.
+    const ro = new ResizeObserver((entries) => {
+      const cr = entries[0]?.contentRect;
+      if (!cr || cr.width < 1 || cr.height < 1) return;
+      width = cr.width;
+      height = cr.height;
+      dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-    };
-    resize();
-
-    const ro = new ResizeObserver(resize);
+      if (!initialDrawn) {
+        initialDrawn = true;
+        drawFrame(performance.now());
+      }
+    });
     ro.observe(wrap);
 
     let inView = true;
@@ -747,8 +750,7 @@ export function ConstellationScene({
     };
     window.addEventListener("pagehide", onPageHide);
 
-    // Paint frame 1 immediately for instant visual readiness, then start 60fps ambient loop after initial settle so mobile TBT stays minimal.
-    drawFrame(performance.now());
+    // First frame paints from ResizeObserver without forced reflow; ambient 60fps loop starts after initial settle.
     if (!prefersReduced) {
       bootTimer = window.setTimeout(() => {
         lastTime = performance.now();
