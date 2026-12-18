@@ -6,6 +6,7 @@ import { PageHero } from "./components/PageHero";
 import { HomePage } from "./pages/HomePage";
 import { SERVICES } from "./content";
 import { Link, RouterProvider, useRouter } from "./lib/router";
+import { CookieBanner } from "./components/CookieBanner";
 import { getRadarBySlug } from "./lib/radar";
 
 const ServicesPage = lazy(() =>
@@ -31,6 +32,9 @@ const AboutPage = lazy(() =>
 );
 const ContactPage = lazy(() =>
   import("./pages/SectionPages").then((m) => ({ default: m.ContactPage })),
+);
+const PrivacyPage = lazy(() =>
+  import("./pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage })),
 );
 
 function setMetaAttr(selector: string, attr: string, value: string) {
@@ -256,6 +260,21 @@ function PageView() {
     );
   }
 
+  if (path === "/privacy") {
+    return (
+      <>
+        <RouteMeta
+          path="/privacy"
+          title="Privacy Policy | Pixelflow"
+          description="How pixelflow.cloud handles personal data: contact form, chat assistant, analytics cookies, data sharing, retention and your rights."
+        />
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
+          <PrivacyPage />
+        </Suspense>
+      </>
+    );
+  }
+
   return <NotFoundPage path={path} />;
 }
 
@@ -273,6 +292,7 @@ export default function App() {
         <PageView />
       </main>
       <Footer />
+      <CookieBanner />
     </RouterProvider>
   );
 }

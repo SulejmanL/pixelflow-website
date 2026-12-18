@@ -562,3 +562,88 @@ export const CORE_STACK = [
   "Slack API",
   "Semrush",
 ];
+
+export type PrivacySection = {
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+};
+
+export const PRIVACY_UPDATED = "December 18, 2026";
+
+export const PRIVACY_SECTIONS: PrivacySection[] = [
+  {
+    title: "Who we are",
+    paragraphs: [
+      "Pixelflow is a studio operating from Serbia and is the controller of the personal data collected through pixelflow.cloud.",
+      "You can reach us about anything in this policy at sulejman@pixelflow.cloud.",
+    ],
+  },
+  {
+    title: "What we collect and why",
+    items: [
+      "Contact form: your name, work email, company (optional), the service you are interested in and your message. We use it to reply to your inquiry. Legal basis: steps you request before a contract, and our legitimate interest in answering business inquiries.",
+      "Chat assistant: the messages you type, and your name, email and message if you choose to send us a message through the chat. Messages are processed by Google's AI to generate replies and may be used by Google to improve it, so please do not share sensitive information.",
+      "Booking: the Book a call buttons open Calendly, which collects your details under its own privacy policy.",
+      "Analytics, only with your consent: pages viewed, device and browser type, approximate location and referrer, collected with Google Analytics 4 and cookies. Legal basis: your consent, which you can withdraw at any time.",
+      "Spam protection: Cloudflare Turnstile checks that form submissions come from a real visitor and may process your IP address and browser signals. Legal basis: our legitimate interest in keeping the site secure.",
+      "Fonts: the site loads fonts from Google Fonts, so Google receives your IP address and browser information when a page loads.",
+    ],
+  },
+  {
+    title: "Who we share data with",
+    paragraphs: [
+      "We only share data with the providers needed to run the site and answer you:",
+    ],
+    items: [
+      "Cloudflare and Netlify, for hosting, delivery and spam protection.",
+      "Hostinger, which hosts the automation server (n8n) that receives contact form submissions and chat messages.",
+      "Google, for Analytics (with consent), the AI model behind the chat assistant, and Google Fonts.",
+      "Calendly, if you book a call.",
+    ],
+  },
+  {
+    title: "International transfers",
+    paragraphs: [
+      "Some of these providers process data outside your country, including in the United States. They apply their own safeguards for such transfers, and we only use providers that publish their data protection terms.",
+    ],
+  },
+  {
+    title: "Cookies and browser storage",
+    items: [
+      "pf_analytics_consent (local storage): remembers your cookie choice.",
+      "pixelflow_chat_v1 (session storage): keeps the chat conversation until you close the tab.",
+      "_ga and _ga_* (cookies, Google Analytics): only set after you accept analytics, valid for up to 2 years.",
+      "Cloudflare Turnstile may use limited browser storage on the contact page to protect the form from spam.",
+    ],
+    paragraphs: [
+      "You can change your choice at any time using Cookie settings in the footer.",
+    ],
+  },
+  {
+    title: "How long we keep data",
+    paragraphs: [
+      "We keep contact form submissions and chat messages for up to 12 months and then delete them, unless we need them longer for an ongoing engagement or a legal obligation.",
+      "Google Analytics data is kept according to our retention setting in Google Analytics, never longer than 14 months.",
+    ],
+  },
+  {
+    title: "Your rights",
+    paragraphs: [
+      "You can ask us to access, correct or delete your personal data, restrict or object to its processing, receive a copy of it, or withdraw your consent at any time. Email sulejman@pixelflow.cloud and we will respond within 30 days.",
+      "You also have the right to complain to a data protection authority. In Serbia this is the Commissioner for Information of Public Importance and Personal Data Protection, and in the EU it is the authority in your country.",
+    ],
+  },
+  {
+    title: "Children",
+    paragraphs: [
+      "This site is aimed at businesses and is not directed at children.",
+    ],
+  },
+  {
+    title: "Changes to this policy",
+    paragraphs: [
+      "If we change how the site handles personal data, we will update this page and its date.",
+    ],
+  },
+];

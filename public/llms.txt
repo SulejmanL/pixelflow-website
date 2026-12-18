@@ -1,0 +1,24 @@
+# Pixelflow
+
+> Pixelflow is a founder-led studio that builds n8n and AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO for B2B SaaS teams and growing businesses. Founder: Sulejman Leković, based in Serbia, working worldwide.
+
+## Services
+
+- [AI & n8n Workflow Automation](https://pixelflow.cloud/ai-automations): n8n pipelines, docs-grounded AI support assistants, Slack bots and automated reporting.
+- [SaaS Web Design & Fast React Websites](https://pixelflow.cloud/web-design): React, Vite and Tailwind marketing sites built for Core Web Vitals.
+- [Knowledge Base Migration & AI-Synced Docs](https://pixelflow.cloud/knowledge-base): help center audits, migrations (Guru, Zendesk, Intercom, Notion) and Slack-to-KB draft automation.
+- [Customer Support Operations Consulting](https://pixelflow.cloud/support-operations): triage and escalation design, helpdesk integrations and WBR dashboards.
+- [Technical SEO Audits & On-Page Foundations](https://pixelflow.cloud/technical-seo): crawlability, Core Web Vitals, Schema.org and search-ready help centers.
+- [All services](https://pixelflow.cloud/services)
+
+## Proof and context
+
+- [Case studies](https://pixelflow.cloud/work): ~600-card Guru knowledge base migration, Slack automations, WBR reporting dashboard.
+- [About](https://pixelflow.cloud/about): founder background and how Pixelflow works.
+- [AI Lab](https://pixelflow.cloud/ai-lab): live demos of AI Reels, product ad packs and video-to-SOP generators.
+- [Weekly Radar](https://pixelflow.cloud/radar): weekly brief on AI, n8n and Google Search changes.
+- [Privacy Policy](https://pixelflow.cloud/privacy): how the site handles personal data.
+
+## Contact
+
+- [Contact and booking](https://pixelflow.cloud/contact): free 30-minute discovery call or project brief. Email: sulejman@pixelflow.cloud

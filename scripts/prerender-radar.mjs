@@ -36,6 +36,8 @@ const {
   AUDIENCES,
   EMAIL,
   BOOK_HREF,
+  PRIVACY_SECTIONS,
+  PRIVACY_UPDATED,
 } = content;
 
 const issues = JSON.parse(readFileSync(join(root, "src/data/radar.json"), "utf8")).sort((a, b) =>
@@ -43,10 +45,11 @@ const issues = JSON.parse(readFileSync(join(root, "src/data/radar.json"), "utf8"
 );
 
 // Always read clean Vite-built shell (strip any prior root children if re-run)
-const rawTemplate = readFileSync(join(dist, "index.html"), "utf8").replace(
-  /<div id="root">[\s\S]*?<\/div>/,
-  '<div id="root"></div>',
-);
+// The body <noscript> fallback is redundant once every route is prerendered, and its extra <h1> breaks
+// the single-H1 rule for crawlers, so it is stripped from every prerendered page.
+const rawTemplate = readFileSync(join(dist, "index.html"), "utf8")
+  .replace(/<div id="root">[\s\S]*?<\/div>/, '<div id="root"></div>')
+  .replace(/\s*<noscript>\s*<main>[\s\S]*?<\/main>\s*<\/noscript>/, "");
 
 const esc = (s) =>
   String(s)
@@ -63,7 +66,7 @@ const navHtml = `<header class="fixed inset-x-0 top-0 z-50 border-b border-rule 
 
 const footerHtml = `<footer class="border-t border-rule bg-paper px-5 py-12 text-sm text-muted sm:px-8"><div class="mx-auto max-w-7xl"><p>Pixelflow: Principal-led AI &amp; n8n automation, knowledge base migration, customer support operations, fast React websites and technical SEO.</p><p class="mt-2">Contact: <a href="mailto:${esc(
   EMAIL,
-)}">${esc(EMAIL)}</a> · <a href="${esc(BOOK_HREF)}">Book a 30-minute discovery call</a></p></div></footer>`;
+)}">${esc(EMAIL)}</a> · <a href="${esc(BOOK_HREF)}">Book a 30-minute discovery call</a></p><p class="mt-2"><a href="/privacy">Privacy Policy</a></p></div></footer>`;
 
 function breadcrumbSchema(items) {
   return {
@@ -142,6 +145,28 @@ writeRoute(
       "Principal-led studio building n8n & AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO.",
     headExtra:
       '<link rel="preload" as="image" type="image/webp" imagesrcset="/pflow-emblem-144.webp 142w, /pflow-emblem-192.webp 176w, /pflow-emblem.webp 260w" imagesizes="(max-width: 639px) 81px, (max-width: 1023px) 150px, 175px" media="(min-width: 640px)" fetchpriority="high" />',
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `${ORIGIN}/#webpage`,
+          url: `${ORIGIN}/`,
+          name: "Pixelflow | AI & n8n Automation, Knowledge Base & Support Ops",
+          isPartOf: { "@id": `${ORIGIN}/#website` },
+          about: { "@id": `${ORIGIN}/#organization` },
+        },
+        ...SERVICES.map((s) => ({
+          "@type": "Service",
+          "@id": `${ORIGIN}${s.path}#service`,
+          name: s.h1,
+          serviceType: s.title,
+          url: `${ORIGIN}${s.path}`,
+          provider: { "@id": `${ORIGIN}/#organization` },
+          areaServed: "Worldwide",
+        })),
+      ],
+    },
     body: `<section><h1>From manual to flowing: AI &amp; n8n Automation, Knowledge Bases &amp; Support Ops for SaaS</h1><p>Principal-led studio building n8n workflows, docs-grounded AI assistants, knowledge base migrations, support operations and fast React websites, without manual copy-pasting.</p><p><a href="${esc(
       BOOK_HREF,
     )}">Book a discovery call</a> · <a href="/ai-lab">Try the AI Lab</a></p></section><section><h2>Built for</h2><ul>${AUDIENCES.map(
@@ -492,6 +517,41 @@ for (const i of issues) {
   );
 }
 
+// 8b. Privacy Policy (/privacy)
+writeRoute(
+  "/privacy",
+  renderDocument({
+    path: "/privacy",
+    title: "Privacy Policy | Pixelflow",
+    description:
+      "How pixelflow.cloud handles personal data: contact form, chat assistant, analytics cookies, data sharing, retention and your rights.",
+    body: `<section><h1>Privacy Policy</h1><p>Updated ${esc(PRIVACY_UPDATED)}. What personal data this site collects, why, and how you stay in control.</p></section>${PRIVACY_SECTIONS.map(
+      (s) =>
+        `<section><h2>${esc(s.title)}</h2>${(s.paragraphs ?? [])
+          .map((p) => `<p>${esc(p)}</p>`)
+          .join("")}${
+          s.items ? `<ul>${s.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""
+        }</section>`,
+    ).join("")}`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `${ORIGIN}/privacy#webpage`,
+          url: `${ORIGIN}/privacy`,
+          name: "Pixelflow Privacy Policy",
+          isPartOf: { "@id": `${ORIGIN}/#website` },
+        },
+        breadcrumbSchema([
+          ["Home", "/"],
+          ["Privacy Policy", "/privacy"],
+        ]),
+      ],
+    },
+  }),
+);
+
 // 9. True HTTP 404 Page (dist/404.html)
 writeRoute(
   "/404",
@@ -515,6 +575,7 @@ const sitemapEntries = [
   ["/work", BUILD_DATE],
   ["/about", BUILD_DATE],
   ["/contact", BUILD_DATE],
+  ["/privacy", BUILD_DATE],
   ["/radar", latestRadarDate],
   ...issues.map((i) => [`/radar/${i.slug}`, i.publishedAt]),
 ];

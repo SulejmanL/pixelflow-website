@@ -1,6 +1,7 @@
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, EMAIL, LINKS, SERVICES } from "../content";
 import { Link } from "../lib/router";
+import { CONSENT_OPEN_EVENT } from "../lib/consent";
 import { Logo } from "./Logo";
 
 function LinkedInIcon() {
@@ -111,6 +112,19 @@ export function Footer() {
               ))}
             </ul>
           </nav>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-6 text-xs">
+          <Link className="text-muted hover:text-cobalt" to="/privacy">
+            Privacy Policy
+          </Link>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
+            className="cursor-pointer text-muted hover:text-cobalt"
+          >
+            Cookie settings
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">
