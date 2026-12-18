@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw, Zap } from "lucide-react";
 import { SERVICES, type ServiceId } from "../content";
+import { HUB_COLORS, SERVICE_VISUALS } from "../lib/serviceVisuals";
 import { Link } from "../lib/router";
+import { LogoMark } from "./Logo";
 
 interface GraphNode {
   id: string;
@@ -48,51 +50,50 @@ interface Ripple {
   color: string;
 }
 
-const HUB_COLORS: Record<ServiceId, string> = {
-  ai: "#38bdf8",
-  web: "#60a5fa",
-  kb: "#3b82f6",
-  cs: "#22d3ee",
-  seo: "#2dd4bf",
+const PIPELINE_PREVIEWS: Record<ServiceId, string> = {
+  ai: "Webhook / Trigger → n8n + LLM → Live Action",
+  web: "Brand System → React + 3D → Fast Launch",
+  kb: "Release Notes → AI Draft → Verified Docs",
+  cs: "Ticket Queue → Smart Triage → Fast SLA",
+  seo: "Crawl Audit → Schema + Vitals → Indexed",
 };
 
 function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
-  // Core anchor points along the right edge of the glass P (x ~ 0.25..0.29)
   const rawNodes: Array<Omit<GraphNode, "ox" | "oy" | "vx" | "vy" | "flash" | "phase">> = [
-    // 0, 1, 2: P-flow emission anchors (upper/lower P bowl rim + glowing 'flow' base)
-    { id: "p-top", nx: 0.275, ny: 0.34, r: 2.5, color: "#38bdf8", isCore: true },
-    { id: "p-mid", nx: 0.285, ny: 0.46, r: 2.5, color: "#60a5fa", isCore: true },
-    { id: "p-bot", nx: 0.225, ny: 0.68, r: 2.5, color: "#38bdf8", isCore: true },
+    // 0, 1, 2: P-flow emission anchors
+    { id: "p-top", nx: 0.275, ny: 0.36, r: 2.5, color: "#38bdf8", isCore: true },
+    { id: "p-mid", nx: 0.285, ny: 0.48, r: 2.5, color: "#60a5fa", isCore: true },
+    { id: "p-bot", nx: 0.225, ny: 0.68, r: 2.5, color: "#22d3ee", isCore: true },
 
-    // 3..7: 5 main interactive service hubs on staggered vertical tiers (pill centered below each node)
-    { id: "ai", nx: 0.50, ny: 0.14, r: 7.5, color: HUB_COLORS.ai, serviceId: "ai", label: "AI Automations" },
-    { id: "web", nx: 0.78, ny: 0.24, r: 7.5, color: HUB_COLORS.web, serviceId: "web", label: "Web Design" },
-    { id: "kb", nx: 0.58, ny: 0.42, r: 8.2, color: HUB_COLORS.kb, serviceId: "kb", label: "Knowledge Base" },
-    { id: "cs", nx: 0.53, ny: 0.65, r: 7.5, color: HUB_COLORS.cs, serviceId: "cs", label: "CS Operations" },
-    { id: "seo", nx: 0.83, ny: 0.59, r: 7.5, color: HUB_COLORS.seo, serviceId: "seo", label: "SEO" },
+    // 3..7: 5 main interactive service hubs positioned cleanly between top & bottom HUD bars (mobile & desktop safe)
+    { id: "ai", nx: 0.52, ny: 0.21, r: 7.5, color: HUB_COLORS.ai, serviceId: "ai", label: "AI Automations" },
+    { id: "web", nx: 0.79, ny: 0.28, r: 7.5, color: HUB_COLORS.web, serviceId: "web", label: "Web Design" },
+    { id: "kb", nx: 0.60, ny: 0.44, r: 8.2, color: HUB_COLORS.kb, serviceId: "kb", label: "Knowledge Base" },
+    { id: "cs", nx: 0.55, ny: 0.64, r: 7.5, color: HUB_COLORS.cs, serviceId: "cs", label: "CS Operations" },
+    { id: "seo", nx: 0.82, ny: 0.58, r: 7.5, color: HUB_COLORS.seo, serviceId: "seo", label: "SEO" },
 
-    // 8..28: Satellite constellation nodes (cyan, cobalt, violet, orange clusters)
-    { id: "s1", nx: 0.39, ny: 0.19, r: 4.2, color: "#38bdf8" },
-    { id: "s2", nx: 0.44, ny: 0.08, r: 3.6, color: "#38bdf8" },
-    { id: "s3", nx: 0.60, ny: 0.09, r: 4.4, color: "#38bdf8" },
-    { id: "s4", nx: 0.67, ny: 0.23, r: 4.2, color: "#60a5fa" },
-    { id: "s5", nx: 0.74, ny: 0.11, r: 4.0, color: "#a78bfa" },
-    { id: "s6", nx: 0.89, ny: 0.14, r: 3.5, color: "#a78bfa" },
-    { id: "s7", nx: 0.92, ny: 0.31, r: 3.8, color: "#a78bfa" },
-    { id: "s8", nx: 0.87, ny: 0.44, r: 4.4, color: "#a78bfa" },
-    { id: "s9", nx: 0.73, ny: 0.40, r: 4.0, color: "#818cf8" },
-    { id: "s10", nx: 0.43, ny: 0.38, r: 4.2, color: "#38bdf8" },
-    { id: "s11", nx: 0.43, ny: 0.53, r: 4.2, color: "#a78bfa" },
-    { id: "s12", nx: 0.36, ny: 0.68, r: 3.8, color: "#38bdf8" },
-    { id: "s13", nx: 0.42, ny: 0.80, r: 3.5, color: "#38bdf8" },
-    { id: "s14", nx: 0.55, ny: 0.81, r: 3.6, color: "#60a5fa" },
-    { id: "s15", nx: 0.66, ny: 0.77, r: 4.3, color: "#a78bfa" },
-    { id: "s16", nx: 0.70, ny: 0.56, r: 4.0, color: "#a78bfa" },
-    { id: "s17", nx: 0.75, ny: 0.73, r: 3.6, color: "#2dd4bf" },
-    { id: "s18", nx: 0.82, ny: 0.80, r: 3.8, color: "#22d3ee" },
-    { id: "s19", nx: 0.91, ny: 0.74, r: 3.6, color: "#38bdf8" },
-    { id: "s20", nx: 0.93, ny: 0.63, r: 3.5, color: "#2dd4bf" },
-    { id: "s21", nx: 0.91, ny: 0.50, r: 3.6, color: "#67e8f9" },
+    // 8..28: Cohesive brand-aligned satellite nodes (Sky, Cobalt, Cyan, Emerald, Aqua — zero off-brand purple)
+    { id: "s1", nx: 0.39, ny: 0.24, r: 4.1, color: "#38bdf8" },
+    { id: "s2", nx: 0.44, ny: 0.15, r: 3.5, color: "#7dd3fc" },
+    { id: "s3", nx: 0.61, ny: 0.15, r: 4.2, color: "#38bdf8" },
+    { id: "s4", nx: 0.67, ny: 0.27, r: 4.1, color: "#60a5fa" },
+    { id: "s5", nx: 0.74, ny: 0.16, r: 3.9, color: "#60a5fa" },
+    { id: "s6", nx: 0.89, ny: 0.19, r: 3.4, color: "#7dd3fc" },
+    { id: "s7", nx: 0.92, ny: 0.34, r: 3.7, color: "#38bdf8" },
+    { id: "s8", nx: 0.88, ny: 0.46, r: 4.2, color: "#22d3ee" },
+    { id: "s9", nx: 0.73, ny: 0.42, r: 3.9, color: "#38bdf8" },
+    { id: "s10", nx: 0.43, ny: 0.41, r: 4.1, color: "#38bdf8" },
+    { id: "s11", nx: 0.43, ny: 0.55, r: 4.1, color: "#22d3ee" },
+    { id: "s12", nx: 0.36, ny: 0.69, r: 3.7, color: "#34d399" },
+    { id: "s13", nx: 0.43, ny: 0.79, r: 3.4, color: "#34d399" },
+    { id: "s14", nx: 0.56, ny: 0.80, r: 3.5, color: "#2dd4bf" },
+    { id: "s15", nx: 0.66, ny: 0.75, r: 4.1, color: "#34d399" },
+    { id: "s16", nx: 0.70, ny: 0.56, r: 3.9, color: "#22d3ee" },
+    { id: "s17", nx: 0.75, ny: 0.73, r: 3.5, color: "#2dd4bf" },
+    { id: "s18", nx: 0.83, ny: 0.78, r: 3.7, color: "#2dd4bf" },
+    { id: "s19", nx: 0.91, ny: 0.72, r: 3.5, color: "#38bdf8" },
+    { id: "s20", nx: 0.93, ny: 0.61, r: 3.4, color: "#2dd4bf" },
+    { id: "s21", nx: 0.91, ny: 0.50, r: 3.5, color: "#67e8f9" },
   ];
 
   const nodes: GraphNode[] = rawNodes.map((n, i) => ({
@@ -107,7 +108,6 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
 
   const idMap = new Map(nodes.map((n, i) => [n.id, i]));
   const linkList: Array<[string, string, boolean?]> = [
-    // P core emission threads
     ["p-top", "s1"],
     ["p-top", "ai"],
     ["p-mid", "s10"],
@@ -116,7 +116,6 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     ["p-bot", "s12"],
     ["p-bot", "cs"],
 
-    // Core backbone between the 5 services
     ["ai", "kb"],
     ["ai", "web"],
     ["web", "kb"],
@@ -125,7 +124,6 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     ["cs", "s15"],
     ["s15", "seo"],
 
-    // AI cluster (top-left)
     ["ai", "s1"],
     ["ai", "s2"],
     ["ai", "s3"],
@@ -136,7 +134,6 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     ["s3", "s4"],
     ["s1", "s10"],
 
-    // Web Design cluster (top-right)
     ["web", "s4"],
     ["web", "s5"],
     ["web", "s6"],
@@ -151,7 +148,6 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     ["s8", "s9"],
     ["s4", "s9", true],
 
-    // Knowledge Base center web
     ["kb", "s10"],
     ["kb", "s11"],
     ["kb", "s4"],
@@ -160,7 +156,6 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     ["kb", "s15"],
     ["s10", "s11"],
 
-    // CS Operations cluster (bottom-left)
     ["cs", "s10"],
     ["cs", "s11"],
     ["cs", "s12"],
@@ -173,7 +168,6 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     ["s14", "s15"],
     ["s15", "s16"],
 
-    // SEO orange cluster (bottom-right)
     ["seo", "s16"],
     ["seo", "s17"],
     ["seo", "s18"],
@@ -203,33 +197,44 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
   return { nodes, edges };
 }
 
-export function ConstellationScene() {
+type ConstellationSceneProps = {
+  selectedService?: ServiceId | null;
+  onSelectService?: (id: ServiceId | null) => void;
+  pulseSignal?: number;
+};
+
+export function ConstellationScene({
+  selectedService,
+  onSelectService,
+  pulseSignal = 0,
+}: ConstellationSceneProps = {}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [activeService, setActiveService] = useState<ServiceId | null>(null);
+  const [internalService, setInternalService] = useState<ServiceId | null>(null);
   const [pIgniting, setPIgniting] = useState(false);
+
+  const isControlled = selectedService !== undefined;
+  const activeService = isControlled ? selectedService : internalService;
+
+  const setService = useCallback(
+    (next: ServiceId | null) => {
+      if (!isControlled) setInternalService(next);
+      onSelectService?.(next);
+    },
+    [isControlled, onSelectService],
+  );
 
   // Mutable animation refs so 60fps loop runs with zero React re-renders
   const graphRef = useRef(buildGraph());
   const pulsesRef = useRef<Pulse[]>([]);
   const ripplesRef = useRef<Ripple[]>([]);
   const activeServiceRef = useRef<ServiceId | null>(null);
+  const pulseSignalRef = useRef<number>(pulseSignal);
   const hoveredNodeRef = useRef<number>(-1);
   const dragNodeRef = useRef<number>(-1);
   const pointerRef = useRef<{ x: number; y: number; inside: boolean }>({ x: 0, y: 0, inside: false });
-  const labelPositionsRef = useRef<Record<ServiceId, { x: number; y: number }>>({
-    ai: { x: 50, y: 27 },
-    web: { x: 77, y: 25 },
-    kb: { x: 59, y: 49 },
-    cs: { x: 50, y: 73 },
-    seo: { x: 78, y: 69 },
-  });
 
-  useEffect(() => {
-    activeServiceRef.current = activeService;
-  }, [activeService]);
-
-  /** Fires cascading bright white signal waves outward from a node across connected edges. */
+  /** Fires cascading bright signal waves outward from a node across connected edges. */
   const emitWaveFromNode = useCallback(
     (nodeIdx: number, color = "#ffffff", hops = 2, bright = true) => {
       const { nodes, edges } = graphRef.current;
@@ -239,8 +244,8 @@ export function ConstellationScene() {
       ripplesRef.current.push({
         nodeIdx,
         r: node.r + 2,
-        maxR: bright ? 96 : 64,
-        alpha: bright ? 0.92 : 0.55,
+        maxR: bright ? 92 : 60,
+        alpha: bright ? 0.9 : 0.55,
         color,
       });
 
@@ -263,32 +268,91 @@ export function ConstellationScene() {
     [],
   );
 
-  /** Handles clicking one of the 5 service hubs: isolates focus + fires white neural wave. */
+  useEffect(() => {
+    const prev = activeServiceRef.current;
+    const prevSignal = pulseSignalRef.current;
+    activeServiceRef.current = activeService;
+    pulseSignalRef.current = pulseSignal;
+    if (activeService && (activeService !== prev || pulseSignal !== prevSignal)) {
+      const idx = graphRef.current.nodes.findIndex((n) => n.serviceId === activeService);
+      if (idx >= 0) {
+        emitWaveFromNode(idx, HUB_COLORS[activeService], 2, true);
+      }
+    }
+  }, [activeService, pulseSignal, emitWaveFromNode]);
+
+  /** Handles clicking one of the 5 service hubs: isolates focus + fires neural wave. */
   const handleSelectService = useCallback(
     (id: ServiceId) => {
-      setActiveService(id);
+      setService(id);
       const { nodes } = graphRef.current;
       const idx = nodes.findIndex((n) => n.serviceId === id);
       if (idx >= 0) {
         emitWaveFromNode(idx, "#ffffff", 2, true);
       }
     },
-    [emitWaveFromNode],
+    [emitWaveFromNode, setService],
   );
 
-  /** Handles clicking the P emblem: "Full Flow Ignition" across all 5 services. */
+  /** Handles clicking P emblem or HUD Pulse button: "Full Flow Ignition" across all 5 services including SEO. */
   const handleIgniteP = useCallback(() => {
-    setActiveService(null);
+    setService(null);
     setPIgniting(false);
     requestAnimationFrame(() => setPIgniting(true));
 
-    // Fire staggered waves from the 3 P emission anchors across the whole constellation
+    const { nodes, edges } = graphRef.current;
+    const kbIdx = nodes.findIndex((n) => n.serviceId === "kb");
+    const seoIdx = nodes.findIndex((n) => n.serviceId === "seo");
+    const webIdx = nodes.findIndex((n) => n.serviceId === "web");
+    const kbToSeoIdx = edges.findIndex(
+      (e) => (e.from === kbIdx && e.to === seoIdx) || (e.from === seoIdx && e.to === kbIdx),
+    );
+    const webToKbIdx = edges.findIndex(
+      (e) => (e.from === webIdx && e.to === kbIdx) || (e.from === kbIdx && e.to === webIdx),
+    );
+
     emitWaveFromNode(0, "#ffffff", 3, true);
-    window.setTimeout(() => emitWaveFromNode(1, "#38bdf8", 3, true), 240);
-    window.setTimeout(() => emitWaveFromNode(2, "#f97316", 3, true), 480);
+    window.setTimeout(() => emitWaveFromNode(1, "#38bdf8", 3, true), 200);
+    window.setTimeout(() => emitWaveFromNode(2, "#34d399", 3, true), 400);
+
+    // Guarantee bright backbone sparks reach both Web Design and SEO consistently
+    window.setTimeout(() => {
+      if (webToKbIdx >= 0) {
+        const edge = edges[webToKbIdx];
+        edge.highlight = 1;
+        edge.highlightColor = "#60a5fa";
+        pulsesRef.current.push({
+          edgeIdx: webToKbIdx,
+          reverse: edge.to === kbIdx,
+          t: 0,
+          speed: 0.72,
+          color: "#60a5fa",
+          hopsLeft: 1,
+          bright: true,
+        });
+      }
+      if (kbToSeoIdx >= 0) {
+        const edge = edges[kbToSeoIdx];
+        edge.highlight = 1;
+        edge.highlightColor = HUB_COLORS.seo;
+        pulsesRef.current.push({
+          edgeIdx: kbToSeoIdx,
+          reverse: edge.to === kbIdx,
+          t: 0,
+          speed: 0.72,
+          color: HUB_COLORS.seo,
+          hopsLeft: 2,
+          bright: true,
+        });
+      }
+    }, 520);
+
+    window.setTimeout(() => {
+      if (seoIdx >= 0) emitWaveFromNode(seoIdx, HUB_COLORS.seo, 2, true);
+    }, 780);
 
     window.setTimeout(() => setPIgniting(false), 1250);
-  }, [emitWaveFromNode]);
+  }, [emitWaveFromNode, setService]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -300,7 +364,6 @@ export function ConstellationScene() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const { nodes, edges } = graphRef.current;
 
-    // Precompute adjacency lookup for quick focus isolation
     const adj = nodes.map(() => new Set<number>());
     edges.forEach((e) => {
       adj[e.from].add(e.to);
@@ -336,17 +399,15 @@ export function ConstellationScene() {
 
     const getPos = (n: GraphNode, elapsed: number) => {
       const drift = prefersReduced || n.isCore ? 0 : 1;
-      const dx = Math.sin(elapsed * 0.75 + n.phase) * 3.2 * drift;
-      const dy = Math.cos(elapsed * 0.62 + n.phase * 1.2) * 3.2 * drift;
+      const dx = Math.sin(elapsed * 0.75 + n.phase) * 3.0 * drift;
+      const dy = Math.cos(elapsed * 0.62 + n.phase * 1.2) * 3.0 * drift;
       return {
         x: n.nx * width + n.ox + dx,
         y: n.ny * height + n.oy + dy,
       };
     };
 
-    // Interactive pointer hover + elastic drag on satellite nodes (desktop)
     const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
       const rect = canvas.getBoundingClientRect();
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
@@ -358,6 +419,7 @@ export function ConstellationScene() {
             handleSelectService(nodes[i].serviceId!);
             return;
           }
+          if (e.pointerType === "touch") return;
           dragNodeRef.current = i;
           emitWaveFromNode(i, "#ffffff", 1, false);
           return;
@@ -374,8 +436,8 @@ export function ConstellationScene() {
 
       if (dragNodeRef.current >= 0) {
         const n = nodes[dragNodeRef.current];
-        n.ox = Math.max(-55, Math.min(55, px - n.nx * width));
-        n.oy = Math.max(-55, Math.min(55, py - n.ny * height));
+        n.ox = Math.max(-50, Math.min(50, px - n.nx * width));
+        n.oy = Math.max(-50, Math.min(50, py - n.ny * height));
         n.vx = 0;
         n.vy = 0;
         return;
@@ -419,10 +481,9 @@ export function ConstellationScene() {
       lastTime = now;
       const elapsed = prefersReduced ? 1.5 : (now - startTime) * 0.001;
 
-      // Ambient subtle pulses flowing organically from P core every ~1.6s
       if (!prefersReduced) {
         ambientTimer += dt;
-        if (ambientTimer > 1.6 && pulsesRef.current.length < 18) {
+        if (ambientTimer > 1.55 && pulsesRef.current.length < 18) {
           ambientTimer = 0;
           const originIdx = Math.floor((elapsed * 3) % 3);
           const matching = edges
@@ -434,7 +495,7 @@ export function ConstellationScene() {
               edgeIdx: pick.idx,
               reverse: pick.e.to === originIdx,
               t: 0,
-              speed: 0.44,
+              speed: 0.45,
               color: nodes[originIdx].color,
               hopsLeft: 1,
               bright: false,
@@ -443,7 +504,6 @@ export function ConstellationScene() {
         }
       }
 
-      // Spring-back physics on dragged nodes + flash decay
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (i !== dragNodeRef.current) {
@@ -455,7 +515,6 @@ export function ConstellationScene() {
         if (n.flash > 0) n.flash = Math.max(0, n.flash - dt * 0.8);
       }
 
-      // Update pulses & trigger cascading 2nd-hop white waves
       const nextPulses: Pulse[] = [];
       for (const pulse of pulsesRef.current) {
         pulse.t += dt * pulse.speed;
@@ -471,15 +530,16 @@ export function ConstellationScene() {
               ripplesRef.current.push({
                 nodeIdx: arrivalIdx,
                 r: arrived.r + 1,
-                maxR: 48,
+                maxR: 46,
                 alpha: 0.55,
                 color: pulse.color,
               });
             }
           }
-          if (pulse.hopsLeft > 0 && nextPulses.length < 48) {
+          if (pulse.hopsLeft > 0 && nextPulses.length < 96) {
+            const maxSpawns = pulse.bright ? 5 : 3;
             let spawned = 0;
-            for (let eIdx = 0; eIdx < edges.length && spawned < 3; eIdx++) {
+            for (let eIdx = 0; eIdx < edges.length && spawned < maxSpawns; eIdx++) {
               if (eIdx === pulse.edgeIdx) continue;
               const nextEdge = edges[eIdx];
               if (nextEdge.from === arrivalIdx || nextEdge.to === arrivalIdx) {
@@ -502,52 +562,29 @@ export function ConstellationScene() {
       }
       pulsesRef.current = nextPulses;
 
-      // Decay edge highlights smoothly so lit lines linger as pulses glide
       for (const edge of edges) {
         if (edge.highlight > 0) {
           edge.highlight = Math.max(0, edge.highlight - dt * 0.52);
         }
       }
 
-      // Update expanding ripples
       ripplesRef.current = ripplesRef.current.filter((rip) => {
         rip.r += dt * (rip.maxR * 0.78);
         rip.alpha -= dt * 0.58;
         return rip.alpha > 0.01 && rip.r < rip.maxR;
       });
 
-      // Compute active focus set (clicked service hub + its immediate neighbors)
       const activeId = activeServiceRef.current;
       const focusIdx = activeId ? nodes.findIndex((n) => n.serviceId === activeId) : hoveredNodeRef.current;
       const hasFocus = focusIdx >= 0;
 
-      // Precompute positions
       const pts = nodes.map((n) => getPos(n, elapsed));
-      for (let i = 3; i <= 7; i++) {
-        const sid = nodes[i].serviceId;
-        if (sid) {
-          labelPositionsRef.current[sid] = {
-            x: (pts[i].x / width) * 100,
-            y: (pts[i].y / height) * 100,
-          };
-        }
-      }
 
-      // Render pass
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Subtle dot matrix grid (Evervault ambient texture)
-      ctx.fillStyle = "rgba(148, 163, 184, 0.14)";
-      const gap = 22;
-      for (let gx = gap; gx < width; gx += gap) {
-        for (let gy = gap; gy < height; gy += gap) {
-          ctx.fillRect(gx, gy, 1.1, 1.1);
-        }
-      }
-
-      // 2. Soft cursor spotlight aura inside panel
+      // Soft cursor spotlight aura inside sapphire stage
       if (pointerRef.current.inside) {
         const aura = ctx.createRadialGradient(
           pointerRef.current.x,
@@ -555,22 +592,22 @@ export function ConstellationScene() {
           0,
           pointerRef.current.x,
           pointerRef.current.y,
-          170,
+          175,
         );
-        aura.addColorStop(0, "rgba(56, 189, 248, 0.13)");
-        aura.addColorStop(0.55, "rgba(20, 72, 255, 0.05)");
-        aura.addColorStop(1, "rgba(20, 72, 255, 0)");
+        aura.addColorStop(0, "rgba(92, 225, 255, 0.16)");
+        aura.addColorStop(0.55, "rgba(0, 149, 255, 0.06)");
+        aura.addColorStop(1, "rgba(0, 149, 255, 0)");
         ctx.fillStyle = aura;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // 3. Draw constellation edges
+      // Draw constellation edges
       for (const edge of edges) {
         const a = pts[edge.from];
         const b = pts[edge.to];
         const connectedToFocus =
           !hasFocus || edge.from === focusIdx || edge.to === focusIdx;
-        const baseAlpha = connectedToFocus ? (hasFocus ? 0.52 : 0.34) : 0.12;
+        const baseAlpha = connectedToFocus ? (hasFocus ? 0.58 : 0.36) : 0.13;
 
         ctx.save();
         if (edge.dashed) ctx.setLineDash([3, 4]);
@@ -584,7 +621,7 @@ export function ConstellationScene() {
               ? `rgba(255, 255, 255, ${Math.min(1, baseAlpha + edge.highlight * 0.72)})`
               : edge.highlightColor;
           ctx.globalAlpha = edge.highlightColor === "#ffffff" ? 1 : Math.min(1, baseAlpha + edge.highlight * 0.7);
-          ctx.lineWidth = 1.1 + edge.highlight * 1.5;
+          ctx.lineWidth = 1.15 + edge.highlight * 1.5;
           ctx.shadowColor = edge.highlightColor;
           ctx.shadowBlur = 10 * edge.highlight;
         } else {
@@ -593,13 +630,13 @@ export function ConstellationScene() {
           grad.addColorStop(1, nodes[edge.to].color);
           ctx.strokeStyle = grad;
           ctx.globalAlpha = baseAlpha;
-          ctx.lineWidth = connectedToFocus && hasFocus ? 1.45 : 1.05;
+          ctx.lineWidth = connectedToFocus && hasFocus ? 1.5 : 1.1;
         }
         ctx.stroke();
         ctx.restore();
       }
 
-      // 4. Draw white / luminous traveling pulses along edges
+      // Draw luminous traveling pulses along edges
       for (const pulse of pulsesRef.current) {
         const edge = edges[pulse.edgeIdx];
         const start = pts[pulse.reverse ? edge.to : edge.from];
@@ -617,7 +654,7 @@ export function ConstellationScene() {
         trail.addColorStop(0, "rgba(255,255,255,0)");
         trail.addColorStop(1, pulse.color);
         ctx.strokeStyle = trail;
-        ctx.lineWidth = pulse.bright ? 2.6 : 1.7;
+        ctx.lineWidth = pulse.bright ? 2.6 : 1.75;
         ctx.lineCap = "round";
         ctx.shadowColor = pulse.color;
         ctx.shadowBlur = pulse.bright ? 12 : 6;
@@ -628,12 +665,12 @@ export function ConstellationScene() {
 
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(hx, hy, pulse.bright ? 2.8 : 1.8, 0, Math.PI * 2);
+        ctx.arc(hx, hy, pulse.bright ? 2.8 : 1.85, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      // 5. Draw expanding white shockwave ripples
+      // Draw expanding shockwave ripples
       for (const rip of ripplesRef.current) {
         const p = pts[rip.nodeIdx];
         ctx.save();
@@ -646,47 +683,43 @@ export function ConstellationScene() {
         ctx.restore();
       }
 
-      // 6. Draw nodes with glowing radial halos
+      // Draw nodes with glowing radial halos
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         if (n.isCore) continue;
         const p = pts[i];
         const isFocused = !hasFocus || i === focusIdx || adj[focusIdx].has(i);
-        const alpha = isFocused ? 1 : 0.28;
-        const glowR = n.r * (n.serviceId ? 3.4 : 2.5) + n.flash * 16;
+        const alpha = isFocused ? 1 : 0.3;
+        const glowR = n.r * (n.serviceId ? 3.4 : 2.5) + n.flash * 15;
 
         ctx.save();
         ctx.globalAlpha = alpha;
 
-        // Outer halo
         const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
-        halo.addColorStop(0, n.flash > 0.2 ? "rgba(255,255,255,0.85)" : `${n.color}88`);
-        halo.addColorStop(0.45, `${n.color}33`);
+        halo.addColorStop(0, n.flash > 0.2 ? "rgba(255,255,255,0.88)" : `${n.color}90`);
+        halo.addColorStop(0.45, `${n.color}36`);
         halo.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = halo;
         ctx.beginPath();
         ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp ring for service hubs
         if (n.serviceId) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, n.r + 4.5, 0, Math.PI * 2);
-          ctx.strokeStyle = i === focusIdx ? "#ffffff" : `${n.color}aa`;
-          ctx.lineWidth = i === focusIdx ? 1.8 : 1.1;
+          ctx.strokeStyle = i === focusIdx ? "#ffffff" : `${n.color}bb`;
+          ctx.lineWidth = i === focusIdx ? 1.9 : 1.15;
           ctx.stroke();
         }
 
-        // Core dot
         ctx.beginPath();
         ctx.arc(p.x, p.y, n.r + n.flash * 2, 0, Math.PI * 2);
         ctx.fillStyle = n.flash > 0.35 ? "#ffffff" : n.color;
         ctx.fill();
 
-        // Inner bright white specular center
         ctx.beginPath();
         ctx.arc(p.x, p.y, Math.max(1.5, n.r * 0.45), 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
         ctx.fill();
 
         ctx.restore();
@@ -732,209 +765,140 @@ export function ConstellationScene() {
     : null;
 
   const hubMeta: Array<{ id: ServiceId; label: string; left: string; top: string; dot: string }> = [
-    { id: "ai", label: "AI Automations", left: "50%", top: "14%", dot: "#38bdf8" },
-    { id: "web", label: "Web Design", left: "78%", top: "24%", dot: "#60a5fa" },
-    { id: "kb", label: "Knowledge Base", left: "58%", top: "42%", dot: "#3b82f6" },
-    { id: "cs", label: "CS Operations", left: "53%", top: "65%", dot: "#22d3ee" },
-    { id: "seo", label: "SEO", left: "83%", top: "59%", dot: "#f97316" },
+    { id: "ai", label: "AI Automations", left: "52%", top: "21%", dot: HUB_COLORS.ai },
+    { id: "web", label: "Web Design", left: "79%", top: "28%", dot: HUB_COLORS.web },
+    { id: "kb", label: "Knowledge Base", left: "60%", top: "44%", dot: HUB_COLORS.kb },
+    { id: "cs", label: "CS Operations", left: "55%", top: "64%", dot: HUB_COLORS.cs },
+    { id: "seo", label: "SEO", left: "82%", top: "58%", dot: HUB_COLORS.seo },
   ];
 
   return (
-    <div
-      ref={wrapRef}
-      className="relative h-full w-full overflow-hidden rounded-3xl border border-white/12 bg-[#060b1a] shadow-[0_28px_80px_-24px_rgba(7,12,26,0.55)] select-none"
-      style={{ touchAction: "pan-y" }}
-      aria-label="Interactive Pixelflow neural constellation"
-    >
-      {/* Ambient Evervault deep glow backdrop */}
+    <div className="h-full w-full rounded-[1.85rem] border border-rule bg-white p-2 shadow-[0_26px_60px_-26px_rgba(20,72,255,0.28)] sm:p-2.5">
       <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 65% 60% at 22% 50%, rgba(20,72,255,0.22), transparent 70%), radial-gradient(ellipse 50% 50% at 78% 72%, rgba(249,115,22,0.12), transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Interactive 60fps Canvas layer */}
-      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
-
-      {/* Glassmorphic clickable P + flow Core Hub (left side of panel) */}
-      <button
-        type="button"
-        onClick={handleIgniteP}
-        title="Click P flow to pulse the entire network"
-        aria-label="Pixelflow P flow core — click to pulse all connections"
-        className="group absolute left-[4%] top-1/2 z-20 -translate-y-1/2 cursor-pointer rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:left-[6.5%] sm:p-2"
+        ref={wrapRef}
+        className="relative h-full w-full overflow-hidden rounded-[1.4rem] border border-sky-400/25 bg-gradient-to-br from-[#091e47] via-[#0c2757] to-[#081b3d] select-none"
+        style={{ touchAction: "pan-y" }}
+        aria-label="Interactive Pixelflow neural constellation"
       >
-        <svg
-          viewBox="0 0 120 156"
-          fill="none"
-          className={`h-[8.5rem] w-auto transition-transform duration-300 group-hover:scale-[1.04] sm:h-[13.25rem] lg:h-[15.75rem] ${
-            pIgniting ? "scale-[1.05]" : ""
-          }`}
-        >
-          <defs>
-            <linearGradient id="pf-glass-stroke" x1="18" y1="10" x2="106" y2="148" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#c8f7ff" />
-              <stop offset="45%" stopColor="#4de1ff" />
-              <stop offset="100%" stopColor="#0ea5ff" />
-            </linearGradient>
-            <linearGradient id="pf-glass-fill" x1="20" y1="12" x2="104" y2="112" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#0ea5ff" stopOpacity="0.82" />
-              <stop offset="50%" stopColor="#0066db" stopOpacity="0.74" />
-              <stop offset="100%" stopColor="#022e73" stopOpacity="0.85" />
-            </linearGradient>
-            <linearGradient id="pf-flow-fill" x1="20" y1="118" x2="100" y2="148" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#38d9ff" stopOpacity="0.48" />
-              <stop offset="100%" stopColor="#0077e6" stopOpacity="0.58" />
-            </linearGradient>
-            <filter id="pf-halo" x="-45%" y="-45%" width="190%" height="190%">
-              <feGaussianBlur stdDeviation="8" result="blur" />
-            </filter>
-            <filter id="pf-glow" x="-35%" y="-35%" width="170%" height="170%">
-              <feGaussianBlur stdDeviation="3.4" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-            <filter id="pf-flow-glow" x="-45%" y="-45%" width="190%" height="190%">
-              <feGaussianBlur stdDeviation="2.6" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
+        {/* AI-Lab / Radar engineering grid + brand radial glow */}
+        <div className="grid-bg-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 62% 58% at 20% 52%, rgba(0,149,255,0.28), transparent 72%), radial-gradient(ellipse 48% 46% at 80% 24%, rgba(56,189,248,0.18), transparent 70%), radial-gradient(ellipse 48% 48% at 78% 76%, rgba(52,211,153,0.14), transparent 70%)",
+          }}
+          aria-hidden="true"
+        />
 
-          {/* Soft ambient neon cyan outer halo */}
-          <path
-            d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z M 47 34 V 68 H 66 C 77 68 83 61.5 83 51 C 83 40.5 77 34 66 34 H 47 Z"
-            fillRule="evenodd"
-            stroke="#00b8ff"
-            strokeOpacity="0.72"
-            strokeWidth="8"
-            strokeLinejoin="round"
-            filter="url(#pf-halo)"
-          />
+        {/* Top AI-Lab-style Gamified HUD bar */}
+        <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-3.5">
+          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 font-mono text-[9.5px] font-semibold tracking-wider text-emerald-200 uppercase backdrop-blur-sm sm:text-[10px]">
+            <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            <span className="truncate">
+              {selectedServiceObj ? (
+                `Module ${selectedServiceObj.num} · ${SERVICE_VISUALS[selectedServiceObj.id].badgeText}`
+              ) : (
+                <>
+                  <span className="hidden sm:inline">Live topology · </span>5 systems
+                </>
+              )}
+            </span>
+          </span>
 
-          {/* Sculpted glowing cyan-blue P body */}
-          <path
-            d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z M 47 34 V 68 H 66 C 77 68 83 61.5 83 51 C 83 40.5 77 34 66 34 H 47 Z"
-            fillRule="evenodd"
-            fill="url(#pf-glass-fill)"
-            stroke="url(#pf-glass-stroke)"
-            strokeWidth="3.6"
-            strokeLinejoin="round"
-            filter="url(#pf-glow)"
-          />
-
-          {/* Signature internal curved flow channel inside the P stem */}
-          <path
-            d="M 21 97 C 27 94 31 87 35 80 C 39 73 43 69 47 68"
-            stroke="#c8f7ff"
-            strokeWidth="3"
-            strokeLinecap="round"
-            filter="url(#pf-flow-glow)"
-          />
-          <path
-            d="M 48 69 C 42 74 39 81 39 91 C 39 99 41 105 44 110"
-            stroke="#67e8f9"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            filter="url(#pf-flow-glow)"
-          />
-
-          {/* Animated white energy trace sweeping around P & flow channel on click */}
-          <path
-            d="M 27 14 H 67 C 90 14 104 28 104 51 C 104 74 90 88 67 88 H 49 V 104 C 49 107.5 46.5 110 43 110 H 27 C 23.5 110 21 107.5 21 104 V 20 C 21 16.5 23.5 14 27 14 Z"
-            fill="none"
-            stroke="#ffffff"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            className={pIgniting ? "pf-p-ignite" : "opacity-0"}
-          />
-
-          {/* Glowing outlined rounded geometric 'flow' wordmark beneath P */}
-          <text
-            x="61"
-            y="144"
-            textAnchor="middle"
-            fontFamily="Comfortaa, Outfit, ui-sans-serif, sans-serif"
-            fontWeight="700"
-            fontSize="33"
-            letterSpacing="1.2"
-            fill="url(#pf-flow-fill)"
-            stroke={pIgniting ? "#ffffff" : "url(#pf-glass-stroke)"}
-            strokeWidth="2.4"
-            strokeLinejoin="round"
-            filter="url(#pf-flow-glow)"
-            className="transition-all duration-300"
-            style={{ paintOrder: "stroke fill" }}
-          >
-            flow
-          </text>
-        </svg>
-      </button>
-
-      {/* Interactive service hub pill labels */}
-      {hubMeta.map((h) => {
-        const isActive = activeService === h.id;
-        const dimmed = activeService !== null && !isActive;
-        return (
           <button
-            key={h.id}
             type="button"
-            onClick={() => handleSelectService(h.id)}
-            style={{ left: h.left, top: h.top }}
-            className={`absolute z-20 -translate-x-1/2 translate-y-3 cursor-pointer whitespace-nowrap rounded-full border px-2 py-0.5 text-[10.5px] font-medium backdrop-blur-md transition-all duration-200 sm:translate-y-3.5 sm:px-3 sm:py-1 sm:text-xs ${
-              isActive
-                ? "scale-105 border-white/80 bg-white/15 text-white shadow-[0_0_24px_rgba(255,255,255,0.35)]"
-                : dimmed
-                  ? "border-white/10 bg-[#0b1226]/70 text-slate-400 opacity-55 hover:opacity-100 hover:border-white/30 hover:text-white"
-                  : "border-white/18 bg-[#0b1226]/85 text-slate-100 hover:scale-105 hover:border-white/50 hover:bg-[#101a36] hover:text-white"
-            }`}
+            onClick={handleIgniteP}
+            className="pointer-events-auto inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-sky-300/35 bg-white/10 px-2.5 py-1 font-mono text-[9.5px] font-semibold tracking-wider text-sky-100 uppercase backdrop-blur-sm transition hover:border-sky-300/75 hover:bg-sky-400/20 hover:text-white sm:text-[10px]"
           >
-            <span
-              className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle"
-              style={{ backgroundColor: isActive ? "#ffffff" : h.dot }}
-            />
-            {h.label}
+            <Zap className="h-3 w-3 text-amber-300" />
+            Pulse flow
           </button>
-        );
-      })}
+        </div>
 
-      {/* Bottom interactive hint OR selected-service quick action bar */}
-      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 flex items-center justify-center sm:inset-x-4 sm:bottom-4">
-        {selectedServiceObj ? (
-          <div className="pointer-events-auto flex w-full max-w-md flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-[#0a1126]/90 px-3.5 py-2.5 text-xs text-slate-200 backdrop-blur-xl shadow-lg">
-            <div className="min-w-0 flex-1">
-              <span className="font-semibold text-white">{selectedServiceObj.title}:</span>{" "}
-              <span className="text-slate-300">{selectedServiceObj.pitch}</span>
+        {/* Interactive 60fps Canvas layer */}
+        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+
+        {/* Master luminous P-flow Core Hub (authentic brand artwork) */}
+        <button
+          type="button"
+          onClick={handleIgniteP}
+          title="Click P flow to pulse the entire network"
+          aria-label="Pixelflow P flow core — click to pulse all connections"
+          className="group absolute left-[2%] top-[49%] z-20 -translate-y-1/2 cursor-pointer rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:left-[5.5%] sm:top-[52%] sm:p-1.5"
+        >
+          <LogoMark
+            variant="hero"
+            igniting={pIgniting}
+            className={`h-[7.2rem] w-auto transition-transform duration-300 group-hover:scale-[1.04] sm:h-[13.4rem] lg:h-[15.6rem] ${
+              pIgniting ? "scale-[1.05]" : ""
+            }`}
+          />
+        </button>
+
+        {/* Interactive service hub pill labels */}
+        {hubMeta.map((h) => {
+          const isActive = activeService === h.id;
+          const dimmed = activeService !== null && !isActive;
+          return (
+            <button
+              key={h.id}
+              type="button"
+              onClick={() => handleSelectService(h.id)}
+              style={{ left: h.left, top: h.top }}
+              className={`absolute z-20 -translate-x-1/2 translate-y-3 cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold backdrop-blur-md transition-all duration-200 sm:translate-y-3.5 sm:px-3 sm:py-1 sm:text-xs ${
+                isActive
+                  ? "scale-105 border-white bg-white text-ink shadow-[0_10px_26px_-4px_rgba(56,189,248,0.65)]"
+                  : dimmed
+                    ? "border-sky-200/15 bg-[#081b3d]/75 text-sky-200/65 opacity-60 hover:opacity-100 hover:border-sky-300/45 hover:text-white"
+                    : "border-sky-300/30 bg-[#081b3d]/88 text-white shadow-md hover:scale-105 hover:border-sky-300/75 hover:bg-[#0d2a5e]"
+              }`}
+            >
+              <span
+                className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle"
+                style={{ backgroundColor: h.dot }}
+              />
+              {h.label}
+            </button>
+          );
+        })}
+
+        {/* Bottom HUD Inspector card OR crisp interactive prompt */}
+        <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 z-20 flex items-center justify-center sm:inset-x-4 sm:bottom-3.5">
+          {selectedServiceObj ? (
+            <div className="pointer-events-auto flex w-full max-w-lg items-center justify-between gap-2 rounded-2xl border border-sky-300/30 bg-[#071738]/94 px-3 py-2 text-xs text-slate-100 shadow-xl backdrop-blur-xl sm:px-3.5 sm:py-2.5">
+              <div className="min-w-0 flex-1">
+                <span className="block truncate font-mono text-[10px] font-semibold tracking-wider text-sky-300 uppercase">
+                  {selectedServiceObj.num} · {selectedServiceObj.title}
+                </span>
+                <p className="mt-0.5 truncate font-mono text-[10.5px] text-sky-100/90 sm:text-[11px]">
+                  {PIPELINE_PREVIEWS[selectedServiceObj.id]}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleIgniteP}
+                  aria-label="Reset topology view"
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white/20 text-sky-200 transition hover:border-white/50 hover:text-white"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                </button>
+                <Link
+                  to={selectedServiceObj.path}
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#0066e6] to-[#0095ff] px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:brightness-110 sm:px-3.5"
+                >
+                  Explore <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleIgniteP}
-                aria-label="Reset view"
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-slate-300 transition hover:border-white/40 hover:text-white"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
-              <Link
-                to={selectedServiceObj.path}
-                className="inline-flex items-center gap-1 rounded-full bg-cobalt px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-blue-500"
-              >
-                Explore <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </div>
-        ) : (
-          <p className="font-mono text-[10px] tracking-[0.14em] text-slate-400/90 uppercase">
-            Click P or any node · Interactive flow
-          </p>
-        )}
+          ) : (
+            <span className="rounded-full border border-sky-300/20 bg-[#071738]/80 px-3 py-1 text-center font-mono text-[9.5px] font-medium tracking-[0.09em] text-sky-200/95 uppercase backdrop-blur-md sm:px-3.5 sm:text-[10px] sm:tracking-[0.11em]">
+              <span className="sm:hidden">Tap P-flow or any module node</span>
+              <span className="hidden sm:inline">Click P-flow or any module node · Drag satellites</span>
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );

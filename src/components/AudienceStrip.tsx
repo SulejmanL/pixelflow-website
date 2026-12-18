@@ -1,28 +1,38 @@
+import { Building2, Cpu, SearchCheck, Sparkles, type LucideIcon } from "lucide-react";
 import { AUDIENCES } from "../content";
-import { MovingBorderCard } from "./MovingBorderCard";
+
+const AUDIENCE_ICONS: LucideIcon[] = [Cpu, SearchCheck, Building2, Sparkles];
 
 export function AudienceStrip() {
   return (
     <section
-      className="bg-gradient-to-br from-[#081b3d] via-[#0c2757] to-[#081d42] text-white"
+      className="border-b border-rule bg-paper-2/70 text-ink"
       aria-label="Who we work with"
     >
-      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 sm:px-8 md:grid-cols-[auto_1fr] md:items-center md:gap-12">
-        <p className="eyebrow text-periwinkle">Built for</p>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {AUDIENCES.map((a, i) => (
-            <li key={a.label} className="h-full">
-              <MovingBorderCard
-                duration={7600 + i * 650}
-                borderRadius="1rem"
-                containerClassName="h-full"
-                className="px-5 py-4"
+      <div className="mx-auto grid max-w-7xl gap-5 px-5 py-8 sm:px-8 md:grid-cols-[auto_1fr] md:items-center md:gap-8">
+        <div className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-cobalt" aria-hidden="true" />
+          <p className="eyebrow text-cobalt">Built for</p>
+        </div>
+
+        <ul className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {AUDIENCES.map((a, i) => {
+            const Icon = AUDIENCE_ICONS[i % AUDIENCE_ICONS.length];
+            return (
+              <li
+                key={a.label}
+                className="flex items-start gap-3 rounded-2xl border border-rule bg-white px-4 py-3.5 shadow-2xs transition hover:border-cobalt/40"
               >
-                <p className="font-semibold tracking-tight text-white">{a.label}</p>
-                <p className="mt-1 text-sm text-slate-300">{a.note}</p>
-              </MovingBorderCard>
-            </li>
-          ))}
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold tracking-tight text-ink">{a.label}</p>
+                  <p className="mt-0.5 text-xs text-muted">{a.note}</p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

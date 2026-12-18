@@ -507,7 +507,7 @@ export function KbDemoModal({ open, onClose }: { open: boolean; onClose: () => v
         )}
 
         {/* Conversion Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper-2 px-5 py-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper-2 py-3 pl-5 pr-20 text-xs sm:px-5">
           <span className="text-muted">
             Want this connected to your full Help Center, Slack, or Intercom?
           </span>

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe } from "lucide-react";
 import {
   BOOK_EXTERNAL,
   BOOK_HREF,
@@ -7,125 +7,191 @@ import {
   LINKS,
   PROCESS,
 } from "../content";
+import { Link } from "../lib/router";
 import { getToolIcon, PROCESS_ICONS } from "../lib/serviceVisuals";
+import { BrandWordmark, LogoMark } from "./Logo";
+import { PageHero } from "./PageHero";
 import { Reveal } from "./Reveal";
-import { LogoMark } from "./Logo";
 
 export function About() {
   return (
-    <section id="about" className="bg-paper-2 py-16 sm:py-28" aria-labelledby="about-title">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <Reveal>
-            <p className="eyebrow mb-5 text-cobalt">About the studio</p>
-            <h2 id="about-title" className="display text-3xl sm:text-6xl">
-              About <span className="accent-serif">pixelflow</span>
-            </h2>
-            <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed text-muted">
-              We are an independent AI automation, web design and support operations studio. With
-              more than seven years inside SaaS support, technical troubleshooting and operations, we
-              build the workflows, documentation and websites that make growing teams faster.
-            </p>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-muted">
-              We work directly alongside the people who run your operations — no account managers
-              and no bloated hand-offs. We map the bottleneck, ship in small reviewable steps and
-              leave your team able to run the system confidently.
-            </p>
-          </Reveal>
+    <>
+      <PageHero
+        id="about"
+        eyebrow="Independent studio · AI, web & operations"
+        title={
+          <h1 className="display max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
+            About <BrandWordmark />
+          </h1>
+        }
+        lead="Practical automation, fast websites and resilient support operations — built directly by the engineer doing the work."
+        description="With more than seven years inside SaaS technical support and operations, we build systems that remove manual bottlenecks without adding organizational overhead."
+      />
 
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2">
-            {PROCESS.map((p, i) => {
-              const pi = PROCESS_ICONS[i % PROCESS_ICONS.length];
-              const PIcon = pi.icon;
-              return (
-                <Reveal key={p.step} delay={i * 0.06}>
-                  <li className="group card-light h-full p-6">
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${pi.bg} ${pi.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
-                      >
-                        <PIcon className="h-4.5 w-4.5" />
-                      </span>
-                      <span className="rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cobalt">
-                        {p.step}
-                      </span>
+      <section className="bg-paper py-14 sm:py-20" aria-label="Studio background and process">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <p className="eyebrow mb-3 text-cobalt">How we operate</p>
+              <h2 className="display text-3xl text-ink sm:text-4xl">
+                Direct collaboration, <span className="accent-serif">verifiable</span> delivery
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+                We work directly alongside the people who run your operations — no account managers
+                and no bloated hand-offs. We map the bottleneck, ship in small reviewable steps and
+                leave your team able to run and evolve the system confidently.
+              </p>
+            </Reveal>
+
+            <ol className="mt-8 grid gap-5 sm:grid-cols-2">
+              {PROCESS.map((p, i) => {
+                const pi = PROCESS_ICONS[i % PROCESS_ICONS.length];
+                const PIcon = pi.icon;
+                return (
+                  <Reveal key={p.step} delay={i * 0.06} className="h-full">
+                    <li className="group card-light h-full p-6">
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${pi.bg} ${pi.glow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                        >
+                          <PIcon className="h-4.5 w-4.5" />
+                        </span>
+                        <span className="rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cobalt">
+                          STEP {p.step}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 text-xl font-semibold tracking-tight text-ink">
+                        {p.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+                    </li>
+                  </Reveal>
+                );
+              })}
+            </ol>
+          </div>
+
+          <aside className="lg:col-span-5">
+            <Reveal delay={0.1}>
+              <div className="overflow-hidden rounded-3xl border border-rule bg-white shadow-sm">
+                {/* Split-Stage Sapphire HUD Founder Header */}
+                <div className="relative overflow-hidden bg-gradient-to-br from-[#091e47] via-[#0c2757] to-[#081b3d] px-6 py-5 text-white">
+                  <div
+                    className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55"
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-sky-200 uppercase">
+                      <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
+                      Founder &amp; Principal
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-100 backdrop-blur-sm">
+                      <Globe className="h-3 w-3 text-sky-300" />
+                      Worldwide
+                    </span>
+                  </div>
+
+                  <div className="relative z-10 mt-4 flex items-center gap-4">
+                    <div className="flex h-15 w-15 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-sky-300/55 bg-gradient-to-br from-[#133f8e] via-[#0d2d6b] to-[#091f4e] p-1 shadow-[0_10px_24px_-6px_rgba(0,149,255,0.55),inset_0_1px_0_rgba(186,248,255,0.3)]">
+                      <LogoMark variant="compact" className="h-full w-full" />
                     </div>
-                    <h3 className="mt-4 text-xl font-semibold tracking-tight">{p.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
-                  </li>
-                </Reveal>
-              );
-            })}
-          </ol>
+                    <div>
+                      <h3 className="text-xl font-semibold tracking-tight text-white">
+                        Sulejman Leković
+                      </h3>
+                      <p className="mt-0.5 font-mono text-xs text-sky-200/90">
+                        Based in Serbia · Working with SaaS &amp; SMB teams
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Crisp White Founder Body */}
+                <div className="p-6 sm:p-7">
+                  <p className="eyebrow text-cobalt">Experience &amp; highlights</p>
+                  <ol className="mt-4 space-y-4">
+                    {EXPERIENCE_HIGHLIGHTS.map((item) => (
+                      <li
+                        key={item.org}
+                        className="relative border-l-2 border-rule pl-4 transition-colors hover:border-cobalt"
+                      >
+                        <span className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-cobalt" />
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                          <span className="text-sm font-semibold text-ink">{item.org}</span>
+                          <span className="font-mono text-[11px] font-medium text-cobalt">
+                            {item.role}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-muted">{item.summary}</p>
+                      </li>
+                    ))}
+                  </ol>
+
+                  <p className="eyebrow mt-7 text-cobalt">Core stack</p>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {CORE_STACK.map((tool) => {
+                      const ToolIcon = getToolIcon(tool);
+                      return (
+                        <li
+                          key={tool}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink/85"
+                        >
+                          <ToolIcon className="h-3.5 w-3.5 text-cobalt" />
+                          {tool}
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  <div className="mt-7 flex flex-wrap gap-2 border-t border-rule pt-5">
+                    {[
+                      { label: "LinkedIn", href: LINKS.linkedin, external: true },
+                      { label: "GitHub", href: LINKS.github, external: true },
+                      { label: "Calendly", href: BOOK_HREF, external: BOOK_EXTERNAL },
+                    ].map((l) => (
+                      <a
+                        key={l.label}
+                        href={l.href}
+                        {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="btn btn-ghost !px-3.5 !py-1.5 text-xs"
+                      >
+                        {l.label} <ArrowUpRight className="h-3.5 w-3.5 text-cobalt" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </aside>
         </div>
 
-        <aside className="lg:col-span-5">
-          <Reveal delay={0.1}>
-            <div className="rounded-[1.5rem] border border-rule bg-white p-6 shadow-sm sm:p-8">
-              <div className="flex items-center gap-4">
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-sky-400/40 bg-gradient-to-b from-[#061533] to-[#030918] p-2 shadow-[0_10px_28px_-6px_rgba(0,184,255,0.5)]">
-                  <LogoMark className="h-full w-full" />
-                </div>
-                <div>
-                  <p className="eyebrow text-cobalt">Founder</p>
-                  <p className="text-xl font-semibold tracking-tight text-ink">Sulejman Leković</p>
-                  <p className="mt-0.5 text-xs text-muted">Based in Serbia · Working worldwide</p>
-                </div>
+        {/* Bottom Sapphire Conversion Band */}
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="on-dark relative mt-14 overflow-hidden rounded-3xl border border-sky-400/25 bg-gradient-to-br from-[#081b3d] via-[#0c2757] to-[#081d42] px-6 py-8 text-white shadow-xl sm:px-10 sm:py-10">
+            <div className="grid-bg-dark pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+            <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="eyebrow text-sky-300">Direct discovery call</p>
+                <h2 className="display mt-2 max-w-xl text-2xl sm:text-4xl">
+                  Ready to build your next <span className="accent-serif">workflow</span>?
+                </h2>
               </div>
-
-              <p className="eyebrow mt-8 text-muted">Experience &amp; highlights</p>
-              <ol className="mt-4 space-y-4">
-                {EXPERIENCE_HIGHLIGHTS.map((item) => (
-                  <li
-                    key={item.org}
-                    className="relative border-l-2 border-rule pl-4 transition-colors hover:border-cobalt"
-                  >
-                    <span className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-cobalt" />
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-                      <span className="text-sm font-semibold text-ink">{item.org}</span>
-                      <span className="font-mono text-[11px] text-cobalt">{item.role}</span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">{item.summary}</p>
-                  </li>
-                ))}
-              </ol>
-
-              <p className="eyebrow mt-7 text-muted">Core stack</p>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
-                {CORE_STACK.map((tool) => {
-                  const ToolIcon = getToolIcon(tool);
-                  return (
-                    <li
-                      key={tool}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink/85"
-                    >
-                      <ToolIcon className="h-3.5 w-3.5 text-cobalt" />
-                      {tool}
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-5 text-sm font-semibold">
-                {[
-                  { label: "LinkedIn", href: LINKS.linkedin, external: true },
-                  { label: "GitHub", href: LINKS.github, external: true },
-                  { label: "Calendly", href: BOOK_HREF, external: BOOK_EXTERNAL },
-                ].map((l) => (
-                  <a
-                    key={l.label}
-                    href={l.href}
-                    {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="inline-flex items-center gap-1 underline decoration-cobalt decoration-2 underline-offset-4 transition hover:text-cobalt"
-                  >
-                    {l.label} <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                ))}
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={BOOK_HREF}
+                  {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="btn btn-primary"
+                >
+                  Book a discovery call <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <Link to="/contact" className="btn btn-ghost-dark">
+                  Send a message <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
-          </Reveal>
-        </aside>
-      </div>
-    </section>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

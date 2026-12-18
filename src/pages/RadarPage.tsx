@@ -213,9 +213,9 @@ function Hero({ eyebrow, title, children }: { eyebrow: string; title: React.Reac
         aria-hidden="true"
       />
       <div className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36">
-        <span className="inline-flex items-center gap-2 rounded-full border border-cobalt/25 bg-cobalt/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-cobalt">
-          <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cobalt" aria-hidden="true" />
-          {eyebrow}
+        <span className="hud-pill">
+          <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
+          <span>{eyebrow}</span>
         </span>
         {title}
         {children}
@@ -265,22 +265,39 @@ export function RadarPage() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-              {(["all", ...Object.keys(RADAR_CATEGORIES)] as (RadarCategory | "all")[]).map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setFilter(c)}
-                  aria-pressed={filter === c}
-                  className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
-                    filter === c
-                      ? "border-cobalt bg-cobalt text-white"
-                      : "border-rule bg-white text-ink/85 hover:border-cobalt hover:text-cobalt"
-                  }`}
-                >
-                  {c === "all" ? "All" : RADAR_CATEGORIES[c].label}
-                </button>
-              ))}
+            <div
+              className="-mx-5 mt-8 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+              role="group"
+              aria-label="Filter by category"
+            >
+              {(["all", ...Object.keys(RADAR_CATEGORIES)] as (RadarCategory | "all")[]).map((c) => {
+                const count =
+                  c === "all"
+                    ? latest.items.length
+                    : latest.items.filter((item) => item.category === c).length;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setFilter(c)}
+                    aria-pressed={filter === c}
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs font-semibold transition ${
+                      filter === c
+                        ? "border-cobalt bg-cobalt text-white shadow-sm"
+                        : "border-rule bg-white text-ink/85 hover:border-cobalt hover:text-cobalt"
+                    }`}
+                  >
+                    <span>{c === "all" ? "All" : RADAR_CATEGORIES[c].label}</span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.2 font-mono text-[10px] ${
+                        filter === c ? "bg-white/20 text-white" : "bg-paper text-cobalt"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-3">

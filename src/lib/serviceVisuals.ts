@@ -58,6 +58,14 @@ export type IconTileStyle = {
   glow: string;
 };
 
+export const HUB_COLORS: Record<ServiceId, string> = {
+  ai: "#38bdf8",
+  web: "#60a5fa",
+  kb: "#22d3ee",
+  cs: "#34d399",
+  seo: "#2dd4bf",
+};
+
 export const SERVICE_VISUALS: Record<ServiceId, ServiceVisual> = {
   ai: {
     icon: Workflow,

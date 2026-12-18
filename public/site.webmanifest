@@ -4,8 +4,8 @@
   "description": "AI automation, web design, knowledge base systems, customer support operations and foundational SEO.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#060b1a",
-  "theme_color": "#060b1a",
+  "background_color": "#f6f8fc",
+  "theme_color": "#f6f8fc",
   "icons": [
     {
       "src": "/logo-192.png",

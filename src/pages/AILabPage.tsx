@@ -134,8 +134,8 @@ function StageVisual({ id }: { id: LabId }) {
     return (
       <div className="relative flex h-32 items-center justify-center">
         {/* Left floating hook chip */}
-        <div className="z-10 -mr-2 flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-ink shadow-lg transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:-translate-y-0.5">
-          <Sparkles className="h-3.5 w-3.5 text-orange" />
+        <div className="z-10 -mr-2 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/20 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-ink shadow-lg transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:-translate-y-0.5">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-orange" />
           <span>3 viral hooks</span>
         </div>
 
@@ -165,8 +165,8 @@ function StageVisual({ id }: { id: LabId }) {
         </div>
 
         {/* Right floating sound chip */}
-        <div className="z-10 -ml-2 mt-8 flex items-center gap-1.5 rounded-xl border border-orange/40 bg-obsidian/90 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:translate-x-1.5 group-hover:translate-y-0.5">
-          <Volume2 className="h-3.5 w-3.5 text-orange" />
+        <div className="z-10 -ml-2 mt-8 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-orange/40 bg-obsidian/90 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:translate-x-1.5 group-hover:translate-y-0.5">
+          <Volume2 className="h-3.5 w-3.5 shrink-0 text-orange" />
           <span>Audio ON</span>
         </div>
       </div>
@@ -218,9 +218,9 @@ function StageVisual({ id }: { id: LabId }) {
   }
 
   return (
-    <div className="relative flex h-32 items-center justify-center gap-2.5">
+    <div className="relative flex h-32 items-center justify-center gap-2 sm:gap-2.5">
       {/* Voice / video input capsule */}
-      <div className="flex items-center gap-2 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 px-3 py-2.5 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:-translate-x-1">
+      <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-2.5 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:-translate-x-1 sm:px-3">
         <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-400 text-obsidian shadow">
           <Mic className="h-4 w-4" />
         </span>
@@ -238,7 +238,7 @@ function StageVisual({ id }: { id: LabId }) {
       <ArrowRight className="h-4 w-4 shrink-0 text-emerald-300 transition-transform duration-300 group-hover:translate-x-0.5" />
 
       {/* Crisp high-contrast SOP doc card */}
-      <div className="w-36 rounded-2xl border border-white/30 bg-white p-2.5 text-ink shadow-[0_14px_30px_-8px_rgba(16,185,129,0.45)] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">
+      <div className="w-32 rounded-2xl border border-white/30 bg-white p-2.5 text-ink shadow-[0_14px_30px_-8px_rgba(16,185,129,0.45)] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5 sm:w-36">
         <div className="flex items-center justify-between border-b border-rule pb-1.5">
           <span className="font-mono text-[9px] font-bold text-ink">GUIDE.MD</span>
           <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[8px] font-bold text-emerald-700">
@@ -299,9 +299,9 @@ export function AILabPage() {
           aria-hidden="true"
         />
         <div className="relative z-10 mx-auto max-w-7xl px-5 pb-14 pt-28 sm:px-8 sm:pb-18 sm:pt-36">
-          <span className="inline-flex items-center gap-2 rounded-full border border-cobalt/25 bg-cobalt/10 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-cobalt">
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cobalt" aria-hidden="true" />
-            Done-for-you AI systems · Interactive playground
+          <span className="hud-pill">
+            <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
+            <span>Done-for-you AI systems · Interactive playground</span>
           </span>
           <h1 className="display mt-6 max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
             The AI <span className="accent-serif">Lab</span>
@@ -338,12 +338,12 @@ export function AILabPage() {
               </h2>
             </div>
             {allPaused ? (
-              <p className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-amber-50 px-3.5 py-1.5 font-mono text-xs font-medium text-amber-800">
+              <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-ink/85 shadow-2xs">
                 <span className="h-2 w-2 rounded-full bg-amber-500" />
-                Live demos temporarily paused
+                On-request demo mode
               </p>
             ) : (
-              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-medium text-emerald-800">
+              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
                 1 free token unlocked per widget
               </p>
@@ -351,18 +351,20 @@ export function AILabPage() {
           </div>
 
           {anyPaused && (
-            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-amber-300/70 bg-amber-50/80 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <PauseCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-rule border-l-4 border-l-cobalt bg-white p-5 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3.5">
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
+                  <PauseCircle className="h-5 w-5" />
+                </span>
                 <div className="text-sm leading-relaxed text-ink/90">
                   <p className="font-semibold text-ink">
                     {allPaused
-                      ? "Self-serve demos are temporarily paused"
-                      : "Some live demos are temporarily paused"}
+                      ? "Self-serve runs are paused — live brand demos available on request"
+                      : "Some self-serve runs are paused — live brand demos available on request"}
                   </p>
                   <p className="mt-0.5 text-muted">
-                    We paused automated runs to conserve AI compute credits. Want a live demonstration
-                    on your own brand, photo, or workflow? Email us or book a quick video call.
+                    Automated tokens are paused to conserve AI compute credits. Book a quick video
+                    walkthrough or email us and we will run any engine live on your brand.
                   </p>
                 </div>
               </div>

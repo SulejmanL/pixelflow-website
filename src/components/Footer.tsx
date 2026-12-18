@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="border-t border-rule bg-paper text-ink">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8 sm:py-14">
         <div className="grid grid-cols-2 gap-8 border-b border-rule pb-12 sm:gap-10 lg:grid-cols-[2fr_1fr_1.3fr_1fr]">
           <div className="col-span-2 flex flex-col items-start lg:col-span-1">
             <Link to="/" aria-label="pixelflow home">
@@ -23,7 +23,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Studio">
-            <p className="eyebrow mb-4 text-muted">Studio</p>
+            <p className="eyebrow mb-4 text-cobalt">Studio</p>
             <ul className="space-y-2.5 text-sm">
               <li><Link className="hover:text-cobalt" to="/services">Services</Link></li>
               <li><Link className="hover:text-cobalt" to="/work">Work</Link></li>
@@ -35,7 +35,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Services">
-            <p className="eyebrow mb-4 text-muted">Services</p>
+            <p className="eyebrow mb-4 text-cobalt">Services</p>
             <ul className="space-y-2.5 text-sm">
               <li><Link className="font-medium hover:text-cobalt" to="/services">All services</Link></li>
               {SERVICES.map((s) => (
@@ -47,7 +47,7 @@ export function Footer() {
           </nav>
 
           <nav aria-label="Connect">
-            <p className="eyebrow mb-4 text-muted">Connect</p>
+            <p className="eyebrow mb-4 text-cobalt">Connect</p>
             <ul className="space-y-2.5 text-sm">
               <li><a className="hover:text-cobalt" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
               <li><a className="hover:text-cobalt" href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
@@ -69,7 +69,7 @@ export function Footer() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="cursor-pointer hover:text-cobalt"
+            className="cursor-pointer rounded-full border border-rule bg-white px-3.5 py-1.5 font-mono text-[11px] font-semibold text-ink/85 transition hover:border-cobalt hover:text-cobalt"
           >
             Back to top ↑
           </button>

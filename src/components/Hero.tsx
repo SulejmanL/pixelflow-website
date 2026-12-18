@@ -1,88 +1,118 @@
-import { ArrowDown, ArrowUpRight, BookOpenText, Headset, LayoutTemplate, SearchCheck, Workflow } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF, SERVICES } from "../content";
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { BOOK_EXTERNAL, BOOK_HREF, SERVICES, type ServiceId } from "../content";
+import { HUB_COLORS, SERVICE_VISUALS } from "../lib/serviceVisuals";
 import { Link } from "../lib/router";
 import { ConstellationScene } from "./ConstellationScene";
 
-const ICONS = {
-  ai: Workflow,
-  web: LayoutTemplate,
-  kb: BookOpenText,
-  cs: Headset,
-  seo: SearchCheck,
-} as const;
-
 export function Hero() {
+  const [activeService, setActiveService] = useState<ServiceId | null>(null);
+  const [pulseSignal, setPulseSignal] = useState(0);
+
+  const triggerModule = (id: ServiceId) => {
+    setActiveService(id);
+    setPulseSignal((n) => n + 1);
+  };
+
   return (
-    <section id="top" className="relative isolate overflow-hidden pt-24 sm:pt-28">
+    <section id="top" className="relative isolate overflow-hidden border-b border-rule bg-paper pt-24 sm:pt-28">
       <div className="grid-bg absolute inset-0 -z-10" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -right-32 top-6 -z-10 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(0,184,255,0.16)_0%,rgba(0,149,255,0)_70%)]"
+        className="pointer-events-none absolute -right-28 top-4 -z-10 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(0,184,255,0.16)_0%,rgba(0,149,255,0)_70%)]"
         aria-hidden="true"
       />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 pb-8 sm:px-8 lg:min-h-[42rem] lg:grid-cols-12 lg:gap-10 lg:pb-14">
-        {/* Copy — always visible from 0ms for instant LCP on mobile & desktop */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 pb-8 sm:px-8 lg:min-h-[39rem] lg:grid-cols-12 lg:gap-10 lg:pb-10">
+        {/* Copy — instant 0ms LCP with AI-Lab cobalt HUD pill */}
         <div className="relative z-10 min-w-0 lg:col-span-5">
-          <p className="eyebrow mb-4 flex items-center gap-2.5 text-muted sm:mb-6">
-            <span className="pulse-dot inline-block h-2 w-2 rounded-full bg-cobalt" />
-            AI · Web design · Knowledge base · CS ops · SEO
-          </p>
+          <span className="hud-pill">
+            <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
+            <span>AI · Web design · Docs · CS ops · SEO</span>
+          </span>
 
-          <h1 className="display text-[2.65rem] leading-[1.03] text-ink sm:text-6xl lg:text-[4.4rem]">
+          <h1 className="display mt-5 text-[2.45rem] leading-[1.04] text-ink sm:mt-6 sm:text-6xl lg:text-[4.35rem]">
             From manual
             <br />
-            to <span className="accent-serif text-[1.08em]">flowing</span>
+            to <span className="accent-serif">flowing</span>
           </h1>
 
-          <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
+          <p className="mt-4 max-w-[30rem] text-base leading-relaxed text-muted sm:mt-6 sm:text-lg">
             We build AI workflows, fast websites, knowledge bases and support operations that scale
-            with you.
+            with you — without manual copy-pasting.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
+          <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <a
               href={BOOK_HREF}
               {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="btn btn-primary"
+              className="btn btn-primary w-full justify-center sm:w-auto"
             >
               Book a discovery call <ArrowUpRight className="h-4 w-4" />
             </a>
-            <Link
-              to="/ai-lab"
-              className="btn btn-ghost"
-            >
+            <Link to="/ai-lab" className="btn btn-ghost w-full justify-center sm:w-auto">
+              <Sparkles className="h-4 w-4 text-cobalt" />
               Try the AI Lab
             </Link>
-            <a href="#services-overview" className="btn btn-ghost">
-              See services <ArrowDown className="h-4 w-4" />
-            </a>
           </div>
+
+          <p className="mt-6 font-mono text-[11px] font-medium tracking-wide text-muted">
+            <span className="text-cobalt">●</span> Free 30-min discovery call · Live interactive demos
+          </p>
         </div>
 
-        {/* Interactive dark Evervault neural constellation panel */}
-        <div className="relative min-w-0 h-[23rem] sm:h-[28rem] lg:col-span-7 lg:h-[33rem]">
-          <ConstellationScene />
+        {/* AI-Lab Framed Sapphire HUD Constellation Stage */}
+        <div className="relative min-w-0 h-[26rem] sm:h-[29rem] lg:col-span-7 lg:h-[33.5rem]">
+          <ConstellationScene
+            selectedService={activeService}
+            onSelectService={setActiveService}
+            pulseSignal={pulseSignal}
+          />
         </div>
       </div>
 
-      {/* Service chips */}
+      {/* Interactive Topology Controller & Quick Service Strip */}
       <div className="mx-auto max-w-7xl px-5 pb-10 sm:px-8">
-        <ul className="-mx-5 flex flex-nowrap gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-          {SERVICES.map((s) => {
-            const Icon = ICONS[s.id];
-            return (
-              <li key={s.id} className="shrink-0">
-                <Link
-                  to={s.path}
-                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-white/80 px-4 py-2 text-sm font-medium text-ink/85 backdrop-blur transition hover:-translate-y-0.5 hover:border-cobalt hover:text-cobalt"
-                >
-                  <Icon className="h-4 w-4" />
-                  {s.title}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="flex items-center gap-2 rounded-2xl border border-rule bg-white/90 p-2 shadow-sm backdrop-blur">
+          <span className="hidden shrink-0 px-2.5 font-mono text-[10px] font-semibold tracking-wider text-muted uppercase sm:inline-block">
+            Trace module:
+          </span>
+          <ul className="flex min-w-0 flex-1 flex-nowrap gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible">
+            {SERVICES.map((s) => {
+              const Icon = SERVICE_VISUALS[s.id].icon;
+              const isSelected = activeService === s.id;
+              return (
+                <li key={s.id} className="shrink-0">
+                  <div className="inline-flex items-center">
+                    <button
+                      type="button"
+                      onMouseEnter={() => triggerModule(s.id)}
+                      onClick={() => triggerModule(s.id)}
+                      aria-pressed={isSelected}
+                      className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all sm:text-[13px] ${
+                        isSelected
+                          ? "border-cobalt bg-cobalt text-white shadow-sm"
+                          : "border-rule/80 bg-paper text-ink/85 hover:border-cobalt/50 hover:bg-white hover:text-cobalt"
+                      }`}
+                    >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ backgroundColor: isSelected ? "#ffffff" : HUB_COLORS[s.id] }}
+                      />
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{s.title}</span>
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <Link
+            to={activeService ? (SERVICES.find((s) => s.id === activeService)?.path ?? "/services") : "/services"}
+            className="hidden items-center gap-1 rounded-xl px-3 py-1.5 font-mono text-[11px] font-semibold text-cobalt transition hover:bg-cobalt/10 lg:inline-flex"
+          >
+            {activeService ? "Open module" : "All services"} <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
     </section>
   );

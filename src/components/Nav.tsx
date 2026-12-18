@@ -80,7 +80,7 @@ export function Nav() {
           onClick={closeAll}
           className="group inline-flex items-center"
         >
-          <Logo className="text-[1.45rem] sm:text-[1.65rem] transition-transform duration-200 group-hover:scale-[1.02]" />
+          <Logo className="text-[1.32rem] sm:text-[1.65rem] transition-transform duration-200 group-hover:scale-[1.02]" />
         </Link>
 
         <nav className="hidden items-center gap-2 md:flex" aria-label="Primary">
@@ -95,9 +95,9 @@ export function Nav() {
               type="button"
               onClick={() => setServicesOpen((v) => !v)}
               aria-expanded={servicesOpen}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-brand text-[1.03rem] font-medium tracking-[-0.015em] transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-sans text-[0.94rem] font-medium tracking-[-0.01em] transition-all ${
                 isServiceRoute
-                  ? "bg-cobalt/10 font-semibold text-cobalt"
+                  ? "bg-cobalt/10 font-semibold text-cobalt ring-1 ring-inset ring-cobalt/20"
                   : "text-ink/85 hover:bg-paper-2 hover:text-cobalt"
               }`}
             >
@@ -152,9 +152,9 @@ export function Nav() {
               key={item.to}
               to={item.to}
               onClick={closeAll}
-              className={`rounded-full px-4 py-2 font-brand text-[1.03rem] font-medium tracking-[-0.015em] transition-all ${
-                path === item.to
-                  ? "bg-cobalt/10 font-semibold text-cobalt"
+              className={`rounded-full px-4 py-2 font-sans text-[0.94rem] font-medium tracking-[-0.01em] transition-all ${
+                path === item.to || (item.to === "/radar" && path.startsWith("/radar/"))
+                  ? "bg-cobalt/10 font-semibold text-cobalt ring-1 ring-inset ring-cobalt/20"
                   : "text-ink/85 hover:bg-paper-2 hover:text-cobalt"
               }`}
             >
@@ -167,14 +167,14 @@ export function Nav() {
           <a
             href={BOOK_HREF}
             {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="group btn btn-brand !px-3.5 !py-2 text-xs sm:!px-5 sm:!py-2.5 sm:text-sm"
+            className="group btn btn-brand !px-3 !py-2 text-xs sm:!px-5 sm:!py-2.5 sm:text-sm whitespace-nowrap"
           >
             <span
-              className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"
+              className="h-2 w-2 shrink-0 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"
               aria-hidden="true"
             />
             Book a call
-            <ArrowUpRight className="h-4 w-4 text-blue-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+            <ArrowUpRight className="hidden h-4 w-4 text-blue-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white sm:inline-block" />
           </a>
           <button
             type="button"

@@ -1,5 +1,7 @@
 import { ArrowRight, ArrowUpRight, Clapperboard, Sparkles } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
+import { PageHero } from "../components/PageHero";
+import { ServiceStageVisual } from "../components/ServiceStageVisual";
 import { BOOK_EXTERNAL, BOOK_HREF, PROCESS, SERVICES } from "../content";
 import { getSubVisual, PROCESS_ICONS, SERVICE_VISUALS } from "../lib/serviceVisuals";
 import { Link } from "../lib/router";
@@ -12,97 +14,152 @@ export function ServicesPage() {
   const [kbDemoOpen, setKbDemoOpen] = useState(false);
 
   return (
-    <div className="bg-paper pt-24 sm:pt-32">
-      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
-        <p className="eyebrow mb-4 text-cobalt">All services</p>
-        <h1 className="display max-w-3xl text-4xl text-ink sm:text-6xl">
-          Five services. <span className="accent-serif">One</span> flow
-        </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-          Pick a dedicated service page to explore deliverables, tools, related work and how we
-          build it with your team.
-        </p>
+    <>
+      <PageHero
+        eyebrow="Core capabilities · 5 connected systems"
+        title={
+          <h1 className="display max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
+            Five services. <span className="accent-serif">One</span> flow
+          </h1>
+        }
+        lead="Automation, web design, documentation, support operations and technical SEO built to work together."
+        description="Pick a dedicated service module below to inspect deliverables, tooling, interactive demos and how we wire it into your stack."
+        actions={
+          <>
+            <a
+              href={BOOK_HREF}
+              {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="btn btn-primary"
+            >
+              Book a discovery call <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <Link to="/ai-lab" className="btn btn-ghost">
+              <Sparkles className="h-4 w-4 text-cobalt" />
+              Try the AI Lab
+            </Link>
+          </>
+        }
+      />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {SERVICES.map((s) => {
-            const vis = SERVICE_VISUALS[s.id];
-            const Icon = vis.icon;
-            return (
-              <article
-                key={s.id}
-                className="group card-light flex flex-col justify-between p-6 sm:p-7"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                      <span
-                        className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
-                      >
-                        <Icon className="h-5 w-5" />
+      <section className="bg-paper py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+            {SERVICES.map((s, idx) => {
+              const vis = SERVICE_VISUALS[s.id];
+              const Icon = vis.icon;
+              const spanClass =
+                idx < 3
+                  ? "lg:col-span-2"
+                  : idx === 4
+                    ? "md:col-span-2 lg:col-span-3"
+                    : "lg:col-span-3";
+              return (
+                <article
+                  key={s.id}
+                  className={`group flex flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)] ${spanClass}`}
+                >
+                  {/* AI-Lab Split-Stage Sapphire HUD Header */}
+                  <Link
+                    to={s.path}
+                    className="relative block overflow-hidden bg-[#091e47] px-5 pb-4 pt-4 text-white"
+                  >
+                    <div
+                      className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${vis.stageAccent} opacity-95`}
+                      aria-hidden="true"
+                    />
+                    <div
+                      className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55"
+                      aria-hidden="true"
+                    />
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/35 bg-sky-400/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-sky-200 uppercase">
+                        <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
+                        {vis.badgeText}
                       </span>
-                      <div>
-                        <span className="eyebrow text-cobalt">
-                          {s.num} · {vis.badgeText}
+                      <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+                        {s.subs.length} MODULES
+                      </span>
+                    </div>
+
+                    <ServiceStageVisual id={s.id} />
+                  </Link>
+
+                  {/* Crisp White Card Body */}
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <div className="flex items-center gap-3.5">
+                        <span
+                          className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${vis.iconBg} ${vis.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                        >
+                          <Icon className="h-5 w-5" />
                         </span>
-                        <h2 className="display mt-0.5 text-2xl text-ink">{s.title}</h2>
+                        <div>
+                          <span className="eyebrow text-cobalt">
+                            {s.num} · {vis.badgeText}
+                          </span>
+                          <h2 className="display mt-0.5 text-2xl text-ink">{s.title}</h2>
+                        </div>
+                      </div>
+
+                      <p className="mt-4 text-base font-semibold text-ink">{s.pitch}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{s.intro}</p>
+
+                      <ul className="mt-5 flex flex-wrap gap-1.5">
+                        {s.subs.map((sub) => {
+                          const SubIcon = getSubVisual(sub.title, s.id).icon;
+                          return (
+                            <li
+                              key={sub.title}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink/85"
+                            >
+                              <SubIcon className="h-3.5 w-3.5 text-cobalt" />
+                              {sub.title}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+
+                    <div className="mt-6 space-y-4 pt-2">
+                      <p className="rounded-xl border-l-2 border-cobalt bg-paper-2/85 px-3 py-2 text-xs leading-snug text-ink/85">
+                        <strong className="font-semibold text-cobalt">Best for:</strong> {s.bestFor}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-2.5 border-t border-rule pt-4">
+                        <Link to={s.path} className="btn btn-primary !px-4 !py-2.5 text-sm">
+                          Explore {s.accent} <ArrowRight className="h-4 w-4" />
+                        </Link>
+                        {(s.id === "ai" || s.id === "kb") && (
+                          <button
+                            type="button"
+                            onClick={() => setKbDemoOpen(true)}
+                            className="btn btn-ghost !px-3.5 !py-2 text-xs"
+                          >
+                            <Sparkles className="h-3.5 w-3.5 text-cobalt" /> Test on your site
+                          </button>
+                        )}
+                        {s.id === "ai" && (
+                          <Link
+                            to="/ai-lab"
+                            className="btn btn-ghost !px-3.5 !py-2 text-xs"
+                          >
+                            <Clapperboard className="h-3.5 w-3.5 text-cobalt" /> AI Lab
+                          </Link>
+                        )}
                       </div>
                     </div>
-                    <span className="shrink-0 rounded-full border border-rule bg-paper px-2.5 py-1 font-mono text-[10px] font-semibold text-cobalt">
-                      {s.subs.length} modules
-                    </span>
                   </div>
-
-                  <p className="mt-5 text-base font-semibold text-ink">{s.pitch}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{s.intro}</p>
-
-                  <ul className="mt-5 flex flex-wrap gap-1.5">
-                    {s.subs.map((sub) => {
-                      const SubIcon = getSubVisual(sub.title, s.id).icon;
-                      return (
-                        <li
-                          key={sub.title}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink/85"
-                        >
-                          <SubIcon className="h-3.5 w-3.5 text-cobalt" />
-                          {sub.title}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-
-                <div className="mt-7 flex flex-wrap items-center gap-2.5 border-t border-rule pt-5">
-                  <Link to={s.path} className="btn btn-primary !px-4 !py-2.5 text-sm">
-                    Explore {s.accent} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  {(s.id === "ai" || s.id === "kb") && (
-                    <button
-                      type="button"
-                      onClick={() => setKbDemoOpen(true)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-cobalt/35 bg-cobalt/10 px-4 py-2 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
-                    >
-                      <Sparkles className="h-3.5 w-3.5" /> Test on your site
-                    </button>
-                  )}
-                  {s.id === "ai" && (
-                    <Link
-                      to="/ai-lab"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-sky-500/10 px-4 py-2 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
-                    >
-                      <Clapperboard className="h-3.5 w-3.5" /> Visit the AI Lab
-                    </Link>
-                  )}
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Process */}
-      <section className="border-t border-rule bg-paper-2 py-16 sm:py-24">
+      <section className="border-t border-rule bg-paper-2 py-16 sm:py-22">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="eyebrow mb-4 text-cobalt">How we work</p>
+          <p className="eyebrow mb-3 text-cobalt">How we work</p>
           <h2 className="display max-w-2xl text-3xl text-ink sm:text-5xl">
             Small, <span className="accent-serif">reviewable</span> steps
           </h2>
@@ -119,7 +176,7 @@ export function ServicesPage() {
                       <PIcon className="h-4.5 w-4.5" />
                     </span>
                     <span className="rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cobalt">
-                      {p.step}
+                      STEP {p.step}
                     </span>
                   </div>
                   <h3 className="mt-4 text-lg font-semibold text-ink">{p.title}</h3>
@@ -129,17 +186,28 @@ export function ServicesPage() {
             })}
           </ol>
 
-          <div className="mt-12 flex flex-wrap items-center gap-3">
-            <a
-              href={BOOK_HREF}
-              {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="btn btn-primary"
-            >
-              Book a discovery call <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <Link to="/contact" className="btn btn-ghost">
-              Send a message <ArrowRight className="h-4 w-4" />
-            </Link>
+          <div className="on-dark relative mt-14 overflow-hidden rounded-3xl border border-sky-400/25 bg-gradient-to-br from-[#081b3d] via-[#0c2757] to-[#081d42] px-6 py-8 text-white shadow-xl sm:px-10 sm:py-10">
+            <div className="grid-bg-dark pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+            <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="eyebrow text-sky-300">Free 30-minute discovery call</p>
+                <h3 className="display mt-2 max-w-xl text-2xl sm:text-4xl">
+                  Not sure which module to <span className="accent-serif">start with</span>?
+                </h3>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={BOOK_HREF}
+                  {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="btn btn-primary"
+                >
+                  Book a discovery call <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <Link to="/contact" className="btn btn-ghost-dark">
+                  Send a message <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -149,6 +217,6 @@ export function ServicesPage() {
           <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
         </Suspense>
       )}
-    </div>
+    </>
   );
 }

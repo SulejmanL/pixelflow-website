@@ -14,6 +14,7 @@ type TurnstileApi = {
       "expired-callback": () => void;
       "error-callback": () => void;
       theme?: "light" | "dark" | "auto";
+      size?: "normal" | "flexible" | "compact";
     },
   ) => string;
   reset: (id?: string) => void;
@@ -65,22 +66,49 @@ export function TurnstileWidget({
   useEffect(() => {
     let cancelled = false;
     const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    let currentSize: "compact" | "flexible" | null = null;
+
+    const mountWidget = () => {
+      if (cancelled || !box.current || !window.turnstile) return;
+      const nextSize: "compact" | "flexible" =
+        box.current.clientWidth > 0 && box.current.clientWidth < 300 ? "compact" : "flexible";
+      if (currentSize === nextSize && widgetId.current) return;
+
+      if (widgetId.current) {
+        try {
+          window.turnstile.remove(widgetId.current);
+        } catch {
+          /* ignore */
+        }
+        widgetId.current = undefined;
+      }
+
+      currentSize = nextSize;
+      widgetId.current = window.turnstile.render(box.current, {
+        sitekey: isLocal ? LOCAL_TEST_KEY : SITE_KEY,
+        theme: "light",
+        size: nextSize,
+        callback: (t) => cb.current(t),
+        "expired-callback": () => cb.current(""),
+        "error-callback": () => cb.current(""),
+      });
+    };
+
+    const ro = new ResizeObserver(() => {
+      if (window.turnstile && box.current) mountWidget();
+    });
+    if (box.current) ro.observe(box.current);
+
     loadTurnstile()
       .then(() => {
-        if (cancelled || !box.current || !window.turnstile) return;
-        widgetId.current = window.turnstile.render(box.current, {
-          sitekey: isLocal ? LOCAL_TEST_KEY : SITE_KEY,
-          theme: "light",
-          callback: (t) => cb.current(t),
-          "expired-callback": () => cb.current(""),
-          "error-callback": () => cb.current(""),
-        });
+        mountWidget();
       })
       .catch(() => {
         if (!cancelled) setFailed(true);
       });
     return () => {
       cancelled = true;
+      ro.disconnect();
       if (widgetId.current && window.turnstile) {
         try {
           window.turnstile.remove(widgetId.current);
@@ -106,7 +134,7 @@ export function TurnstileWidget({
 
   return (
     <>
-      <div ref={box} />
+      <div ref={box} className="w-full max-w-full overflow-hidden" />
       {failed && (
         <p className="text-xs text-muted">
           Security check could not load. Disable ad blockers for this page and reload.

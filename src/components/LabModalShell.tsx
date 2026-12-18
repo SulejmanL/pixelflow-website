@@ -62,7 +62,7 @@ export function LabModalShell({ titleId, title, subtitle, icon: Icon, footerText
 
         <div className="flex-1 overflow-y-auto p-5 sm:p-6">{children}</div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper-2 px-5 py-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-paper-2 py-3 pl-5 pr-20 text-xs sm:px-5">
           <span className="text-muted">{footerText}</span>
           <a
             href={BOOK_HREF}
