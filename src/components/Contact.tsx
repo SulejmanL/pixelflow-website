@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2, Clock, Mail, ShieldCheck, Video } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Clock, Mail, Send, Sparkles, Video, Zap } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, CALENDLY_URL, EMAIL, SERVICES } from "../content";
 import { LAB_API_BASE } from "../lib/lab";
 import { PageHero } from "./PageHero";
@@ -73,9 +73,9 @@ export function Contact() {
   };
 
   const field =
-    "mt-1.5 w-full rounded-xl border border-[#c5d3e8] bg-paper/70 px-4 py-3 text-base sm:text-[0.95rem] text-ink placeholder:text-muted/80 outline-none transition focus:border-cobalt focus:bg-white focus:ring-3 focus:ring-cobalt/12";
+    "mt-1.5 w-full rounded-xl border border-rule bg-paper/75 px-3.5 py-2.5 font-sans text-sm font-normal normal-case tracking-normal text-ink placeholder:text-muted/70 outline-none transition focus:border-cobalt focus:bg-white focus:ring-3 focus:ring-cobalt/12";
 
-  const labelClass = "block font-mono text-[11px] font-semibold tracking-wider text-ink/85 uppercase";
+  const labelText = "block font-sans text-xs font-semibold tracking-tight text-ink/90";
 
   return (
     <>
@@ -143,29 +143,52 @@ export function Contact() {
             </Reveal>
           </div>
 
-          {/* Right: Split-Stage Sapphire Console Form */}
+          {/* Right: AI-Lab Split-Stage Contact Widget */}
           <div className="min-w-0 lg:col-span-7">
             <Reveal delay={0.08}>
               <div className="overflow-hidden rounded-3xl border border-rule bg-white shadow-[0_24px_50px_-28px_rgba(0,112,224,0.22)]">
-                {/* Sapphire HUD Header */}
-                <div className="relative overflow-hidden bg-gradient-to-br from-[#091e47] via-[#0c2757] to-[#081b3d] px-6 py-4 text-white sm:px-8">
+                {/* AI-Lab-style Sapphire HUD Stage Header */}
+                <div className="relative overflow-hidden bg-[#091e47] px-5 pb-5 pt-4 text-white sm:px-7">
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0066e6]/35 via-[#00b8ff]/20 to-[#10b981]/25 opacity-95"
+                    aria-hidden="true"
+                  />
                   <div
                     className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55"
                     aria-hidden="true"
                   />
                   <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-200 uppercase">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-200 uppercase">
                       <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                      Project brief console
+                      Direct brief · Online
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-medium text-sky-200/90 uppercase">
-                      <ShieldCheck className="h-3.5 w-3.5 text-sky-300" />
-                      Turnstile protected
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+                      <Zap className="h-3 w-3 text-amber-300" />
+                      &lt; 24h reply
+                    </span>
+                  </div>
+
+                  {/* Tactile 3-step AI-Lab mini flow inside the stage */}
+                  <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-2 py-1 sm:gap-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-ink shadow-md">
+                      <Sparkles className="h-3.5 w-3.5 text-cobalt" />
+                      Your brief
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-sky-300/45 bg-gradient-to-r from-[#0066e6] to-[#0095ff] px-3 py-1.5 text-[11px] font-semibold text-white shadow-[0_10px_24px_-6px_rgba(0,149,255,0.65)]">
+                      <Send className="h-3.5 w-3.5 text-sky-100" />
+                      Sulejman reviews
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/20 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-100 backdrop-blur-sm">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
+                      Action plan
                     </span>
                   </div>
                 </div>
 
-                <form name="contact" onSubmit={onSubmit} className="space-y-4 px-4 py-5 sm:p-8">
+                {/* Crisp White Card Body with Clean Sans-Serif Inputs */}
+                <form name="contact" onSubmit={onSubmit} className="space-y-4 px-4 py-5 sm:p-7">
                   <p hidden>
                     <label>
                       Do not fill this out: <input name="bot-field" />
@@ -173,8 +196,8 @@ export function Contact() {
                   </p>
 
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <label className={labelClass}>
-                      <span>Your name *</span>
+                    <label className="block">
+                      <span className={labelText}>Your name *</span>
                       <input
                         className={field}
                         type="text"
@@ -184,8 +207,8 @@ export function Contact() {
                         autoComplete="name"
                       />
                     </label>
-                    <label className={labelClass}>
-                      <span>Work email *</span>
+                    <label className="block">
+                      <span className={labelText}>Work email *</span>
                       <input
                         className={field}
                         type="email"
@@ -198,8 +221,8 @@ export function Contact() {
                   </div>
 
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <label className={labelClass}>
-                      <span>Company</span>
+                    <label className="block">
+                      <span className={labelText}>Company</span>
                       <input
                         className={field}
                         type="text"
@@ -209,8 +232,8 @@ export function Contact() {
                       />
                     </label>
 
-                    <label className={labelClass}>
-                      <span>Focus module</span>
+                    <label className="block">
+                      <span className={labelText}>Focus module</span>
                       <select className={field} name="service" defaultValue="">
                         <option value="">Select a service (optional)</option>
                         {SERVICES.map((s) => (
@@ -225,8 +248,8 @@ export function Contact() {
                     </label>
                   </div>
 
-                  <label className={labelClass}>
-                    <span>Project or bottleneck *</span>
+                  <label className="block">
+                    <span className={labelText}>Project or bottleneck *</span>
                     <textarea
                       className={field}
                       name="message"

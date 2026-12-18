@@ -58,6 +58,8 @@ export function TurnstileWidget({
   const widgetId = useRef<string | undefined>(undefined);
   const cb = useRef(onToken);
   const [failed, setFailed] = useState(false);
+  const isLocal =
+    typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname);
 
   useEffect(() => {
     cb.current = onToken;
@@ -133,13 +135,30 @@ export function TurnstileWidget({
   }, [resetSignal]);
 
   return (
-    <>
-      <div ref={box} className="w-full max-w-full overflow-hidden" />
+    <div className="rounded-2xl border border-rule bg-paper/70 px-4 py-3.5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="font-mono text-[10px] font-semibold tracking-wider text-cobalt uppercase">
+          Security verification
+        </span>
+        {isLocal && (
+          <span className="rounded-full border border-cobalt/20 bg-cobalt/10 px-2 py-0.5 font-mono text-[10px] font-medium text-cobalt">
+            Localhost test key
+          </span>
+        )}
+      </div>
+      <div ref={box} className="w-full max-w-full overflow-hidden pt-0.5" />
+      {isLocal && (
+        <p className="mt-3 text-[11px] leading-snug text-muted">
+          Cloudflare shows the &ldquo;For testing only&rdquo; banner on localhost; on{" "}
+          <span className="font-medium text-ink">pixelflow.cloud</span> it renders cleanly with the
+          production key.
+        </p>
+      )}
       {failed && (
-        <p className="text-xs text-muted">
+        <p className="mt-2.5 text-xs text-muted">
           Security check could not load. Disable ad blockers for this page and reload.
         </p>
       )}
-    </>
+    </div>
   );
 }
