@@ -105,8 +105,9 @@ function ServiceJsonLd({ service }: { service: Service }) {
  * 3. Framed Sapphire Evervault interactive showcase for Approach & Process
  * 4. Split-Stage Related Shipped Systems (when available)
  */
-export function ServiceDetailPage({ service }: { service: Service }) {
+export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
   const [kbDemoOpen, setKbDemoOpen] = useState(false);
+  const service = SERVICES.find((s) => s.id === serviceId) ?? SERVICES[0];
   const ev = EVERVAULT_META[service.id];
   const vis = SERVICE_VISUALS[service.id];
   const ServiceIcon = vis.icon;

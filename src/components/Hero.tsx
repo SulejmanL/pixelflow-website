@@ -1,9 +1,44 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF, SERVICES, type ServiceId } from "../content";
-import { HUB_COLORS, SERVICE_VISUALS } from "../lib/serviceVisuals";
+import { BOOK_EXTERNAL, BOOK_HREF, SERVICE_SUMMARIES, type ServiceId } from "../contentCore";
+import { HUB_COLORS, SERVICE_VISUALS } from "../lib/serviceCoreVisuals";
 import { Link } from "../lib/router";
-import { ConstellationScene } from "./ConstellationScene";
+import { LogoMark } from "./Logo";
+
+const ConstellationScene = lazy(() =>
+  import("./ConstellationScene").then((m) => ({ default: m.ConstellationScene })),
+);
+
+function ConstellationStagePlaceholder() {
+  return (
+    <div className="h-full w-full rounded-[1.85rem] border border-rule bg-white p-2 shadow-[0_26px_60px_-26px_rgba(20,72,255,0.28)] sm:p-2.5">
+      <div
+        className="relative h-full w-full overflow-hidden rounded-[1.4rem] border border-sky-400/25 bg-gradient-to-br from-[#091e47] via-[#0c2757] to-[#081b3d] select-none"
+        aria-hidden="true"
+      >
+        <div className="grid-bg-dark pointer-events-none absolute inset-0 opacity-60" />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 62% 58% at 20% 52%, rgba(0,149,255,0.28), transparent 72%), radial-gradient(ellipse 48% 46% at 80% 24%, rgba(56,189,248,0.18), transparent 70%), radial-gradient(ellipse 48% 48% at 78% 76%, rgba(52,211,153,0.14), transparent 70%)",
+          }}
+        />
+        <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-3.5">
+          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 font-mono text-[9.5px] font-semibold tracking-wider text-emerald-200 uppercase backdrop-blur-sm sm:text-[10px]">
+            <span className="pulse-dot h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            <span className="truncate">
+              <span className="hidden sm:inline">Live topology · </span>5 systems
+            </span>
+          </span>
+        </div>
+        <div className="absolute left-[2%] top-[49%] z-20 -translate-y-1/2 rounded-2xl p-1 sm:left-[5.5%] sm:top-[52%] sm:p-1.5">
+          <LogoMark variant="hero" className="h-[7.2rem] w-auto sm:h-[13.4rem] lg:h-[15.6rem]" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   const [activeService, setActiveService] = useState<ServiceId | null>(null);
@@ -65,11 +100,13 @@ export function Hero() {
 
         {/* AI-Lab Framed Sapphire HUD Constellation Stage */}
         <div className="relative min-w-0 h-[26rem] sm:h-[29rem] lg:col-span-7 lg:h-[33.5rem]">
-          <ConstellationScene
-            selectedService={activeService}
-            onSelectService={setActiveService}
-            pulseSignal={pulseSignal}
-          />
+          <Suspense fallback={<ConstellationStagePlaceholder />}>
+            <ConstellationScene
+              selectedService={activeService}
+              onSelectService={setActiveService}
+              pulseSignal={pulseSignal}
+            />
+          </Suspense>
         </div>
       </div>
 
@@ -80,7 +117,7 @@ export function Hero() {
             Explore service:
           </span>
           <ul className="flex min-w-0 flex-1 flex-nowrap gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible">
-            {SERVICES.map((s) => {
+            {SERVICE_SUMMARIES.map((s) => {
               const Icon = SERVICE_VISUALS[s.id].icon;
               const isSelected = activeService === s.id;
               return (
@@ -110,7 +147,7 @@ export function Hero() {
             })}
           </ul>
           <Link
-            to={activeService ? (SERVICES.find((s) => s.id === activeService)?.path ?? "/services") : "/services"}
+            to={activeService ? (SERVICE_SUMMARIES.find((s) => s.id === activeService)?.path ?? "/services") : "/services"}
             className="hidden items-center gap-1 rounded-xl px-3 py-1.5 font-mono text-[11px] font-semibold text-cobalt-deep transition hover:bg-cobalt/10 lg:inline-flex"
           >
             {activeService ? "View service" : "All services"} <ArrowRight className="h-3.5 w-3.5" />

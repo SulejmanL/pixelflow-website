@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { BOOK_EXTERNAL, BOOK_HREF, EMAIL, SERVICES } from "../content";
+import { BOOK_EXTERNAL, BOOK_HREF, EMAIL, SERVICE_SUMMARIES } from "../contentCore";
 import { Link, useRouter } from "../lib/router";
 
 const TOP_LINKS = [
@@ -20,7 +20,7 @@ export function Nav() {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isServiceRoute =
-    path === "/services" || SERVICES.some((s) => s.path === path);
+    path === "/services" || SERVICE_SUMMARIES.some((s) => s.path === path);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -124,7 +124,7 @@ export function Nav() {
                     <ArrowUpRight className="h-3.5 w-3.5 text-muted" />
                   </Link>
                   <div className="my-1.5 h-px bg-rule" />
-                  {SERVICES.map((s) => (
+                  {SERVICE_SUMMARIES.map((s) => (
                     <Link
                       key={s.id}
                       to={s.path}
@@ -203,7 +203,7 @@ export function Nav() {
               Services
             </Link>
             <div className="grid grid-cols-1 gap-1 pl-1 pb-2">
-              {SERVICES.map((s) => (
+              {SERVICE_SUMMARIES.map((s) => (
                 <Link
                   key={s.id}
                   to={s.path}

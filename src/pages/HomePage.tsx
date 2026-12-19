@@ -1,12 +1,22 @@
+import { lazy, Suspense } from "react";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { Hero } from "../components/Hero";
 import { AudienceStrip } from "../components/AudienceStrip";
-import { FlowComparisonWidget } from "../components/FlowComparisonWidget";
 import { ServiceStageVisual } from "../components/ServiceStageVisual";
-import { WeeklyRadarStrip } from "../components/WeeklyRadarStrip";
-import { BOOK_EXTERNAL, BOOK_HREF, SERVICES } from "../content";
-import { SERVICE_VISUALS } from "../lib/serviceVisuals";
+import { BOOK_EXTERNAL, BOOK_HREF, SERVICE_SUMMARIES } from "../contentCore";
+import { SERVICE_VISUALS } from "../lib/serviceCoreVisuals";
 import { Link } from "../lib/router";
+
+const FlowComparisonWidget = lazy(() =>
+  import("../components/FlowComparisonWidget").then((m) => ({
+    default: m.FlowComparisonWidget,
+  })),
+);
+const WeeklyRadarStrip = lazy(() =>
+  import("../components/WeeklyRadarStrip").then((m) => ({
+    default: m.WeeklyRadarStrip,
+  })),
+);
 
 /**
  * Lean, AI-Lab-consistent Home page:
@@ -50,7 +60,7 @@ export function HomePage() {
 
           {/* 3 + 2 Split-Stage Bento Grid matching AI Lab & Radar cards */}
           <ol className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
-            {SERVICES.map((s, idx) => {
+            {SERVICE_SUMMARIES.map((s, idx) => {
               const vis = SERVICE_VISUALS[s.id];
               const Icon = vis.icon;
               const colSpan =
@@ -99,7 +109,7 @@ export function HomePage() {
                           </span>
                           <div className="min-w-0 flex-1">
                             <p className="eyebrow text-cobalt">
-                              {s.num} · {s.subs.length} deliverables
+                              {s.num} · {s.subCount} deliverables
                             </p>
                             <h3 className="mt-0.5 flex items-start justify-between gap-2 text-lg leading-snug font-semibold tracking-tight text-ink sm:text-xl">
                               <span className="min-w-0 break-words">{s.title}</span>
@@ -129,10 +139,14 @@ export function HomePage() {
           </ol>
 
           {/* Interactive B2B Gamification Simulator */}
-          <FlowComparisonWidget />
+          <Suspense fallback={<div className="mt-12 min-h-[26rem] sm:mt-16" />}>
+            <FlowComparisonWidget />
+          </Suspense>
 
           {/* Weekly Radar Widget */}
-          <WeeklyRadarStrip />
+          <Suspense fallback={<div className="mt-12 min-h-[19rem] sm:mt-16" />}>
+            <WeeklyRadarStrip />
+          </Suspense>
 
           {/* Framed Sapphire Conversion CTA Band */}
           <div className="on-dark relative mt-12 overflow-hidden rounded-3xl border border-sky-400/25 bg-gradient-to-br from-[#081b3d] via-[#0c2757] to-[#081d42] px-6 py-8 text-white shadow-xl sm:mt-16 sm:px-10 sm:py-10">

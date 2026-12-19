@@ -1,6 +1,6 @@
 import { Bot, Search, LifeBuoy, Globe, type LucideIcon } from "lucide-react";
 import data from "../data/radar.json";
-import type { ServiceId } from "../content";
+import type { ServiceId } from "../contentCore";
 
 export type RadarCategory = "ai" | "seo" | "ops" | "web";
 

@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Bot, CheckCircle2, ChevronLeft, Globe, Search, Sparkles, Workflow } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF, SERVICES } from "../content";
+import { RouteMeta } from "../components/RouteMeta";
+import { BOOK_EXTERNAL, BOOK_HREF, SERVICE_SUMMARIES } from "../contentCore";
 import {
   RADAR_BASE,
   RADAR_CATEGORIES,
   RADAR_ISSUES,
   formatRadarDate,
+  getRadarBySlug,
   type RadarCategory,
   type RadarIssue,
   type RadarItem,
@@ -136,7 +138,7 @@ function CategoryStageVisual({ category }: { category: RadarCategory }) {
 function RadarCard({ item, index }: { item: RadarItem; index: number }) {
   const cat = RADAR_CATEGORIES[item.category];
   const Icon = cat.icon;
-  const service = SERVICES.find((s) => s.id === item.relatedServiceId);
+  const service = SERVICE_SUMMARIES.find((s) => s.id === item.relatedServiceId);
   const num = String(index + 1).padStart(2, "0");
 
   return (
@@ -415,6 +417,25 @@ export function RadarIssuePage({ issue }: { issue: RadarIssue }) {
           <CtaBand />
         </div>
       </section>
+    </>
+  );
+}
+
+export function RadarIssueRoute({
+  slug,
+  path,
+  fallback,
+}: {
+  slug: string;
+  path: string;
+  fallback: ReactNode;
+}) {
+  const issue = getRadarBySlug(slug);
+  if (!issue) return <>{fallback}</>;
+  return (
+    <>
+      <RouteMeta path={path} title={`${issue.title} | Pixelflow`} description={issue.description} />
+      <RadarIssuePage issue={issue} />
     </>
   );
 }

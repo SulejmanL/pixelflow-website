@@ -1,5 +1,5 @@
 import { ArrowUpRight, CalendarDays } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF, EMAIL, LINKS, SERVICES } from "../content";
+import { BOOK_EXTERNAL, BOOK_HREF, EMAIL, LINKS, SERVICE_SUMMARIES } from "../contentCore";
 import { Link } from "../lib/router";
 import { CONSENT_OPEN_EVENT } from "../lib/consent";
 import { Logo } from "./Logo";
@@ -82,7 +82,7 @@ export function Footer() {
             <p className="eyebrow mb-4 text-cobalt">Services</p>
             <ul className="space-y-2.5 text-sm">
               <li><Link className="font-medium hover:text-cobalt" to="/services">All services</Link></li>
-              {SERVICES.map((s) => (
+              {SERVICE_SUMMARIES.map((s) => (
                 <li key={s.id}>
                   <Link className="hover:text-cobalt" to={s.path}>{s.title}</Link>
                 </li>

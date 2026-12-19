@@ -1,13 +1,13 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import { ArrowRight, Compass, Sparkles } from "lucide-react";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 import { PageHero } from "./components/PageHero";
+import { RouteMeta } from "./components/RouteMeta";
 import { HomePage } from "./pages/HomePage";
-import { SERVICES } from "./content";
+import { SERVICE_SUMMARIES } from "./contentCore";
 import { Link, RouterProvider, useRouter } from "./lib/router";
 import { CookieBanner } from "./components/CookieBanner";
-import { getRadarBySlug } from "./lib/radar";
 
 const ServicesPage = lazy(() =>
   import("./pages/ServicesPage").then((m) => ({ default: m.ServicesPage })),
@@ -21,8 +21,8 @@ const AILabPage = lazy(() =>
 const RadarPage = lazy(() =>
   import("./pages/RadarPage").then((m) => ({ default: m.RadarPage })),
 );
-const RadarIssuePage = lazy(() =>
-  import("./pages/RadarPage").then((m) => ({ default: m.RadarIssuePage })),
+const RadarIssueRoute = lazy(() =>
+  import("./pages/RadarPage").then((m) => ({ default: m.RadarIssueRoute })),
 );
 const WorkPage = lazy(() =>
   import("./pages/SectionPages").then((m) => ({ default: m.WorkPage })),
@@ -36,54 +36,6 @@ const ContactPage = lazy(() =>
 const PrivacyPage = lazy(() =>
   import("./pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage })),
 );
-
-function setMetaAttr(selector: string, attr: string, value: string) {
-  const el = document.querySelector(selector);
-  if (el) el.setAttribute(attr, value);
-}
-
-function RouteMeta({
-  title,
-  description,
-  path,
-  noindex = false,
-}: {
-  title: string;
-  description: string;
-  path: string;
-  noindex?: boolean;
-}) {
-  useEffect(() => {
-    const url = `https://pixelflow.cloud${path === "/" ? "/" : path}`;
-    document.title = title;
-    setMetaAttr('meta[name="description"]', "content", description);
-    setMetaAttr('link[rel="canonical"]', "href", url);
-    setMetaAttr('meta[property="og:title"]', "content", title);
-    setMetaAttr('meta[property="og:description"]', "content", description);
-    setMetaAttr('meta[property="og:url"]', "content", url);
-    setMetaAttr('meta[name="twitter:title"]', "content", title);
-    setMetaAttr('meta[name="twitter:description"]', "content", description);
-
-    // Remove build-time route schema if user navigates client-side to a different route
-    const prerenderSchema = document.getElementById("prerender-route-schema");
-    if (prerenderSchema && prerenderSchema.getAttribute("data-path") !== path) {
-      prerenderSchema.remove();
-    }
-
-    let robots = document.querySelector('meta[name="robots"]');
-    if (noindex) {
-      if (!robots) {
-        robots = document.createElement("meta");
-        robots.setAttribute("name", "robots");
-        document.head.appendChild(robots);
-      }
-      robots.setAttribute("content", "noindex, nofollow");
-    } else if (robots) {
-      robots.remove();
-    }
-  }, [title, description, path, noindex]);
-  return null;
-}
 
 function NotFoundPage({ path }: { path: string }) {
   return (
@@ -137,7 +89,7 @@ function PageView() {
     );
   }
 
-  const matchedService = SERVICES.find(
+  const matchedService = SERVICE_SUMMARIES.find(
     (s) => s.path === path || s.legacyPaths?.includes(path),
   );
 
@@ -150,7 +102,7 @@ function PageView() {
           description={matchedService.seoDescription}
         />
         <Suspense fallback={<div className="min-h-[60vh]" />}>
-          <ServiceDetailPage service={matchedService} />
+          <ServiceDetailPage serviceId={matchedService.id} />
         </Suspense>
       </>
     );
@@ -202,17 +154,15 @@ function PageView() {
   }
 
   if (path.startsWith("/radar/")) {
-    const issue = getRadarBySlug(path.slice("/radar/".length));
-    if (issue) {
-      return (
-        <>
-          <RouteMeta path={path} title={`${issue.title} | Pixelflow`} description={issue.description} />
-          <Suspense fallback={<div className="min-h-[60vh]" />}>
-            <RadarIssuePage issue={issue} />
-          </Suspense>
-        </>
-      );
-    }
+    return (
+      <Suspense fallback={<div className="min-h-[60vh]" />}>
+        <RadarIssueRoute
+          slug={path.slice("/radar/".length)}
+          path={path}
+          fallback={<NotFoundPage path={path} />}
+        />
+      </Suspense>
+    );
   }
 
   if (path === "/work") {

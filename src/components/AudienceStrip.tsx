@@ -1,5 +1,5 @@
 import { Building2, Cpu, SearchCheck, Sparkles, type LucideIcon } from "lucide-react";
-import { AUDIENCES } from "../content";
+import { AUDIENCES } from "../contentCore";
 
 const AUDIENCE_ICONS: LucideIcon[] = [Cpu, SearchCheck, Building2, Sparkles];
 

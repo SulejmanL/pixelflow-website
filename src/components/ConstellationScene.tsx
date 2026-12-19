@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, RotateCcw, Zap } from "lucide-react";
-import { SERVICES, type ServiceId } from "../content";
-import { HUB_COLORS, SERVICE_VISUALS } from "../lib/serviceVisuals";
+import { SERVICE_SUMMARIES, type ServiceId } from "../contentCore";
+import { HUB_COLORS, SERVICE_VISUALS } from "../lib/serviceCoreVisuals";
 import { Link } from "../lib/router";
 import { LogoMark } from "./Logo";
 
@@ -772,7 +772,7 @@ export function ConstellationScene({
   }, [emitWaveFromNode, handleSelectService]);
 
   const selectedServiceObj = activeService
-    ? SERVICES.find((s) => s.id === activeService) ?? null
+    ? SERVICE_SUMMARIES.find((s) => s.id === activeService) ?? null
     : null;
 
   const hubMeta: Array<{ id: ServiceId; label: string; left: string; top: string; dot: string }> = [

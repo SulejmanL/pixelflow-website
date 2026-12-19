@@ -1,17 +1,15 @@
-export const EMAIL = "sulejman@pixelflow.cloud";
-
-/** Booking link. Empty = buttons scroll to the contact form. */
-export const CALENDLY_URL = "https://calendly.com/sulejman-lekovic/30min";
-export const BOOK_HREF = CALENDLY_URL || "#contact";
-export const BOOK_EXTERNAL = Boolean(CALENDLY_URL);
-
-export const LINKS = {
-  linkedin: "https://www.linkedin.com/in/ai-automation-and-support-operations-specialist/",
-  github: "https://github.com/SulejmanL",
-  portfolio: "https://sulejmanlekovic.netlify.app/",
-};
-
-export type ServiceId = "ai" | "web" | "kb" | "cs" | "seo";
+import type { ServiceId } from "./contentCore.ts";
+export {
+  AUDIENCES,
+  BOOK_EXTERNAL,
+  BOOK_HREF,
+  CALENDLY_URL,
+  EMAIL,
+  LINKS,
+  SERVICE_SUMMARIES,
+  type ServiceId,
+  type ServiceSummary,
+} from "./contentCore.ts";
 
 export type ServiceFaq = {
   q: string;
@@ -435,13 +433,6 @@ export const SERVICES: Service[] = [
     bestFor: "SaaS sites, SPA/redesign launches and teams fixing technical bottlenecks before scaling content.",
     tools: ["Search Console", "Semrush", "PageSpeed Insights", "Schema.org"],
   },
-];
-
-export const AUDIENCES = [
-  { label: "B2B SaaS teams", note: "Automations, docs & SupportOps" },
-  { label: "SEO & digital agencies", note: "n8n pipelines, audits & reporting" },
-  { label: "Growing SMBs", note: "Fast React sites & AI workflows" },
-  { label: "Ops leaders adopting AI", note: "Production systems, zero hype" },
 ];
 
 export type Project = {

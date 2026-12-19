@@ -20,7 +20,6 @@ export default defineConfig({
           if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils')) {
             return 'vendor-motion'
           }
-          if (id.includes('lucide-react')) return 'vendor-icons'
           if (id.includes('react-dom') || id.includes('/react/') || id.includes('\\react\\')) {
             return 'vendor-react'
           }
