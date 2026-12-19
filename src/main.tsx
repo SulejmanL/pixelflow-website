@@ -1,14 +1,22 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { initConsent } from './lib/consent'
 
-createRoot(document.getElementById('root')!).render(
+const rootEl = document.getElementById('root')!
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+// Reuse SSR-prerendered DOM nodes on hydration so Chromium preserves the initial 0.9s LCP candidate.
+if (rootEl.hasChildNodes()) {
+  hydrateRoot(rootEl, app)
+} else {
+  createRoot(rootEl).render(app)
+}
 
 // Google Analytics only starts for visitors who accepted it earlier (see lib/consent.ts).
 initConsent()

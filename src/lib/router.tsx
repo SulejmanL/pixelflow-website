@@ -27,8 +27,16 @@ function normalizePath(p: string): string {
   return LEGACY_REDIRECTS[trimmed] ?? trimmed;
 }
 
-export function RouterProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
+export function RouterProvider({
+  children,
+  initialPath,
+}: {
+  children: ReactNode;
+  initialPath?: string;
+}) {
+  const [path, setPath] = useState<string>(() =>
+    normalizePath(initialPath ?? (typeof window !== "undefined" ? window.location.pathname : "/")),
+  );
 
   useEffect(() => {
     const canonicalPath = normalizePath(window.location.pathname);
