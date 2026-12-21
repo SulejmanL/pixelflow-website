@@ -13,10 +13,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /logo-*.png
-  Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
 
 /apple-touch-icon.png
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=86400
 
 /og-image.png
   Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
@@ -27,5 +27,8 @@
 /pixelbot.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
 /favicon.svg
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=86400

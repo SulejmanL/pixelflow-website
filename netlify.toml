@@ -42,12 +42,12 @@
 [[headers]]
   for = "/logo-*.png"
   [headers.values]
-    Cache-Control = "public, max-age=2592000, stale-while-revalidate=2592000"
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/apple-touch-icon.png"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=86400"
 
 [[headers]]
   for = "/og-image.png"
@@ -65,6 +65,11 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
   for = "/favicon.svg"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    Cache-Control = "public, max-age=86400"
