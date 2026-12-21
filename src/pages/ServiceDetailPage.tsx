@@ -320,6 +320,19 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
                         {p.metric}
                       </p>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.text}</p>
+                      {p.link && (
+                        <div className="mt-2.5">
+                          <a
+                            href={p.link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-cobalt underline-offset-4 transition hover:underline"
+                          >
+                            {p.link.label}
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        </div>
+                      )}
                       <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-rule pt-4">
                         {p.stack.map((tech) => {
                           const ToolIcon = getToolIcon(tech);

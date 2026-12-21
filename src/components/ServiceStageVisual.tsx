@@ -174,6 +174,11 @@ export function ProjectStageVisual({ title }: { title: string }) {
     mid = "React + CI";
     right = "Live WBR KPIs";
     accent = "from-[#10b981]/35 via-[#0ea5e9]/25 to-[#0077e6]/30";
+  } else if (t.includes("wandercheap") || t.includes("seo") || t.includes("travel")) {
+    left = "Routes & Guides";
+    mid = "Fast Web + Schema";
+    right = "Organic Search";
+    accent = "from-[#0ea5e9]/35 via-[#2563eb]/25 to-[#10b981]/25";
   }
 
   return (

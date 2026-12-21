@@ -441,6 +441,10 @@ export type Project = {
   services: ServiceId[];
   metric: string;
   text: string;
+  link?: {
+    label: string;
+    href: string;
+  };
   stack: string[];
   note: string;
 };
@@ -481,6 +485,19 @@ export const PROJECTS: Project[] = [
     text: "Production AI support assistant built on n8n and LLM APIs (powering live assistants like Flo on this site). Answers recurring Tier-1 questions strictly from verified documentation, keeps multi-turn context, logs to Google Sheets and escalates complex requests to a human in Slack.",
     stack: ["n8n", "OpenAI / Gemini", "Slack", "Google Sheets"],
     note: "Production System · Pixelflow",
+  },
+  {
+    title: "WanderCheap — fast travel & transit guide",
+    tag: "Web Design · Technical SEO",
+    services: ["web", "seo"],
+    metric: "Live production site · Fast Core Web Vitals & Schema",
+    text: "An independent travel and transit guide I built from scratch and still run day-to-day. It's where I put clean URL architecture, structured data, and fast page performance into practice in real search results — keeping routes, transit tips, and real EUR prices easy to find.",
+    link: {
+      label: "Visit WanderCheap",
+      href: "https://wandercheap.com/",
+    },
+    stack: ["Technical SEO", "Schema.org", "Core Web Vitals", "Content Ops"],
+    note: "In-House Build · Live",
   },
 ];
 
