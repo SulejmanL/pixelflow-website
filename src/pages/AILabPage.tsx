@@ -2,17 +2,25 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
+  BookOpenCheck,
+  Calculator,
   Camera,
   CheckCircle2,
   Clapperboard,
+  Clock,
+  DollarSign,
   FileText,
   Globe,
   Image as ImageIcon,
+  Layers,
   Mail,
   Mic,
   PauseCircle,
   Play,
   Rocket,
+  Search,
+  ShieldCheck,
   Sparkles,
   Video,
   Volume2,
@@ -36,12 +44,39 @@ const SopDemoModal = lazy(() =>
 const KbDemoModal = lazy(() =>
   import("../components/KbDemoModal").then((m) => ({ default: m.KbDemoModal })),
 );
+const SeoAuditDemoModal = lazy(() =>
+  import("../components/SeoAuditDemoModal").then((m) => ({ default: m.SeoAuditDemoModal })),
+);
+const KbAuditDemoModal = lazy(() =>
+  import("../components/KbAuditDemoModal").then((m) => ({ default: m.KbAuditDemoModal })),
+);
+const RoiCalculatorModal = lazy(() =>
+  import("../components/RoiCalculatorModal").then((m) => ({ default: m.RoiCalculatorModal })),
+);
 
 type Pill = { icon: LucideIcon; label: string };
 
 type LabProject = {
   id: LabId;
   num: string;
+  category: string;
+  title: string;
+  icon: LucideIcon;
+  iconBg: string;
+  iconGlow: string;
+  stageAccent: string;
+  time: string;
+  tagline: string;
+  deliverables: Pill[];
+  doneForYou: string;
+  cta: string;
+};
+
+type SandboxId = "kb-qa" | "seo-benchmark" | "kb-auditor" | "roi-calc";
+
+type SandboxProject = {
+  id: SandboxId;
+  badge: string;
   category: string;
   title: string;
   icon: LucideIcon;
@@ -115,6 +150,89 @@ const PROJECTS: LabProject[] = [
   },
 ];
 
+const SANDBOXES: SandboxProject[] = [
+  {
+    id: "kb-qa",
+    badge: "FREE · NO EMAIL",
+    category: "Support & Docs Engine",
+    title: "Website Knowledge Base Q&A",
+    icon: Globe,
+    iconBg: "from-[#1448ff] via-[#0ea5e9] to-[#10b981]",
+    iconGlow: "shadow-[0_10px_24px_-6px_rgba(20,72,255,0.5)]",
+    stageAccent: "from-[#1448ff]/40 via-[#0ea5e9]/25 to-[#10b981]/35",
+    time: "~5 sec",
+    tagline:
+      "Crawl up to 12 public pages (or upload .txt / .md notes) and test an AI support assistant grounded strictly in your docs.",
+    deliverables: [
+      { icon: Globe, label: "12-page crawl" },
+      { icon: ShieldCheck, label: "Zero guessing" },
+      { icon: FileText, label: ".md / .txt fallback" },
+    ],
+    doneForYou: "Full help center assistant wired to Intercom, Zendesk, Slack, or your site.",
+    cta: "Test KB bot on your site",
+  },
+  {
+    id: "seo-benchmark",
+    badge: "FREE · NO EMAIL",
+    category: "Technical SEO & Web Engine",
+    title: "cURL SEO & Peer Benchmark",
+    icon: Search,
+    iconBg: "from-[#0ea5e9] via-[#1448ff] to-[#14b8a6]",
+    iconGlow: "shadow-[0_10px_24px_-6px_rgba(14,165,233,0.5)]",
+    stageAccent: "from-[#0ea5e9]/40 via-[#1448ff]/30 to-[#14b8a6]/35",
+    time: "~3 sec",
+    tagline:
+      "Inspect raw HTML meta tags, Schema JSON-LD, and security headers — or benchmark side-by-side against 1–10 competitors.",
+    deliverables: [
+      { icon: Search, label: "cURL + Vitals" },
+      { icon: BarChart3, label: "1–10 peer matrix" },
+      { icon: Sparkles, label: "Auto-find + CSV" },
+    ],
+    doneForYou: "Direct code fixes for SPA prerendering, Schema JSON-LD, Core Web Vitals & headers.",
+    cta: "Launch SEO & Peer Benchmark",
+  },
+  {
+    id: "kb-auditor",
+    badge: "FREE · NO EMAIL",
+    category: "Knowledge Base Hygiene",
+    title: "Help Center & RAG Auditor",
+    icon: BookOpenCheck,
+    iconBg: "from-[#0284c7] via-[#1448ff] to-[#6366f1]",
+    iconGlow: "shadow-[0_10px_24px_-6px_rgba(2,132,199,0.5)]",
+    stageAccent: "from-[#0284c7]/40 via-[#1448ff]/25 to-[#6366f1]/35",
+    time: "~5 sec",
+    tagline:
+      "Scan up to 12 docs articles (or Markdown cards) for H2/H3 RAG chunking, thin stubs, and search meta gaps before AI rollout.",
+    deliverables: [
+      { icon: Layers, label: "RAG chunk grade" },
+      { icon: CheckCircle2, label: "Thin card scan" },
+      { icon: FileText, label: "Instant .md mode" },
+    ],
+    doneForYou: "Zero-loss Guru/Zendesk/Intercom migrations + Slack-to-KB auto-draft bots.",
+    cta: "Audit your Help Center",
+  },
+  {
+    id: "roi-calc",
+    badge: "INSTANT · ZERO HYPE",
+    category: "SupportOps & n8n Planner",
+    title: "SupportOps & n8n ROI Calculator",
+    icon: Calculator,
+    iconBg: "from-[#10b981] via-[#0ea5e9] to-[#1448ff]",
+    iconGlow: "shadow-[0_10px_24px_-6px_rgba(16,185,129,0.5)]",
+    stageAccent: "from-[#10b981]/35 via-[#0ea5e9]/25 to-[#1448ff]/35",
+    time: "Instant",
+    tagline:
+      "Model monthly team hours and SaaS spend reclaimed via Tier-1 KB deflection, automated WBR reporting, and self-hosted n8n.",
+    deliverables: [
+      { icon: Clock, label: "Tier-1 deflection" },
+      { icon: Workflow, label: "Automated WBRs" },
+      { icon: DollarSign, label: "Zapier vs. n8n" },
+    ],
+    doneForYou: "End-to-end Intercom/Zendesk triage, live WBR dashboards & Docker n8n pipelines.",
+    cta: "Calculate your ROI",
+  },
+];
+
 const STEPS = [
   {
     step: "01",
@@ -136,7 +254,7 @@ const STEPS = [
 function StageVisual({ id }: { id: LabId }) {
   if (id === "reels") {
     return (
-      <div className="relative flex h-32 items-center justify-center">
+      <div className="relative flex h-24 origin-center scale-[0.9] items-center justify-center sm:h-32 sm:scale-100">
         {/* Left floating hook chip */}
         <div className="z-10 -mr-2 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/20 bg-white/95 px-2.5 py-1.5 text-[11px] font-semibold text-ink shadow-lg transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:-translate-y-0.5">
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-orange" />
@@ -179,7 +297,7 @@ function StageVisual({ id }: { id: LabId }) {
 
   if (id === "adpack") {
     return (
-      <div className="relative flex h-32 items-center justify-center">
+      <div className="relative flex h-24 origin-center scale-[0.9] items-center justify-center sm:h-32 sm:scale-100">
         {/* Left fanned studio shot */}
         <div className="flex h-24 w-20 -rotate-6 flex-col justify-between rounded-xl border border-white/25 bg-gradient-to-br from-slate-100 to-slate-300 p-2 text-ink shadow-lg transition-transform duration-300 group-hover:-translate-x-2 group-hover:-rotate-12">
           <span className="w-fit rounded bg-ink/10 px-1.5 py-0.5 font-mono text-[8px] font-semibold">
@@ -222,7 +340,7 @@ function StageVisual({ id }: { id: LabId }) {
   }
 
   return (
-    <div className="relative flex h-32 items-center justify-center gap-2 sm:gap-2.5">
+    <div className="relative flex h-24 origin-center scale-[0.9] items-center justify-center gap-2 sm:h-32 sm:scale-100 sm:gap-2.5">
       {/* Voice / video input capsule */}
       <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-2.5 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:-translate-x-1 sm:px-3">
         <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-400 text-obsidian shadow">
@@ -262,9 +380,145 @@ function StageVisual({ id }: { id: LabId }) {
   );
 }
 
+function SandboxStageVisual({ id }: { id: SandboxId }) {
+  if (id === "kb-qa") {
+    return (
+      <div className="relative flex h-24 origin-center scale-[0.88] items-center justify-center gap-2 sm:h-32 sm:scale-100 sm:gap-3">
+        {/* Crawled domain capsule */}
+        <div className="flex shrink-0 flex-col gap-1.5 rounded-2xl border border-sky-300/30 bg-white/10 px-3 py-2.5 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:-translate-x-1.5">
+          <div className="flex items-center gap-1.5">
+            <Globe className="h-3.5 w-3.5 text-sky-300" />
+            <span className="font-mono text-[10px] font-semibold text-sky-100">docs.yoursite.com</span>
+          </div>
+          <span className="w-fit rounded-md bg-emerald-400/20 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-200">
+            12 pages indexed
+          </span>
+        </div>
+
+        <ArrowRight className="h-4 w-4 shrink-0 text-sky-300 transition-transform duration-300 group-hover:translate-x-0.5" />
+
+        {/* Grounded AI reply card */}
+        <div className="w-38 rounded-2xl border border-white/30 bg-white p-2.5 text-ink shadow-[0_14px_32px_-8px_rgba(20,72,255,0.55)] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-0.5 sm:w-44">
+          <div className="flex items-center justify-between border-b border-rule pb-1">
+            <span className="font-mono text-[9px] font-bold text-cobalt">KB ASSISTANT</span>
+            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[8px] font-bold text-emerald-700">
+              GROUNDED
+            </span>
+          </div>
+          <p className="mt-1.5 text-[10px] leading-snug font-medium text-ink/85">
+            &ldquo;2FA resets under Settings &rarr; Security without revoking tokens.&rdquo;
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "seo-benchmark") {
+    return (
+      <div className="relative flex h-24 origin-center scale-[0.88] items-center justify-center sm:h-32 sm:scale-100">
+        {/* Left floating cURL status chip */}
+        <div className="z-10 -mr-2 flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-sky-300/35 bg-obsidian/90 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-sky-200 shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:-translate-y-0.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span>cURL 200 · JSON-LD</span>
+        </div>
+
+        {/* Center score card */}
+        <div className="z-20 flex h-26 w-24 flex-col items-center justify-between rounded-2xl border-2 border-white/35 bg-white p-2.5 text-ink shadow-[0_14px_34px_-6px_rgba(14,165,233,0.55)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+          <span className="font-mono text-[8px] font-bold tracking-wider text-muted uppercase">SEO SCORE</span>
+          <span className="font-mono text-2xl font-extrabold text-cobalt">96</span>
+          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[8px] font-bold text-emerald-700">
+            #1 OF 8 PEERS
+          </span>
+        </div>
+
+        {/* Right floating competitor bars */}
+        <div className="z-10 -ml-2 mt-6 flex shrink-0 items-end gap-1 rounded-xl border border-white/25 bg-white/12 px-2.5 py-2 text-white shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:translate-x-1.5 group-hover:translate-y-0.5">
+          <span className="h-7 w-2 rounded-xs bg-emerald-400" />
+          <span className="h-5 w-2 rounded-xs bg-sky-300/75" />
+          <span className="h-4 w-2 rounded-xs bg-white/45" />
+          <span className="h-3 w-2 rounded-xs bg-white/30" />
+          <span className="ml-1 font-mono text-[9px] font-semibold text-sky-100">vs 10</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "kb-auditor") {
+    return (
+      <div className="relative flex h-24 origin-center scale-[0.88] items-center justify-center gap-2 sm:h-32 sm:scale-100 sm:gap-3">
+        {/* Left article chunk card */}
+        <div className="w-34 rounded-2xl border border-white/30 bg-white p-2.5 text-ink shadow-[0_14px_30px_-8px_rgba(2,132,199,0.5)] transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:-translate-y-0.5 sm:w-38">
+          <div className="flex items-center justify-between border-b border-rule pb-1">
+            <span className="font-mono text-[9px] font-bold text-ink">HELP-DOCS</span>
+            <span className="font-mono text-[8px] font-semibold text-cobalt">12 PAGES</span>
+          </div>
+          <div className="mt-1.5 space-y-1">
+            {["## H2 RAG chunks", "1. Step lists", "Unique meta tags"].map((row) => (
+              <div key={row} className="flex items-center gap-1 text-[10px] font-medium text-ink/85">
+                <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" />
+                <span className="truncate">{row}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <ArrowRight className="h-4 w-4 shrink-0 text-sky-300 transition-transform duration-300 group-hover:translate-x-0.5" />
+
+        {/* Right RAG readiness badge */}
+        <div className="flex shrink-0 flex-col items-center rounded-2xl border border-indigo-300/35 bg-gradient-to-br from-[#1448ff] to-[#6366f1] px-3 py-2.5 text-white shadow-[0_12px_28px_-6px_rgba(99,102,241,0.65)] transition-transform duration-300 group-hover:translate-x-1.5 group-hover:scale-105">
+          <span className="font-mono text-[8px] font-semibold tracking-wider text-indigo-100 uppercase">
+            AI READINESS
+          </span>
+          <span className="mt-0.5 font-mono text-xl font-extrabold">100%</span>
+          <span className="mt-0.5 rounded bg-white/20 px-1.5 py-0.5 font-mono text-[8px] font-bold">
+            RAG READY
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative flex h-24 origin-center scale-[0.88] items-center justify-center sm:h-32 sm:scale-100">
+      {/* Left Tier-1 deflection chip */}
+      <div className="z-10 -mr-2 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-white/20 bg-white/95 px-2.5 py-1.5 text-[10px] font-semibold text-ink shadow-lg transition-transform duration-300 group-hover:-translate-x-1.5 group-hover:-translate-y-0.5">
+        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+        <span>45% Tier-1 deflected</span>
+      </div>
+
+      {/* Center savings telemetry card */}
+      <div className="z-20 flex h-26 w-30 flex-col justify-between rounded-2xl border-2 border-emerald-300/40 bg-gradient-to-br from-[#064e3b] via-[#0f766e] to-[#1448ff] p-2.5 text-white shadow-[0_14px_32px_-6px_rgba(16,185,129,0.55)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-[8px] font-bold text-emerald-200">NET IMPACT</span>
+          <Workflow className="h-3 w-3 text-emerald-300" />
+        </div>
+        <p className="font-mono text-base font-extrabold tracking-tight">$2,840/mo</p>
+        <div className="flex items-end gap-1">
+          {[35, 55, 75, 100].map((h, i) => (
+            <span
+              key={i}
+              className="flex-1 rounded-xs bg-emerald-300/90"
+              style={{ height: `${Math.round((h / 100) * 12)}px` }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Right hours saved chip */}
+      <div className="z-10 -ml-2 mt-7 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-emerald-300/35 bg-obsidian/90 px-2.5 py-1.5 font-mono text-[10px] font-semibold text-emerald-200 shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:translate-x-1.5 group-hover:translate-y-0.5">
+        <Clock className="h-3 w-3 shrink-0 text-emerald-400" />
+        <span>~78 hrs/mo</span>
+      </div>
+    </div>
+  );
+}
+
 export function AILabPage() {
   const [active, setActive] = useState<LabId | null>(null);
   const [kbOpen, setKbOpen] = useState(false);
+  const [seoModal, setSeoModal] = useState<"audit" | "compare" | null>(null);
+  const [kbAuditOpen, setKbAuditOpen] = useState(false);
+  const [roiOpen, setRoiOpen] = useState(false);
   const [statuses, setStatuses] = useState<Record<LabId, LabStatus>>({
     reels: "checking",
     adpack: "checking",
@@ -292,6 +546,13 @@ export function AILabPage() {
   const anyPaused = Object.values(statuses).some((s) => s === "paused");
   const allPaused = Object.values(statuses).every((s) => s === "paused");
 
+  const openSandbox = (id: SandboxId) => {
+    if (id === "kb-qa") setKbOpen(true);
+    else if (id === "seo-benchmark") setSeoModal("audit");
+    else if (id === "kb-auditor") setKbAuditOpen(true);
+    else if (id === "roi-calc") setRoiOpen(true);
+  };
+
   return (
     <>
       <section
@@ -311,28 +572,24 @@ export function AILabPage() {
           <h1 className="display mt-6 max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
             The AI <span className="accent-serif">Lab</span>
             <span className="mt-3 block font-sans text-base font-semibold tracking-tight text-cobalt-deep sm:text-xl">
-              Live Website KB Q&amp;A, Video-to-SOP, Product Ad Pack &amp; AI Reels Generators
+              AI Reels, Ad Pack &amp; SOP Generators · Live Website KB, Technical SEO &amp; ROI Sandboxes
             </span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg font-medium leading-snug text-ink/85 sm:text-xl">
             Test our done-for-you systems live on your own brand in under two minutes.
           </p>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-            Every widget below comes with a free test run. If you like what it produces, we plug the full
-            pipeline into your business and run it for you end-to-end.
+            Every widget below can be tested directly in your browser. If you like what it produces, we plug
+            the full pipeline into your business and run it for you end-to-end.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#demos" className="btn btn-primary">
               Launch a free demo <ArrowRight className="h-4 w-4" />
             </a>
-            <button
-              type="button"
-              onClick={() => setKbOpen(true)}
-              className="btn btn-ghost"
-            >
-              <Globe className="h-4 w-4 text-cobalt" />
-              Test KB bot on your site
-            </button>
+            <a href="#sandboxes" className="btn btn-ghost">
+              <Search className="h-4 w-4 text-cobalt" />
+              Live site &amp; SEO sandboxes
+            </a>
             <a
               href={BOOK_HREF}
               {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -346,6 +603,7 @@ export function AILabPage() {
 
       <section id="demos" className="bg-paper py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          {/* PART 1: TOP 3 GENERATIVE WIDGETS */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow mb-3 text-cobalt">Interactive widgets</p>
@@ -404,74 +662,7 @@ export function AILabPage() {
             </div>
           )}
 
-          <Reveal className="mt-10">
-            <article className="group relative overflow-hidden rounded-3xl border border-rule bg-white p-5 shadow-sm transition-all duration-300 hover:border-cobalt/45 hover:shadow-[0_24px_48px_-24px_rgba(20,72,255,0.28)] sm:p-7">
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-800 uppercase">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      Instant sandbox · No email required
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-rule bg-paper px-2.5 py-1 font-mono text-[10px] font-semibold text-cobalt">
-                      <Zap className="h-3 w-3 text-orange" />
-                      ~5 sec
-                    </span>
-                  </div>
-
-                  <div className="mt-4 flex items-center gap-3.5">
-                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1448ff] via-[#0ea5e9] to-[#10b981] text-white shadow-[0_10px_24px_-6px_rgba(20,72,255,0.5)] ring-1 ring-inset ring-white/30">
-                      <Globe className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-mono text-[11px] font-semibold tracking-wider text-cobalt uppercase">
-                        Support &amp; Docs Engine
-                      </p>
-                      <h3 className="mt-0.5 text-lg leading-snug font-semibold tracking-tight text-ink sm:text-2xl">
-                        Live Website Knowledge Base Q&amp;A
-                      </h3>
-                    </div>
-                  </div>
-
-                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
-                    Paste any public website or Help Center URL (or upload <code className="font-mono text-xs text-ink">.txt</code> /{" "}
-                    <code className="font-mono text-xs text-ink">.md</code> notes) to crawl up to 12 prioritized pages and test an AI support assistant grounded strictly in your own docs.
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {[
-                      "Up to 12 pages crawled",
-                      "Strictly grounded (no guessing)",
-                      "Anti-bot paste/file fallback",
-                    ].map((pill) => (
-                      <span
-                        key={pill}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink/85"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-cobalt" />
-                        {pill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex shrink-0 flex-col gap-2.5 lg:w-64">
-                  <p className="rounded-xl border-l-2 border-cobalt bg-paper-2/85 px-3 py-2 text-xs leading-snug text-ink/80">
-                    <strong className="font-semibold text-cobalt">Done-for-you:</strong> Full help center assistant wired to Intercom, Zendesk, Slack, or your site.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setKbOpen(true)}
-                    className="btn btn-primary w-full justify-center !py-3 text-sm"
-                  >
-                    Test on your site <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {PROJECTS.map((p) => {
               const Icon = p.icon;
               const isPaused = statuses[p.id] === "paused";
@@ -483,7 +674,7 @@ export function AILabPage() {
                       type="button"
                       onClick={() => setActive(p.id)}
                       aria-label={`Open ${p.title} demo`}
-                      className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-4 pb-4 pt-4 text-left text-white focus:outline-none sm:px-5"
+                      className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-3.5 py-3 text-left text-white focus:outline-none sm:px-5 sm:py-4"
                     >
                       <div
                         className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${p.stageAccent} opacity-95`}
@@ -514,42 +705,41 @@ export function AILabPage() {
                       </div>
 
                       {/* Custom Interactive Visualization */}
-                      <div className="relative z-10 mt-2">
+                      <div className="relative z-10 mt-1 sm:mt-2">
                         <StageVisual id={p.id} />
                       </div>
                     </button>
 
                     {/* Compact, balanced card body */}
-                    <div className="flex flex-1 flex-col p-5 sm:p-6">
-                      {/* Rich 3D gradient icon badge + clean title stack */}
-                      <div className="flex items-center gap-3.5">
+                    <div className="flex flex-1 flex-col p-4 sm:p-6">
+                      <div className="flex items-center gap-3 sm:gap-3.5">
                         <span
-                          className={`relative inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${p.iconBg} ${p.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                          className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br sm:h-12 sm:w-12 ${p.iconBg} ${p.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
                         >
-                          <Icon className="h-5 w-5 drop-shadow-sm" />
+                          <Icon className="h-4.5 w-4.5 drop-shadow-sm sm:h-5 sm:w-5" />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-cobalt">
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-cobalt sm:text-[11px]">
                             {p.num} · {p.category}
                           </p>
-                          <h3 className="mt-0.5 text-lg leading-snug font-semibold tracking-tight text-ink sm:text-xl">
+                          <h3 className="mt-0.5 text-base leading-snug font-semibold tracking-tight text-ink sm:text-xl">
                             {p.title}
                           </h3>
                         </div>
                       </div>
 
-                      <p className="mt-3.5 text-sm leading-relaxed text-muted">{p.tagline}</p>
+                      <p className="mt-2.5 text-[13px] leading-relaxed text-muted sm:mt-3.5 sm:text-sm">{p.tagline}</p>
 
                       {/* Compact output pills */}
-                      <div className="mt-4 flex flex-wrap gap-1.5">
+                      <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
                         {p.deliverables.map((d) => {
                           const PillIcon = d.icon;
                           return (
                             <span
                               key={d.label}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink/85"
+                              className="inline-flex items-center gap-1 rounded-lg border border-rule bg-paper px-2 py-0.5 text-[11px] font-medium text-ink/85 sm:gap-1.5 sm:px-2.5 sm:py-1 sm:text-xs"
                             >
-                              <PillIcon className="h-3.5 w-3.5 text-cobalt" />
+                              <PillIcon className="h-3 w-3 text-cobalt sm:h-3.5 sm:w-3.5" />
                               {d.label}
                             </span>
                           );
@@ -557,15 +747,15 @@ export function AILabPage() {
                       </div>
 
                       {/* Aligned bottom block: Done-for-you strip + CTA */}
-                      <div className="mt-auto space-y-4 pt-5">
-                        <p className="rounded-xl border-l-2 border-cobalt bg-paper-2/85 px-3 py-2 text-xs leading-snug text-ink/80">
+                      <div className="mt-auto space-y-3 pt-3.5 sm:space-y-4 sm:pt-5">
+                        <p className="rounded-xl border-l-2 border-cobalt bg-paper-2/85 px-2.5 py-1.5 text-[11px] leading-snug text-ink/80 sm:px-3 sm:py-2 sm:text-xs">
                           <strong className="font-semibold text-cobalt">Done-for-you:</strong>{" "}
                           {p.doneForYou}
                         </p>
                         <button
                           type="button"
                           onClick={() => setActive(p.id)}
-                          className="btn btn-primary w-full justify-center !py-3 text-sm"
+                          className="btn btn-primary w-full justify-center !py-2.5 text-[13px] sm:!py-3 sm:text-sm"
                         >
                           {isPaused ? "Request live demo" : p.cta}
                           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -576,6 +766,123 @@ export function AILabPage() {
                 </Reveal>
               );
             })}
+          </div>
+
+          {/* PART 2: BRIDGING EDITORIAL HEADER + 2x2 INSTANT DIAGNOSTIC SANDBOXES */}
+          <div id="sandboxes" className="mt-16 border-t border-rule pt-14 sm:mt-20 sm:pt-18">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="eyebrow mb-3 text-cobalt">Live site &amp; ops diagnostics</p>
+                <h2 className="display text-3xl text-ink sm:text-5xl">
+                  Test your <span className="accent-serif">live stack</span>
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  Always-on browser sandboxes with zero email gate — crawl your public docs, inspect raw cURL
+                  SEO &amp; security headers against up to 10 competitors, or model your team&apos;s n8n &amp;
+                  SupportOps ROI in seconds.
+                </p>
+              </div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                Unlimited free runs · No email
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {SANDBOXES.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <Reveal key={s.id} className="h-full min-w-0">
+                    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
+                      {/* Dark Sapphire Gamified Visual Stage (Variation A) */}
+                      <button
+                        type="button"
+                        onClick={() => openSandbox(s.id)}
+                        aria-label={`Open ${s.title}`}
+                        className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-3.5 py-3 text-left text-white focus:outline-none sm:px-6 sm:py-4"
+                      >
+                        <div
+                          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${s.stageAccent} opacity-95`}
+                          aria-hidden="true"
+                        />
+                        <div
+                          className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55"
+                          aria-hidden="true"
+                        />
+
+                        {/* HUD bar */}
+                        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-200">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                            {s.badge}
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+                            <Zap className="h-3 w-3 text-amber-300" />
+                            {s.time}
+                          </span>
+                        </div>
+
+                        {/* Custom Interactive Visualization */}
+                        <div className="relative z-10 mt-1 sm:mt-2">
+                          <SandboxStageVisual id={s.id} />
+                        </div>
+                      </button>
+
+                      {/* Card Body (No numbering, symmetrical single primary CTA) */}
+                      <div className="flex flex-1 flex-col p-4 sm:p-6">
+                        <div className="flex items-center gap-3 sm:gap-3.5">
+                          <span
+                            className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br sm:h-12 sm:w-12 ${s.iconBg} ${s.iconGlow} text-white ring-1 ring-inset ring-white/30 transition-transform duration-300 group-hover:scale-105`}
+                          >
+                            <Icon className="h-4.5 w-4.5 drop-shadow-sm sm:h-5 sm:w-5" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="font-mono text-[10px] font-semibold tracking-wider text-cobalt uppercase sm:text-[11px]">
+                              {s.category}
+                            </p>
+                            <h3 className="mt-0.5 text-base leading-snug font-semibold tracking-tight text-ink sm:text-xl">
+                              {s.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <p className="mt-2.5 text-[13px] leading-relaxed text-muted sm:mt-3.5 sm:text-sm">{s.tagline}</p>
+
+                        <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
+                          {s.deliverables.map((d) => {
+                            const PillIcon = d.icon;
+                            return (
+                              <span
+                                key={d.label}
+                                className="inline-flex items-center gap-1 rounded-lg border border-rule bg-paper px-2 py-0.5 text-[11px] font-medium text-ink/85 sm:gap-1.5 sm:px-2.5 sm:py-1 sm:text-xs"
+                              >
+                                <PillIcon className="h-3 w-3 text-cobalt sm:h-3.5 sm:w-3.5" />
+                                {d.label}
+                              </span>
+                            );
+                          })}
+                        </div>
+
+                        <div className="mt-auto space-y-3 pt-3.5 sm:space-y-4 sm:pt-5">
+                          <p className="rounded-xl border-l-2 border-cobalt bg-paper-2/85 px-2.5 py-1.5 text-[11px] leading-snug text-ink/80 sm:px-3 sm:py-2 sm:text-xs">
+                            <strong className="font-semibold text-cobalt">Done-for-you:</strong>{" "}
+                            {s.doneForYou}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => openSandbox(s.id)}
+                            className="btn btn-primary w-full justify-center !py-2.5 text-[13px] sm:!py-3 sm:text-sm"
+                          >
+                            {s.cta}
+                            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -649,6 +956,25 @@ export function AILabPage() {
       {kbOpen && (
         <Suspense fallback={null}>
           <KbDemoModal open={kbOpen} onClose={() => setKbOpen(false)} />
+        </Suspense>
+      )}
+      {seoModal && (
+        <Suspense fallback={null}>
+          <SeoAuditDemoModal
+            open={Boolean(seoModal)}
+            initialTab={seoModal}
+            onClose={() => setSeoModal(null)}
+          />
+        </Suspense>
+      )}
+      {kbAuditOpen && (
+        <Suspense fallback={null}>
+          <KbAuditDemoModal open={kbAuditOpen} onClose={() => setKbAuditOpen(false)} />
+        </Suspense>
+      )}
+      {roiOpen && (
+        <Suspense fallback={null}>
+          <RoiCalculatorModal open={roiOpen} onClose={() => setRoiOpen(false)} />
         </Suspense>
       )}
     </>

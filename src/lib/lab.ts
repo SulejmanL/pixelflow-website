@@ -1,4 +1,6 @@
-export const LAB_API_BASE = "https://n8n.srv1528732.hstgr.cloud/webhook";
+export const LAB_API_BASE = import.meta.env.DEV
+  ? "/__n8n_webhook"
+  : "https://n8n.srv1528732.hstgr.cloud/webhook";
 
 export const LAB_ENDPOINTS = {
   reels: `${LAB_API_BASE}/reel-demo`,

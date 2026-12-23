@@ -1,5 +1,17 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, Sparkles } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  BookOpenCheck,
+  Calculator,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, PROJECTS, SERVICES, type Service } from "../content";
 import {
   getProjectVisual,
@@ -15,6 +27,15 @@ import { Link } from "../lib/router";
 
 const KbDemoModal = lazy(() =>
   import("../components/KbDemoModal").then((m) => ({ default: m.KbDemoModal })),
+);
+const SeoAuditDemoModal = lazy(() =>
+  import("../components/SeoAuditDemoModal").then((m) => ({ default: m.SeoAuditDemoModal })),
+);
+const KbAuditDemoModal = lazy(() =>
+  import("../components/KbAuditDemoModal").then((m) => ({ default: m.KbAuditDemoModal })),
+);
+const RoiCalculatorModal = lazy(() =>
+  import("../components/RoiCalculatorModal").then((m) => ({ default: m.RoiCalculatorModal })),
 );
 
 const EVERVAULT_META: Record<
@@ -107,6 +128,9 @@ function ServiceJsonLd({ service }: { service: Service }) {
  */
 export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
   const [kbDemoOpen, setKbDemoOpen] = useState(false);
+  const [seoModal, setSeoModal] = useState<"audit" | "compare" | null>(null);
+  const [kbAuditOpen, setKbAuditOpen] = useState(false);
+  const [roiOpen, setRoiOpen] = useState(false);
   const service = SERVICES.find((s) => s.id === serviceId) ?? SERVICES[0];
   const ev = EVERVAULT_META[service.id];
   const vis = SERVICE_VISUALS[service.id];
@@ -172,7 +196,57 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
                 className="btn btn-ghost"
               >
                 <Sparkles className="h-4 w-4 text-cobalt" />
-                Test on your site
+                Test KB bot on your site
+              </button>
+            )}
+            {service.id === "kb" && (
+              <button
+                type="button"
+                onClick={() => setKbAuditOpen(true)}
+                className="btn btn-ghost"
+              >
+                <BookOpenCheck className="h-4 w-4 text-cobalt" />
+                Audit Help Center
+              </button>
+            )}
+            {service.id === "seo" && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSeoModal("audit")}
+                  className="btn btn-ghost"
+                >
+                  <Search className="h-4 w-4 text-cobalt" />
+                  Test SEO on your site
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSeoModal("compare")}
+                  className="btn btn-ghost"
+                >
+                  <BarChart3 className="h-4 w-4 text-cobalt" />
+                  Compare 1–10 competitors
+                </button>
+              </>
+            )}
+            {service.id === "web" && (
+              <button
+                type="button"
+                onClick={() => setSeoModal("audit")}
+                className="btn btn-ghost"
+              >
+                <Search className="h-4 w-4 text-cobalt" />
+                Test headers, speed &amp; SEO
+              </button>
+            )}
+            {(service.id === "cs" || service.id === "ai") && (
+              <button
+                type="button"
+                onClick={() => setRoiOpen(true)}
+                className="btn btn-ghost"
+              >
+                <Calculator className="h-4 w-4 text-cobalt" />
+                Calculate ROI
               </button>
             )}
             {service.id === "ai" && (
@@ -220,10 +294,21 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {service.subs.map((sub, i) => {
               const isReelSub = service.id === "ai" && sub.title === "AI Reels & short video";
-              const showDemoBtn =
+              const isKbQaSub =
                 (service.id === "ai" && sub.title === "AI support assistants") ||
-                (service.id === "kb" && sub.title === "AI-powered updates") ||
-                isReelSub;
+                (service.id === "kb" && sub.title === "AI-powered updates");
+              const isKbAuditSub =
+                (service.id === "kb" && sub.title === "Audit & cleanup") ||
+                (service.id === "seo" && sub.title === "Search-ready help centers");
+              const isSeoAuditSub =
+                (service.id === "seo" && sub.title === "Technical SEO audit") ||
+                (service.id === "web" && sub.title === "Launch & care");
+              const isSeoCompareSub = service.id === "seo" && sub.title === "On-page foundations";
+              const isRoiSub =
+                (service.id === "ai" && sub.title === "Workflow automation") ||
+                (service.id === "cs" && sub.title === "Metrics & reporting");
+              const showDemoBtn =
+                isReelSub || isKbQaSub || isKbAuditSub || isSeoAuditSub || isSeoCompareSub || isRoiSub;
               const subVis = getSubVisual(sub.title, service.id);
               const SubIcon = subVis.icon;
               return (
@@ -250,6 +335,42 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
                           <Sparkles className="h-3.5 w-3.5" />
                           See it in the AI Lab <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
+                      ) : isSeoAuditSub ? (
+                        <button
+                          type="button"
+                          onClick={() => setSeoModal("audit")}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-cobalt/10 px-3.5 py-1.5 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
+                        >
+                          <Search className="h-3.5 w-3.5" />
+                          Run live cURL audit <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      ) : isSeoCompareSub ? (
+                        <button
+                          type="button"
+                          onClick={() => setSeoModal("compare")}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-cobalt/10 px-3.5 py-1.5 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
+                        >
+                          <BarChart3 className="h-3.5 w-3.5" />
+                          Compare 1–10 competitors <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      ) : isKbAuditSub ? (
+                        <button
+                          type="button"
+                          onClick={() => setKbAuditOpen(true)}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-cobalt/10 px-3.5 py-1.5 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
+                        >
+                          <BookOpenCheck className="h-3.5 w-3.5" />
+                          Audit Help Center <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      ) : isRoiSub ? (
+                        <button
+                          type="button"
+                          onClick={() => setRoiOpen(true)}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-cobalt/10 px-3.5 py-1.5 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
+                        >
+                          <Calculator className="h-3.5 w-3.5" />
+                          Estimate team ROI <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
                       ) : (
                         <button
                           type="button"
@@ -482,6 +603,25 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
       {kbDemoOpen && (
         <Suspense fallback={null}>
           <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
+        </Suspense>
+      )}
+      {seoModal && (
+        <Suspense fallback={null}>
+          <SeoAuditDemoModal
+            open={Boolean(seoModal)}
+            initialTab={seoModal}
+            onClose={() => setSeoModal(null)}
+          />
+        </Suspense>
+      )}
+      {kbAuditOpen && (
+        <Suspense fallback={null}>
+          <KbAuditDemoModal open={kbAuditOpen} onClose={() => setKbAuditOpen(false)} />
+        </Suspense>
+      )}
+      {roiOpen && (
+        <Suspense fallback={null}>
+          <RoiCalculatorModal open={roiOpen} onClose={() => setRoiOpen(false)} />
         </Suspense>
       )}
     </>
