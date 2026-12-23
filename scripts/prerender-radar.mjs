@@ -24,7 +24,10 @@ async function loadContent() {
       .replace(/import\s+type\s+[\s\S]*?;\n/g, "")
       .replace(/export\s+\{[\s\S]*?\}\s+from\s+"\.\/contentCore\.ts";\n/g, "")
       .replace(/export\s+type\s+[\s\S]*?;\n\n/g, "")
-      .replace(/:\s*(Service\[\]|ProcessStep\[\]|Project\[\]|PrivacySection\[\])/g, "");
+      .replace(
+        /:\s*(Service\[\]|ProcessStep\[\]|Project\[\]|PrivacySection\[\]|AiLabDemoMeta\[\]|AiLabSandboxMeta\[\])/g,
+        "",
+      );
     const combined = `${coreRaw}\n${detailRaw}`;
     const dataUrl = `data:text/javascript;base64,${Buffer.from(combined, "utf8").toString("base64")}`;
     return await import(dataUrl);
@@ -32,7 +35,16 @@ async function loadContent() {
 }
 
 const content = await loadContent();
-const { SERVICES } = content;
+const {
+  SERVICES,
+  PROJECTS,
+  PROCESS,
+  AI_LAB_DEMOS,
+  AI_LAB_SANDBOXES,
+  EMAIL,
+  CALENDLY_URL,
+  LINKS,
+} = content;
 
 const { renderRoute } = await import(
   pathToFileURL(join(root, "dist-ssr/entry-server.js")).href
@@ -493,6 +505,89 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
 writeFileSync(join(dist, "sitemap.xml"), sitemapXml);
 writeFileSync(join(root, "public/sitemap.xml"), sitemapXml);
 
+// 11. Auto-generated Flo Chat Assistant Knowledge Base (bot-knowledge.txt) & Agent Index (llms.txt)
+// Keeps Pixelbot (Flo) and external AI crawlers automatically in sync with every site push.
+const latestIssue = issues[0];
+const botKnowledgeLines = [
+  `COMPANY: Pixelflow. Tagline: "From manual to flowing".`,
+  `Pixelflow is a founder-led studio for AI & n8n workflow automation, SaaS web design, knowledge base systems, customer support operations (SupportOps) and technical SEO. It works with B2B SaaS teams, SEO and digital agencies, growing SMBs, and operations leaders adopting AI. The approach is practical, verifiable, and zero hype.`,
+  `Website: ${ORIGIN}. Email: ${EMAIL}. Booking: ${CALENDLY_URL} (free 30-minute discovery call).`,
+  `Founder: Sulejman Lekovic (based in Serbia, working worldwide), with 7+ years of experience inside SaaS customer support and operations. LinkedIn: ${LINKS.linkedin} . GitHub: ${LINKS.github} .`,
+  `Certifications: Technical SEO Course (Semrush); Career Essentials in Generative AI (Microsoft and LinkedIn); n8n Academy Beginner Certification.`,
+  ``,
+  `LIVE DEMOS & THE AI LAB (${ORIGIN}/ai-lab):`,
+  `Visitors can test Pixelflow's interactive AI systems and diagnostic sandboxes directly in their browser on ${ORIGIN}/ai-lab (no call required to try them):`,
+  `Generative Done-For-You Demos (1 free test run per widget; when self-serve compute tokens are paused, visitors can request a live video demo on their brand):`,
+  ...AI_LAB_DEMOS.map(
+    (d) =>
+      `- ${d.title} (${d.sticker} on ${ORIGIN}/ai-lab -> "${d.cta}"): ${d.botSummary} Done-for-you delivery: ${d.doneForYou}`,
+  ),
+  `Always-On Live Site, Docs & SupportOps Sandboxes (unlimited free browser runs, zero email gate):`,
+  ...AI_LAB_SANDBOXES.map(
+    (s) =>
+      `- ${s.title} (${s.badge} on ${ORIGIN}/ai-lab -> "${s.cta}"): ${s.botSummary} Done-for-you delivery: ${s.doneForYou}`,
+  ),
+  `- Weekly Radar (🔎 on ${ORIGIN}/radar): weekly curated brief covering practical updates in AI agents, n8n workflow automation, Google Search / SEO, and support tooling.${
+    latestIssue
+      ? ` Latest issue: "${latestIssue.title}" (${latestIssue.weekLabel}, ${ORIGIN}/radar/${latestIssue.slug}) — ${latestIssue.tldr}`
+      : ""
+  }`,
+  `Note on chat stickers: if a visitor sends one of the Pixelflow chat icons (🎬 AI Reels, 📸 Photo -> Ad Pack, 📄 Docs & SOP, 🤖 AI Automations, 🌐 Web & 3D, or 🔎 SEO & Radar), explain that matching live AI Lab tool or service and invite them to try it on /ai-lab or ask a question.`,
+  ``,
+  ...SERVICES.flatMap((s, idx) => [
+    `SERVICE ${idx + 1}: ${s.title.toUpperCase()} (${ORIGIN}${s.path}). ${s.pitch}`,
+    ...s.subs.map((sub) => `- ${sub.title}: ${sub.text}`),
+    `Best for: ${s.bestFor} Tools: ${s.tools.join(", ")}.`,
+    ``,
+  ]),
+  `HOW WE WORK: ${PROCESS.map((p) => `${Number(p.step)} ${p.title}: ${p.text}`).join(" ")}`,
+  ``,
+  `SELECTED WORK (${ORIGIN}/work — additional NDA client details are shared on a call):`,
+  ...PROJECTS.map(
+    (p) =>
+      `- ${p.title} (${p.metric}${p.link ? `, ${p.link.href}` : ""}): ${p.text}`,
+  ),
+  ``,
+  `CONTACT: the visitor can use the "Send a message" button right inside this chat, the "Book a call" button (${CALENDLY_URL}), the contact form on ${ORIGIN}/contact, or email ${EMAIL}.`,
+];
+
+const botKnowledgeTxt = `${botKnowledgeLines.join("\n")}\n`;
+writeFileSync(join(dist, "bot-knowledge.txt"), botKnowledgeTxt);
+writeFileSync(join(root, "public/bot-knowledge.txt"), botKnowledgeTxt);
+
+const allLabTitles = [
+  ...AI_LAB_SANDBOXES.map((s) => s.title),
+  ...AI_LAB_DEMOS.map((d) => d.title),
+].join(", ");
+
+const llmsTxt = `# Pixelflow
+
+> Pixelflow is a founder-led studio that builds n8n and AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO for B2B SaaS teams and growing businesses. Founder: Sulejman Leković, based in Serbia, working worldwide.
+
+## Services
+
+${SERVICES.map((s) => `- [${s.h1}](${ORIGIN}${s.path}): ${s.pitch}`).join("\n")}
+- [All services](${ORIGIN}/services)
+
+## Proof and context
+
+- [Case studies](${ORIGIN}/work): ${PROJECTS.map((p) => p.title).join("; ")}.
+- [About](${ORIGIN}/about): founder background and how Pixelflow works.
+- [AI Lab](${ORIGIN}/ai-lab): live interactive demos and free no-email browser sandboxes — ${allLabTitles}.
+- [Weekly Radar](${ORIGIN}/radar): weekly brief on AI, n8n and Google Search changes.${
+  latestIssue ? ` Latest: [${latestIssue.title}](${ORIGIN}/radar/${latestIssue.slug}).` : ""
+}
+- [Full knowledge brief](${ORIGIN}/bot-knowledge.txt): structured service, AI Lab and case-study knowledge updated on every release.
+- [Privacy Policy](${ORIGIN}/privacy): how the site handles personal data.
+
+## Contact
+
+- [Contact and booking](${ORIGIN}/contact): free 30-minute discovery call or project brief. Email: ${EMAIL}
+`;
+
+writeFileSync(join(dist, "llms.txt"), llmsTxt);
+writeFileSync(join(root, "public/llms.txt"), llmsTxt);
+
 console.log(
-  `Prerendered ${sitemapEntries.length} canonical page(s) + 404.html, and updated sitemap.xml.`,
+  `Prerendered ${sitemapEntries.length} canonical page(s) + 404.html, and updated sitemap.xml, bot-knowledge.txt & llms.txt.`,
 );

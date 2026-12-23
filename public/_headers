@@ -27,6 +27,12 @@
 /pixelbot.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/bot-knowledge.txt
+  Cache-Control: public, max-age=300, stale-while-revalidate=300
+
+/llms.txt
+  Cache-Control: public, max-age=300, stale-while-revalidate=300
+
 /favicon.ico
   Cache-Control: public, max-age=86400
 

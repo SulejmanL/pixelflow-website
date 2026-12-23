@@ -30,7 +30,7 @@ All routes except `/` are lazy-loaded with `React.lazy` + `<Suspense>`:
 - `/privacy` — `PrivacyPage`
 - `*` — `NotFoundPage` (`noindex`)
 
-Single source of truth for service summaries, SEO titles/descriptions, paths, legacy paths, and audiences is `src/contentCore.ts`; detailed service copy, case studies, process steps, and privacy sections live in `src/content.ts`.
+Single source of truth for entry-critical service summaries, SEO titles/descriptions, paths, legacy paths, and audiences is `src/contentCore.ts`; detailed service copy, `AI_LAB_DEMOS`, `AI_LAB_SANDBOXES`, case studies (`PROJECTS`), process steps (`PROCESS`), and privacy sections live in `src/content.ts` (lazy-loaded so the homepage entry bundle stays ~64 kB).
 
 ## Live AI Lab & Interactive Sandboxes
 Built around shared modal shell `src/components/LabModalShell.tsx` and client helpers in `src/lib/lab.ts`:
@@ -56,4 +56,4 @@ What `scripts/prerender-radar.mjs` does:
 - Renders every static route, every `/radar/:slug` issue, and `404.html` using `renderRoute` from `dist-ssr/entry-server.js` (hydrated via `hydrateRoot` in `src/main.tsx`).
 - Injects exact `<title>`, meta description, canonical URL, Open Graph/Twitter cards, and Schema.org JSON-LD (`BreadcrumbList`, etc.).
 - Generates `sitemap.xml` (remember to keep `/privacy` and any new indexable routes included).
-- `public/llms.txt` provides agent-readiness context about services, proof, AI Lab, Radar, and contact.
+- Auto-generates `public/bot-knowledge.txt` (and `dist/bot-knowledge.txt`) + `public/llms.txt` (and `dist/llms.txt`) directly from `src/content.ts` (`SERVICES`, `PROJECTS`, `PROCESS`, `AI_LAB_DEMOS`, `AI_LAB_SANDBOXES`) and the latest issue in `src/data/radar.json`, so Flo (`Pixelflow Bot`) and external AI answer engines learn every site update automatically on deploy.

@@ -26,10 +26,11 @@ Do not modify `bot/*.json` unless explicitly tasked. Current workflows tracked i
   - Treat HTTP `404` or `>= 500` (or network/timeout error) as paused (`LabOfflineError`), showing `LabPausedNotice.tsx` with contact/call fallback.
   - Enforce knowledge text caps (16,000 chars) on both client and server and daily per-IP scan/question budgets in n8n.
 
-## Flo Chat Widget (`public/pixelbot.js`)
+## Flo Chat Widget (`public/pixelbot.js` & `bot/pixelbot-workflow.json`)
 - Loaded across all pages; styled to match Pixelflow's AI-Lab/cobalt/obsidian palette with themed chat stickers and `/pixelbot-avatar.jpg`.
 - Served with `Cache-Control: public, max-age=0, must-revalidate` so updates propagate immediately.
 - Escape any dynamic HTML rendered in messages and use `noopener,noreferrer` for external links.
+- **Auto-updating knowledge (`Znanje` node):** Fetches `https://pixelflow.cloud/bot-knowledge.txt` (with `followRedirect: false`, 4s timeout, and `"COMPANY: Pixelflow"` prefix check) and caches it in `$getWorkflowStaticData('global')` (`s.kbText`, `s.kbFetchedAt`) for 15 minutes (60s backoff on fetch failure), falling back to an embedded `FALLBACK` string. Add any new AI Lab tools, services, or case studies to `src/content.ts` so `npm run build` updates `bot-knowledge.txt` and `llms.txt` automatically.
 
 ## Security Headers & CSP (`public/_headers` & `netlify.toml`)
 Keep both files aligned whenever updating headers, redirects, or external origins:
@@ -56,6 +57,7 @@ Keep both files aligned whenever updating headers, redirects, or external origin
 - `/og-image.png`: `public, max-age=2592000, stale-while-revalidate=2592000`
 - `/logo-*.png`: `public, max-age=86400, stale-while-revalidate=86400`
 - `/apple-touch-icon.png`, `/favicon.ico`, `/favicon.svg`: `public, max-age=86400`
+- `/bot-knowledge.txt`, `/llms.txt`: `public, max-age=300, stale-while-revalidate=300`
 - `/pixelbot.js`: `public, max-age=0, must-revalidate`
 
 ## Privacy, Analytics & Consent

@@ -28,7 +28,16 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF, EMAIL } from "../content";
+import {
+  AI_LAB_DEMOS,
+  AI_LAB_SANDBOXES,
+  BOOK_EXTERNAL,
+  BOOK_HREF,
+  EMAIL,
+  type AiLabDemoMeta,
+  type AiLabSandboxId,
+  type AiLabSandboxMeta,
+} from "../content";
 import { isLabEndpointPaused, LAB_ENDPOINTS, type LabId, type LabStatus } from "../lib/lab";
 import { scrollToSection } from "../lib/router";
 import { Reveal } from "../components/Reveal";
@@ -57,182 +66,119 @@ const RoiCalculatorModal = lazy(() =>
 
 type Pill = { icon: LucideIcon; label: string };
 
-type LabProject = {
-  id: LabId;
-  num: string;
-  category: string;
-  title: string;
+type LabProject = AiLabDemoMeta & {
   icon: LucideIcon;
   iconBg: string;
   iconGlow: string;
   stageAccent: string;
-  time: string;
-  tagline: string;
   deliverables: Pill[];
-  doneForYou: string;
-  cta: string;
 };
 
-type SandboxId = "kb-qa" | "seo-benchmark" | "kb-auditor" | "roi-calc";
+type SandboxId = AiLabSandboxId;
 
-type SandboxProject = {
-  id: SandboxId;
-  badge: string;
-  category: string;
-  title: string;
+type SandboxProject = AiLabSandboxMeta & {
   icon: LucideIcon;
   iconBg: string;
   iconGlow: string;
   stageAccent: string;
-  time: string;
-  tagline: string;
   deliverables: Pill[];
-  doneForYou: string;
-  cta: string;
 };
 
-const PROJECTS: LabProject[] = [
-  {
-    id: "reels",
-    num: "01",
-    category: "Video engine",
-    title: "AI Reels Engine",
+const DEMO_VISUALS: Record<
+  LabId,
+  Pick<LabProject, "icon" | "iconBg" | "iconGlow" | "stageAccent" | "deliverables">
+> = {
+  reels: {
     icon: Clapperboard,
     iconBg: "from-[#f97316] via-[#ec4899] to-[#6366f1]",
     iconGlow: "shadow-[0_10px_24px_-6px_rgba(249,115,22,0.55)]",
     stageAccent: "from-[#f97316]/35 via-[#ec4899]/20 to-[#1448ff]/35",
-    time: "~2 min",
-    tagline: "Paste your URL or product photo and get a ready-to-post 9:16 Reel with native sound.",
     deliverables: [
       { icon: Play, label: "8s 9:16 MP4" },
       { icon: Volume2, label: "Native audio" },
       { icon: Sparkles, label: "3 hooks + copy" },
     ],
-    doneForYou: "Monthly Reels pipeline wired directly to your store or content calendar.",
-    cta: "Try 1 free Reel",
   },
-  {
-    id: "adpack",
-    num: "02",
-    category: "Creative suite",
-    title: "Photo → Ad Pack",
+  adpack: {
     icon: Camera,
     iconBg: "from-[#1448ff] via-[#2563eb] to-[#06b6d4]",
     iconGlow: "shadow-[0_10px_24px_-6px_rgba(20,72,255,0.55)]",
     stageAccent: "from-[#1448ff]/40 via-[#38bdf8]/25 to-[#f97316]/25",
-    time: "~90 sec",
-    tagline: "Drop one plain product photo and unlock studio creatives, a vertical video ad, and copy.",
     deliverables: [
       { icon: ImageIcon, label: "3 studio shots" },
       { icon: Play, label: "9:16 ad video" },
       { icon: Sparkles, label: "Ad headlines" },
     ],
-    doneForYou: "Auto-generates full ad packs for every new product in Shopify or Sheets.",
-    cta: "Unlock free Ad Pack",
   },
-  {
-    id: "sop",
-    num: "03",
-    category: "Docs engine",
-    title: "Voice & Video → SOP",
+  sop: {
     icon: FileText,
     iconBg: "from-[#10b981] via-[#0ea5e9] to-[#1448ff]",
     iconGlow: "shadow-[0_10px_24px_-6px_rgba(16,185,129,0.5)]",
     stageAccent: "from-[#10b981]/35 via-[#38bdf8]/25 to-[#6366f1]/30",
-    time: "~15 sec",
-    tagline: "Turn any screen recording, voice note, or rough notes into a polished Help Center guide.",
     deliverables: [
       { icon: CheckCircle2, label: "Step-by-step" },
       { icon: Sparkles, label: "Edge-case FAQ" },
       { icon: FileText, label: "1-click Markdown" },
     ],
-    doneForYou: "Turns Loom, Zoom, or Slack updates into live Notion, Guru, or Help Center docs.",
-    cta: "Generate free SOP",
   },
-];
+};
 
-const SANDBOXES: SandboxProject[] = [
-  {
-    id: "kb-qa",
-    badge: "FREE · NO EMAIL",
-    category: "Support & Docs Engine",
-    title: "Website Knowledge Base Q&A",
+const SANDBOX_VISUALS: Record<
+  SandboxId,
+  Pick<SandboxProject, "icon" | "iconBg" | "iconGlow" | "stageAccent" | "deliverables">
+> = {
+  "kb-qa": {
     icon: Globe,
     iconBg: "from-[#1448ff] via-[#0ea5e9] to-[#10b981]",
     iconGlow: "shadow-[0_10px_24px_-6px_rgba(20,72,255,0.5)]",
     stageAccent: "from-[#1448ff]/40 via-[#0ea5e9]/25 to-[#10b981]/35",
-    time: "~5 sec",
-    tagline:
-      "Crawl up to 12 public pages (or upload .txt / .md notes) and test an AI support assistant grounded strictly in your docs.",
     deliverables: [
       { icon: Globe, label: "12-page crawl" },
       { icon: ShieldCheck, label: "Zero guessing" },
       { icon: FileText, label: ".md / .txt fallback" },
     ],
-    doneForYou: "Full help center assistant wired to Intercom, Zendesk, Slack, or your site.",
-    cta: "Test KB bot on your site",
   },
-  {
-    id: "seo-benchmark",
-    badge: "FREE · NO EMAIL",
-    category: "Technical SEO & Web Engine",
-    title: "cURL SEO & Peer Benchmark",
+  "seo-benchmark": {
     icon: Search,
     iconBg: "from-[#0ea5e9] via-[#1448ff] to-[#14b8a6]",
     iconGlow: "shadow-[0_10px_24px_-6px_rgba(14,165,233,0.5)]",
     stageAccent: "from-[#0ea5e9]/40 via-[#1448ff]/30 to-[#14b8a6]/35",
-    time: "~3 sec",
-    tagline:
-      "Inspect raw HTML meta tags, Schema JSON-LD, and security headers — or benchmark side-by-side against 1–10 competitors.",
     deliverables: [
       { icon: Search, label: "cURL + Vitals" },
       { icon: BarChart3, label: "1–10 peer matrix" },
       { icon: Sparkles, label: "Auto-find + CSV" },
     ],
-    doneForYou: "Direct code fixes for SPA prerendering, Schema JSON-LD, Core Web Vitals & headers.",
-    cta: "Launch SEO & Peer Benchmark",
   },
-  {
-    id: "kb-auditor",
-    badge: "FREE · NO EMAIL",
-    category: "Knowledge Base Hygiene",
-    title: "Help Center & RAG Auditor",
+  "kb-auditor": {
     icon: BookOpenCheck,
     iconBg: "from-[#0284c7] via-[#1448ff] to-[#6366f1]",
     iconGlow: "shadow-[0_10px_24px_-6px_rgba(2,132,199,0.5)]",
     stageAccent: "from-[#0284c7]/40 via-[#1448ff]/25 to-[#6366f1]/35",
-    time: "~5 sec",
-    tagline:
-      "Scan up to 12 docs articles (or Markdown cards) for H2/H3 RAG chunking, thin stubs, and search meta gaps before AI rollout.",
     deliverables: [
       { icon: Layers, label: "RAG chunk grade" },
       { icon: CheckCircle2, label: "Thin card scan" },
       { icon: FileText, label: "Instant .md mode" },
     ],
-    doneForYou: "Zero-loss Guru/Zendesk/Intercom migrations + Slack-to-KB auto-draft bots.",
-    cta: "Audit your Help Center",
   },
-  {
-    id: "roi-calc",
-    badge: "INSTANT · ZERO HYPE",
-    category: "SupportOps & n8n Planner",
-    title: "SupportOps & n8n ROI Calculator",
+  "roi-calc": {
     icon: Calculator,
     iconBg: "from-[#10b981] via-[#0ea5e9] to-[#1448ff]",
     iconGlow: "shadow-[0_10px_24px_-6px_rgba(16,185,129,0.5)]",
     stageAccent: "from-[#10b981]/35 via-[#0ea5e9]/25 to-[#1448ff]/35",
-    time: "Instant",
-    tagline:
-      "Model monthly team hours and SaaS spend reclaimed via Tier-1 KB deflection, automated WBR reporting, and self-hosted n8n.",
     deliverables: [
       { icon: Clock, label: "Tier-1 deflection" },
       { icon: Workflow, label: "Automated WBRs" },
       { icon: DollarSign, label: "Zapier vs. n8n" },
     ],
-    doneForYou: "End-to-end Intercom/Zendesk triage, live WBR dashboards & Docker n8n pipelines.",
-    cta: "Calculate your ROI",
   },
-];
+};
+
+const PROJECTS: LabProject[] = AI_LAB_DEMOS.map((d) => ({ ...d, ...DEMO_VISUALS[d.id] }));
+
+const SANDBOXES: SandboxProject[] = AI_LAB_SANDBOXES.map((s) => ({
+  ...s,
+  ...SANDBOX_VISUALS[s.id],
+}));
 
 const STEPS = [
   {

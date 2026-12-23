@@ -11,6 +11,131 @@ export {
   type ServiceSummary,
 } from "./contentCore.ts";
 
+export type AiLabDemoId = "reels" | "adpack" | "sop";
+export type AiLabSandboxId = "kb-qa" | "seo-benchmark" | "kb-auditor" | "roi-calc";
+
+export type AiLabDemoMeta = {
+  id: AiLabDemoId;
+  num: string;
+  sticker: string;
+  category: string;
+  title: string;
+  time: string;
+  tagline: string;
+  doneForYou: string;
+  cta: string;
+  botSummary: string;
+};
+
+export type AiLabSandboxMeta = {
+  id: AiLabSandboxId;
+  badge: string;
+  category: string;
+  title: string;
+  time: string;
+  tagline: string;
+  doneForYou: string;
+  cta: string;
+  botSummary: string;
+};
+
+export const AI_LAB_DEMOS: AiLabDemoMeta[] = [
+  {
+    id: "reels",
+    num: "01",
+    sticker: "🎬",
+    category: "Video engine",
+    title: "AI Reels Engine",
+    time: "~2 min",
+    tagline: "Paste your URL or product photo and get a ready-to-post 9:16 Reel with native sound.",
+    doneForYou: "Monthly Reels pipeline wired directly to your store or content calendar.",
+    cta: "Try 1 free Reel",
+    botSummary:
+      "Paste a website URL, short brief, or product photo to generate 3 scroll-stopping hooks, a shot plan, social caption, and an 8-second 9:16 MP4 Reel with native audio.",
+  },
+  {
+    id: "adpack",
+    num: "02",
+    sticker: "📸",
+    category: "Creative suite",
+    title: "Photo → Ad Pack",
+    time: "~90 sec",
+    tagline: "Drop one plain product photo and unlock studio creatives, a vertical video ad, and copy.",
+    doneForYou: "Auto-generates full ad packs for every new product in Shopify or Sheets.",
+    cta: "Unlock free Ad Pack",
+    botSummary:
+      "Upload one plain product photo to generate 3 studio/lifestyle ad creatives, ad headlines and primary copy, plus a 9:16 vertical video ad.",
+  },
+  {
+    id: "sop",
+    num: "03",
+    sticker: "📄",
+    category: "Docs engine",
+    title: "Voice & Video → SOP",
+    time: "~15 sec",
+    tagline: "Turn any screen recording, voice note, or rough notes into a polished Help Center guide.",
+    doneForYou: "Turns Loom, Zoom, or Slack updates into live Notion, Guru, or Help Center docs.",
+    cta: "Generate free SOP",
+    botSummary:
+      "Upload a short screen recording or voice note (up to 8 MB / ~60s) or paste rough process notes (or click \"Use a sample\") to generate a polished Help Center article, Internal SOP, or Onboarding Guide with edge-case FAQs and 1-click Markdown copy in ~15 seconds.",
+  },
+];
+
+export const AI_LAB_SANDBOXES: AiLabSandboxMeta[] = [
+  {
+    id: "kb-qa",
+    badge: "FREE · NO EMAIL",
+    category: "Support & Docs Engine",
+    title: "Website Knowledge Base Q&A",
+    time: "~5 sec",
+    tagline:
+      "Crawl up to 12 public pages (or upload .txt / .md notes) and test an AI support assistant grounded strictly in your docs.",
+    doneForYou: "Full help center assistant wired to Intercom, Zendesk, Slack, or your site.",
+    cta: "Test KB bot on your site",
+    botSummary:
+      "Free, no-email browser sandbox (also available from /services -> \"Test on your site\"). Crawl up to 12 public website or Help Center pages (or paste/upload .txt or .md notes) and ask questions answered strictly from those docs with zero guessing.",
+  },
+  {
+    id: "seo-benchmark",
+    badge: "FREE · NO EMAIL",
+    category: "Technical SEO & Web Engine",
+    title: "cURL SEO & Peer Benchmark",
+    time: "~3 sec",
+    tagline:
+      "Inspect raw HTML meta tags, Schema JSON-LD, and security headers — or benchmark side-by-side against 1–10 competitors.",
+    doneForYou: "Direct code fixes for SPA prerendering, Schema JSON-LD, Core Web Vitals & headers.",
+    cta: "Launch SEO & Peer Benchmark",
+    botSummary:
+      "Free, no-email technical SEO auditor. Inspects raw server/cURL HTML meta tags, headings, Schema.org JSON-LD, Core Web Vitals, and HTTP security headers, or benchmarks a site side-by-side against 1 to 10 competitors (with auto-find peers, CSV, and multi-sheet .xlsx Excel report export).",
+  },
+  {
+    id: "kb-auditor",
+    badge: "FREE · NO EMAIL",
+    category: "Knowledge Base Hygiene",
+    title: "Help Center & RAG Auditor",
+    time: "~5 sec",
+    tagline:
+      "Scan up to 12 docs articles (or Markdown cards) for H2/H3 RAG chunking, thin stubs, and search meta gaps before AI rollout.",
+    doneForYou: "Zero-loss Guru/Zendesk/Intercom migrations + Slack-to-KB auto-draft bots.",
+    cta: "Audit your Help Center",
+    botSummary:
+      "Free, no-email knowledge base AI-readiness auditor. Scans up to 12 public Help Center articles (or pasted/uploaded Markdown cards) for H2/H3 RAG chunk structure, thin stub articles, and search metadata gaps before rolling out AI agents, with multi-sheet .xlsx Excel audit export.",
+  },
+  {
+    id: "roi-calc",
+    badge: "INSTANT · ZERO HYPE",
+    category: "SupportOps & n8n Planner",
+    title: "SupportOps & n8n ROI Calculator",
+    time: "Instant",
+    tagline:
+      "Model monthly team hours and SaaS spend reclaimed via Tier-1 KB deflection, automated WBR reporting, and self-hosted n8n.",
+    doneForYou: "End-to-end Intercom/Zendesk triage, live WBR dashboards & Docker n8n pipelines.",
+    cta: "Calculate your ROI",
+    botSummary:
+      "Instant interactive planner with no email required. Models monthly support hours and SaaS spend saved through Tier-1 knowledge base ticket deflection, automated WBR reporting, and migrating Zapier tasks to self-hosted or cloud n8n, with downloadable multi-sheet .xlsx Excel ROI model.",
+  },
+];
+
 export type ServiceFaq = {
   q: string;
   a: string;

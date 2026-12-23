@@ -4,19 +4,20 @@
 
 ## Services
 
-- [AI & n8n Workflow Automation](https://pixelflow.cloud/ai-automations): n8n pipelines, docs-grounded AI support assistants, Slack bots and automated reporting.
-- [SaaS Web Design & Fast React Websites](https://pixelflow.cloud/web-design): React, Vite and Tailwind marketing sites built for Core Web Vitals.
-- [Knowledge Base Migration & AI-Synced Docs](https://pixelflow.cloud/knowledge-base): help center audits, migrations (Guru, Zendesk, Intercom, Notion) and Slack-to-KB draft automation.
-- [Customer Support Operations Consulting](https://pixelflow.cloud/support-operations): triage and escalation design, helpdesk integrations and WBR dashboards.
-- [Technical SEO Audits & On-Page Foundations](https://pixelflow.cloud/technical-seo): crawlability, Core Web Vitals, Schema.org and search-ready help centers.
+- [AI & n8n Workflow Automation Services](https://pixelflow.cloud/ai-automations): Turn repetitive manual work into n8n and AI workflows that run reliably on their own.
+- [SaaS Web Design & Fast React Websites](https://pixelflow.cloud/web-design): Fast, modern marketing websites built to convert buyers and pass Core Web Vitals.
+- [Knowledge Base Migration & AI-Synced Docs](https://pixelflow.cloud/knowledge-base): Search-ready documentation your customers, support agents and AI bots can actually trust.
+- [Customer Support Operations Consulting](https://pixelflow.cloud/support-operations): Support workflows, triage rules and helpdesk tooling that stay fast as ticket volume grows.
+- [Technical SEO Audits & On-Page Foundations](https://pixelflow.cloud/technical-seo): A fast, crawlable, schema-rich site that search engines and AI answer engines understand.
 - [All services](https://pixelflow.cloud/services)
 
 ## Proof and context
 
-- [Case studies](https://pixelflow.cloud/work): ~600-card Guru knowledge base migration, Slack automations, WBR reporting dashboard.
+- [Case studies](https://pixelflow.cloud/work): Knowledge base migration & Slack auto-draft bot; Containerized Slack support & ops automations; Unified WBR reporting & support operations dashboard; Docs-grounded AI customer support assistant; WanderCheap — fast travel & transit guide.
 - [About](https://pixelflow.cloud/about): founder background and how Pixelflow works.
-- [AI Lab](https://pixelflow.cloud/ai-lab): live interactive demos including the instant Website Knowledge Base Q&A sandbox, Video-to-SOP generator, Photo-to-Ad-Pack suite, and AI Reels engine.
-- [Weekly Radar](https://pixelflow.cloud/radar): weekly brief on AI, n8n and Google Search changes.
+- [AI Lab](https://pixelflow.cloud/ai-lab): live interactive demos and free no-email browser sandboxes — Website Knowledge Base Q&A, cURL SEO & Peer Benchmark, Help Center & RAG Auditor, SupportOps & n8n ROI Calculator, AI Reels Engine, Photo → Ad Pack, Voice & Video → SOP.
+- [Weekly Radar](https://pixelflow.cloud/radar): weekly brief on AI, n8n and Google Search changes. Latest: [Weekly Radar #01: Google Core Update, n8n 3.x & Zendesk AI Migration](https://pixelflow.cloud/radar/2026-w51).
+- [Full knowledge brief](https://pixelflow.cloud/bot-knowledge.txt): structured service, AI Lab and case-study knowledge updated on every release.
 - [Privacy Policy](https://pixelflow.cloud/privacy): how the site handles personal data.
 
 ## Contact

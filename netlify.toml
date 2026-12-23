@@ -65,6 +65,16 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
+  for = "/bot-knowledge.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=300"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=300"
+
+[[headers]]
   for = "/favicon.ico"
   [headers.values]
     Cache-Control = "public, max-age=86400"

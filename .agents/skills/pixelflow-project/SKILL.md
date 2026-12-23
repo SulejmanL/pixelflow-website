@@ -24,8 +24,8 @@ Read the detailed references only when the task touches those areas:
    `npm run sync` (runs `git pull --rebase --autostash origin master`).
 2. **Inspect only what's needed** — exclude `node_modules/`, `dist/`, `dist-ssr/`, and `archive/`. Do not touch `archive/`, `.stitch/`, or `bot/` unless explicitly asked.
 3. **Preserve existing architecture & single sources of truth**:
-   - Site copy, services, case studies, links, and booking URL live in `src/contentCore.ts` and `src/content.ts`.
-   - Routes and per-route SEO metadata live in `src/App.tsx` and are mirrored in `scripts/prerender-radar.mjs` (plus `public/llms.txt` when adding major public pages or features).
+   - Site copy, services, AI Lab tools (`AI_LAB_DEMOS`, `AI_LAB_SANDBOXES`), case studies, links, and booking URL live in `src/contentCore.ts` (entry-critical summaries only!) and `src/content.ts` (lazy-loaded full copy — keep bulky metadata here so entry JS stays slim).
+   - Routes and per-route SEO metadata live in `src/App.tsx` and are mirrored in `scripts/prerender-radar.mjs` (which also auto-generates `public/bot-knowledge.txt` for Flo and `public/llms.txt` for external AI crawlers on every `npm run build`).
    - Security and cache headers MUST stay in sync between `public/_headers` (Cloudflare Workers static assets) and `netlify.toml`.
 4. **Build & verify** before finishing or pushing:
    - `npm run lint` (`eslint .`)

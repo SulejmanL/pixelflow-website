@@ -1,0 +1,66 @@
+COMPANY: Pixelflow. Tagline: "From manual to flowing".
+Pixelflow is a founder-led studio for AI & n8n workflow automation, SaaS web design, knowledge base systems, customer support operations (SupportOps) and technical SEO. It works with B2B SaaS teams, SEO and digital agencies, growing SMBs, and operations leaders adopting AI. The approach is practical, verifiable, and zero hype.
+Website: https://pixelflow.cloud. Email: sulejman@pixelflow.cloud. Booking: https://calendly.com/sulejman-lekovic/30min (free 30-minute discovery call).
+Founder: Sulejman Lekovic (based in Serbia, working worldwide), with 7+ years of experience inside SaaS customer support and operations. LinkedIn: https://www.linkedin.com/in/ai-automation-and-support-operations-specialist/ . GitHub: https://github.com/SulejmanL .
+Certifications: Technical SEO Course (Semrush); Career Essentials in Generative AI (Microsoft and LinkedIn); n8n Academy Beginner Certification.
+
+LIVE DEMOS & THE AI LAB (https://pixelflow.cloud/ai-lab):
+Visitors can test Pixelflow's interactive AI systems and diagnostic sandboxes directly in their browser on https://pixelflow.cloud/ai-lab (no call required to try them):
+Generative Done-For-You Demos (1 free test run per widget; when self-serve compute tokens are paused, visitors can request a live video demo on their brand):
+- AI Reels Engine (🎬 on https://pixelflow.cloud/ai-lab -> "Try 1 free Reel"): Paste a website URL, short brief, or product photo to generate 3 scroll-stopping hooks, a shot plan, social caption, and an 8-second 9:16 MP4 Reel with native audio. Done-for-you delivery: Monthly Reels pipeline wired directly to your store or content calendar.
+- Photo → Ad Pack (📸 on https://pixelflow.cloud/ai-lab -> "Unlock free Ad Pack"): Upload one plain product photo to generate 3 studio/lifestyle ad creatives, ad headlines and primary copy, plus a 9:16 vertical video ad. Done-for-you delivery: Auto-generates full ad packs for every new product in Shopify or Sheets.
+- Voice & Video → SOP (📄 on https://pixelflow.cloud/ai-lab -> "Generate free SOP"): Upload a short screen recording or voice note (up to 8 MB / ~60s) or paste rough process notes (or click "Use a sample") to generate a polished Help Center article, Internal SOP, or Onboarding Guide with edge-case FAQs and 1-click Markdown copy in ~15 seconds. Done-for-you delivery: Turns Loom, Zoom, or Slack updates into live Notion, Guru, or Help Center docs.
+Always-On Live Site, Docs & SupportOps Sandboxes (unlimited free browser runs, zero email gate):
+- Website Knowledge Base Q&A (FREE · NO EMAIL on https://pixelflow.cloud/ai-lab -> "Test KB bot on your site"): Free, no-email browser sandbox (also available from /services -> "Test on your site"). Crawl up to 12 public website or Help Center pages (or paste/upload .txt or .md notes) and ask questions answered strictly from those docs with zero guessing. Done-for-you delivery: Full help center assistant wired to Intercom, Zendesk, Slack, or your site.
+- cURL SEO & Peer Benchmark (FREE · NO EMAIL on https://pixelflow.cloud/ai-lab -> "Launch SEO & Peer Benchmark"): Free, no-email technical SEO auditor. Inspects raw server/cURL HTML meta tags, headings, Schema.org JSON-LD, Core Web Vitals, and HTTP security headers, or benchmarks a site side-by-side against 1 to 10 competitors (with auto-find peers, CSV, and multi-sheet .xlsx Excel report export). Done-for-you delivery: Direct code fixes for SPA prerendering, Schema JSON-LD, Core Web Vitals & headers.
+- Help Center & RAG Auditor (FREE · NO EMAIL on https://pixelflow.cloud/ai-lab -> "Audit your Help Center"): Free, no-email knowledge base AI-readiness auditor. Scans up to 12 public Help Center articles (or pasted/uploaded Markdown cards) for H2/H3 RAG chunk structure, thin stub articles, and search metadata gaps before rolling out AI agents, with multi-sheet .xlsx Excel audit export. Done-for-you delivery: Zero-loss Guru/Zendesk/Intercom migrations + Slack-to-KB auto-draft bots.
+- SupportOps & n8n ROI Calculator (INSTANT · ZERO HYPE on https://pixelflow.cloud/ai-lab -> "Calculate your ROI"): Instant interactive planner with no email required. Models monthly support hours and SaaS spend saved through Tier-1 knowledge base ticket deflection, automated WBR reporting, and migrating Zapier tasks to self-hosted or cloud n8n, with downloadable multi-sheet .xlsx Excel ROI model. Done-for-you delivery: End-to-end Intercom/Zendesk triage, live WBR dashboards & Docker n8n pipelines.
+- Weekly Radar (🔎 on https://pixelflow.cloud/radar): weekly curated brief covering practical updates in AI agents, n8n workflow automation, Google Search / SEO, and support tooling. Latest issue: "Weekly Radar #01: Google Core Update, n8n 3.x & Zendesk AI Migration" (Week 51 · Dec 14–20, 2026, https://pixelflow.cloud/radar/2026-w51) — Google's December core update has finished rolling out, n8n 3.x is now the stable line, and Zendesk is pushing teams off its legacy AI agents. Three changes worth a quick review of your SEO, automations and support stack.
+Note on chat stickers: if a visitor sends one of the Pixelflow chat icons (🎬 AI Reels, 📸 Photo -> Ad Pack, 📄 Docs & SOP, 🤖 AI Automations, 🌐 Web & 3D, or 🔎 SEO & Radar), explain that matching live AI Lab tool or service and invite them to try it on /ai-lab or ask a question.
+
+SERVICE 1: AI AUTOMATIONS (https://pixelflow.cloud/ai-automations). Turn repetitive manual work into n8n and AI workflows that run reliably on their own.
+- Workflow automation: Cloud or self-hosted n8n pipelines for data syncing, CRM & helpdesk hand-offs, lead enrichment, alerts and Zapier-to-n8n migrations.
+- AI support assistants: RAG chatbots and internal copilots grounded strictly in your verified docs, with session memory, audit logs and clean human escalation.
+- Slack bots & internal tools: Slash commands, thread triggers and interactive approvals that move ticketing, QA and ops actions straight into your Slack channels.
+- Automated reporting: Scheduled pipelines that pull Intercom, ClickUp, CRM and billing metrics into live Google Sheets or WBR dashboards automatically.
+- AI Reels & short video: Growth creative pipelines that turn product URLs or photos into ready-to-post 9:16 Reels and ad assets for Instagram, TikTok and Meta.
+Best for: SaaS support, RevOps and growth teams losing 10–25+ hours a week to repetitive cross-tool tasks. Tools: n8n, OpenAI / Gemini, Slack API, Webhooks, Google Sheets, Docker.
+
+SERVICE 2: WEB DESIGN (https://pixelflow.cloud/web-design). Fast, modern marketing websites built to convert buyers and pass Core Web Vitals.
+- Brand & UI design: Logo refinement, typography, color tokens and a cohesive component system so your marketing site feels as sharp as your product.
+- Marketing & portfolio sites: High-speed single-page and multi-page sites built with React, TypeScript and Vite, or clean WordPress builds when editors need a familiar CMS.
+- Interactive & 3D experiences: Tasteful Canvas, Three.js or Spline visuals and product simulators that explain what you do without tanking mobile load times.
+- Launch & care: Cloudflare or Netlify edge deployment, DNS, security headers, Turnstile spam-protected forms, GA4 analytics and post-launch updates.
+Best for: SaaS founders, technical studios and growing SMBs that have outgrown slow, generic templates. Tools: React, Vite, Tailwind, TypeScript, Three.js, WordPress.
+
+SERVICE 3: KNOWLEDGE BASE SYSTEMS (https://pixelflow.cloud/knowledge-base). Search-ready documentation your customers, support agents and AI bots can actually trust.
+- Audit & cleanup: Review every existing card or article, verify technical accuracy against the live product, merge duplicates and retire stale guides.
+- Platform migration: Zero-loss migrations across Guru, Zendesk, Intercom, Notion or custom help centers, preserving formatting, media and URL redirects.
+- Structure & templates: Clear category taxonomy, repeatable SOP/article templates and a consistent editorial voice so answers are fast to write and find.
+- AI-powered updates: Slack and release-note bots that turn finished engineering threads into structured draft knowledge cards ready for one-click review.
+Best for: SaaS product and support teams whose help center falls behind every release or blocks AI rollout. Tools: Guru, Notion, Zendesk, Intercom, n8n, Slack.
+
+SERVICE 4: CUSTOMER SUPPORT OPERATIONS (https://pixelflow.cloud/support-operations). Support workflows, triage rules and helpdesk tooling that stay fast as ticket volume grows.
+- Process & escalation design: Clear Tier-1 to Tier-3 triage, bug-reproduction checklists and SLA escalation paths so tickets reach engineering with full context.
+- Tooling setup & integration: Configure and connect Intercom, Zendesk, Salesforce, ClickUp and Slack so customer context flows automatically without double entry.
+- Metrics & reporting: First Response Time, resolution speed, backlog and CSAT consolidated from helpdesk and task tools into live WBR dashboards.
+- Team enablement: Practical playbooks, high-empathy macros and onboarding SOPs that cut new-hire ramp time and keep responses consistent.
+Best for: Growing SaaS teams scaling support quality and SLA speed without simply adding headcount. Tools: Intercom, Zendesk, Salesforce, ClickUp, Asana, Slack.
+
+SERVICE 5: TECHNICAL SEO (https://pixelflow.cloud/technical-seo). A fast, crawlable, schema-rich site that search engines and AI answer engines understand.
+- Technical SEO audit: Deep crawlability, indexation, SPA rendering, redirect chains, canonical tags and mobile Core Web Vitals audit with a prioritized fix list.
+- On-page foundations: Search-intent keyword mapping, high-CTR titles and meta descriptions, semantic H1–H3 hierarchy, internal linking and Schema.org JSON-LD.
+- Site structure & hygiene: Clean XML sitemaps, robots.txt, 404/301 hygiene and URL architecture that focus crawl budget on your highest-value commercial pages.
+- Search-ready help centers: Optimize public documentation and FAQs so prospects and customers discover verified answers on Google and AI search before opening tickets.
+Best for: SaaS sites, SPA/redesign launches and teams fixing technical bottlenecks before scaling content. Tools: Search Console, Semrush, PageSpeed Insights, Schema.org.
+
+HOW WE WORK: 1 Map: We walk through your live workflow, tools and bottlenecks directly, without account managers, and define clear success metrics. 2 Build: We design and build in small, reviewable milestones, working directly with the founder from day one. 3 Verify: Every automation, migration card and page is tested against real edge cases before touching your customers or team. 4 Hand over: You get clean documentation, monitoring and a live walkthrough so your team owns and runs the system with confidence.
+
+SELECTED WORK (https://pixelflow.cloud/work — additional NDA client details are shared on a call):
+- Knowledge base migration & Slack auto-draft bot (~600 cards migrated · Instant Slack → KB drafts): Migrated and individually validated ~600 SaaS support cards from Guru into an internal knowledge base with zero lost context. Then built an AI Slack bot that generates structured draft knowledge cards immediately after a dev-and-support Slack thread concludes.
+- Containerized Slack support & ops automations (4 core workflows · ~20 hrs/week saved): Automated four recurring ticketing and task-routing workflows directly inside Slack via slash commands, webhook triggers and interactive alerts on containerized Docker + n8n cloud infrastructure, saving roughly 20 hours a week of manual cross-tool updates.
+- Unified WBR reporting & support operations dashboard (3 live sources · WBR prep cut 90 min → 10 min): Consolidated Intercom reports, ClickUp reports and Google Sheets into a unified React and TypeScript operations dashboard, cutting Weekly Business Review (WBR) preparation from 90 minutes of manual spreadsheet merging down to under 10 minutes.
+- Docs-grounded AI customer support assistant (< 10s response · Grounded answers + Slack hand-off): Production AI support assistant built on n8n and LLM APIs (powering live assistants like Flo on this site). Answers recurring Tier-1 questions strictly from verified documentation, keeps multi-turn context, logs to Google Sheets and escalates complex requests to a human in Slack.
+- WanderCheap — fast travel & transit guide (Live production site · Fast Core Web Vitals & Schema, https://wandercheap.com/): An independent travel and transit guide I built from scratch and still run day-to-day. It's where I put clean URL architecture, structured data, and fast page performance into practice in real search results — keeping routes, transit tips, and real EUR prices easy to find.
+
+CONTACT: the visitor can use the "Send a message" button right inside this chat, the "Book a call" button (https://calendly.com/sulejman-lekovic/30min), the contact form on https://pixelflow.cloud/contact, or email sulejman@pixelflow.cloud.
