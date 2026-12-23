@@ -5,12 +5,13 @@ import {
   Check,
   CheckCircle2,
   Clock,
-  Copy,
   DollarSign,
+  Download,
   RotateCcw,
   Workflow,
 } from "lucide-react";
 import { Link } from "../lib/router";
+import { downloadXlsx } from "../lib/xlsxExport";
 import { LabModalShell } from "./LabModalShell";
 
 type Preset = {
@@ -138,21 +139,51 @@ export function RoiCalculatorModal({
     setCopied(false);
   };
 
-  const copySummary = async () => {
-    const lines = [
-      "# Pixelflow SupportOps & n8n Automation ROI Estimate",
-      `- **Inputs:** ${tickets.toLocaleString()} tickets/mo (${tier1Pct}% repeatable Tier-1 @ ${handleMin} min), ${opsHrsWeek} hrs/wk manual WBR & triage ops, ${zapierTasks.toLocaleString()} Zapier tasks/mo, $${hourlyRate}/hr team cost`,
-      `- **Hours Reclaimed:** ~${totalHoursMo} hrs/month (${deflectionHoursMo}h KB/AI deflection + ${opsHoursSavedMo}h ops/WBR automation)`,
-      `- **Platform Bill Savings:** ~$${zapierSavingsMo.toLocaleString()}/month (Zapier -> self-hosted n8n)`,
-      `- **Estimated Total Impact:** ~$${totalMonthlySavings.toLocaleString()}/month (~$${totalAnnualSavings.toLocaleString()}/year)`,
-    ];
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      // ignore clipboard restriction
-    }
+  const exportRoiExcel = () => {
+    downloadXlsx("pixelflow-supportops-n8n-roi", [
+      {
+        name: "ROI Model & Savings",
+        columns: [
+          { header: "Category", width: 22 },
+          { header: "Parameter / Metric", width: 38 },
+          { header: "Value", width: 18 },
+          { header: "Unit & Methodology Notes", width: 48 },
+        ],
+        rows: [
+          [{ value: "Team Inputs", tone: "bold" as const }, "Monthly Support Tickets", tickets, "tickets / month"],
+          ["Team Inputs", "Repeatable Tier-1 Share", `${tier1Pct}%`, `${tier1Tickets.toLocaleString()} repeatable Tier-1 tickets / month`],
+          ["Team Inputs", "Average Handle Time (AHT)", handleMin, "minutes per Tier-1 ticket"],
+          ["Team Inputs", "Manual WBR & Cross-Tool Ops", opsHrsWeek, "hours / week spent on CSV exports & triage syncs"],
+          ["Team Inputs", "Monthly Zapier Tasks", zapierTasks, "tasks / month"],
+          ["Team Inputs", "Loaded Team Hourly Cost", `$${hourlyRate}`, "USD / hour"],
+          [{ value: "Projected Savings", tone: "bold" as const }, "Tier-1 Tickets Deflected (45% conservative)", deflectedTickets, "tickets / month answered via cleaned KB + grounded AI"],
+          ["Projected Savings", "Support Hours Saved via KB + AI", deflectionHoursMo, "hours / month reclaimed"],
+          ["Projected Savings", "Ops & WBR Hours Reclaimed (75% automated)", opsHoursSavedMo, "hours / month reclaimed across Intercom/Zendesk, ClickUp & Sheets"],
+          ["Projected Savings", "Total Team Hours Reclaimed", totalHoursMo, "total hours / month"],
+          ["Projected Savings", "Monthly Labor Value Reclaimed", `$${laborValueMo.toLocaleString()}`, `${totalHoursMo} hrs × $${hourlyRate}/hr`],
+          ["Projected Savings", "Zapier -> Self-Hosted n8n Bill Savings", `$${zapierSavingsMo.toLocaleString()}`, "vs. ~$25/mo containerized Docker + n8n VPS"],
+          [{ value: "Net Impact", tone: "accent" as const }, { value: "Estimated Monthly Net Impact", tone: "accent" as const }, { value: `$${totalMonthlySavings.toLocaleString()}`, tone: "pass" as const }, "USD / month combined labor + SaaS bill savings"],
+          [{ value: "Net Impact", tone: "accent" as const }, { value: "Estimated Annual Net Impact", tone: "accent" as const }, { value: `$${totalAnnualSavings.toLocaleString()}`, tone: "pass" as const }, "USD / year conservative 12-month impact"],
+        ],
+      },
+      {
+        name: "Priority Blueprint",
+        columns: [
+          { header: "Priority", width: 14 },
+          { header: "Recommended Pixelflow System", width: 38 },
+          { header: "Projected Monthly Impact", width: 52 },
+          { header: "Service URL", width: 36 },
+        ],
+        rows: recommendations.map((rec, idx) => [
+          `PRIORITY 0${idx + 1}`,
+          rec.title,
+          rec.impact,
+          `https://pixelflow.cloud${rec.path}`,
+        ]),
+      },
+    ]);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
   };
 
   return (
@@ -362,11 +393,11 @@ export function RoiCalculatorModal({
           <div className="mt-5 flex flex-col gap-2">
             <button
               type="button"
-              onClick={() => void copySummary()}
+              onClick={exportRoiExcel}
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? "Copied ROI brief" : "Copy ROI brief"}
+              {copied ? <Check className="h-3.5 w-3.5 text-emerald-300" /> : <Download className="h-3.5 w-3.5" />}
+              {copied ? "Exported .xlsx" : "Export Excel"}
             </button>
             <Link
               to="/contact"

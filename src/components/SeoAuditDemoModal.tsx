@@ -22,6 +22,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { LAB_API_BASE } from "../lib/lab";
+import { downloadXlsx } from "../lib/xlsxExport";
 import { LabModalShell } from "./LabModalShell";
 
 const SEO_AUDIT_API = `${LAB_API_BASE}/seo-audit`;
@@ -652,83 +653,206 @@ export function SeoAuditDemoModal({
     }
   };
 
-  const copyAuditMarkdown = () => {
+  const exportAuditExcel = () => {
     if (!auditSite) return;
-    const lines = [
-      `# Technical SEO & On-Page Audit: ${auditSite.domain}`,
-      `- **Overall Score:** ${auditSite.overallScore}/100 (On-Page ${auditSite.scores?.onPage ?? 0} · Technical ${auditSite.scores?.technical ?? 0} · AI/Schema ${auditSite.scores?.aiSchema ?? 0} · Security ${auditSite.scores?.security ?? 0})`,
-      `- **URL Checked:** ${auditSite.finalUrl || auditSite.url} (HTTP ${auditSite.status}, ${auditSite.ttfbMs} ms TTFB)`,
-      `- **Title (${auditSite.titleLength} chars):** ${auditSite.title || "Missing"}`,
-      `- **Meta Description (${auditSite.metaDescriptionLength} chars):** ${auditSite.metaDescription || "Missing"}`,
-      `- **Headings & Copy:** ${auditSite.h1Count} H1 · ${auditSite.h2Count} H2 · ${auditSite.wordCount} words in raw HTML`,
-      `- **Schema.org JSON-LD:** ${auditSite.schemaTypes?.length ? auditSite.schemaTypes.join(", ") : "None"}`,
-      "",
-      "## Findings",
-      ...(auditSite.checks || []).map(
-        (c) =>
-          `- [${c.status.toUpperCase()}] **${c.label}** — ${c.detail}${c.recommendation ? ` -> *Fix:* ${c.recommendation}` : ""}`,
-      ),
+    const checksRows = (auditSite.checks || []).map((c) => {
+      const guide = buildCheckGuide(c, auditSite);
+      const statusLabel = c.status === "fail" ? "CRITICAL" : c.status === "warn" ? "OPTIMIZE" : "PASSED";
+      const fullDetected =
+        c.label.toLowerCase().includes("meta description") && auditSite.metaDescription
+          ? `${auditSite.metaDescription} (${auditSite.metaDescriptionLength} chars)`
+          : c.label.toLowerCase().includes("title") && auditSite.title
+            ? `${auditSite.title} (${auditSite.titleLength} chars)`
+            : c.detail;
+      return [
+        statusLabel,
+        c.category,
+        c.label,
+        fullDetected,
+        guide.why,
+        c.recommendation || "No fix required — meets technical SEO standard.",
+        guide.steps.map((s, i) => `${i + 1}. ${s}`).join("\n"),
+        guide.snippet || "",
+      ];
+    });
+
+    const telemetryRows = [
+      [{ value: "Scores", tone: "bold" as const }, "Overall Technical SEO Score", auditSite.overallScore, "Target: 85+ / 100"],
+      ["Scores", "On-Page SEO Score", auditSite.scores?.onPage ?? 0, "Title, meta, H1–H3, copy, alt, Open Graph"],
+      ["Scores", "Technical & Crawlability Score", auditSite.scores?.technical ?? 0, "HTTP 200, SSR/prerender, canonical, sitemap, TTFB"],
+      ["Scores", "AI Search & Schema Score", auditSite.scores?.aiSchema ?? 0, "JSON-LD entities, AI bot rules, /llms.txt"],
+      ["Scores", "Edge Security Headers Score", auditSite.scores?.security ?? 0, "6 HTTPS & browser security headers"],
+      [{ value: "Crawl & Speed", tone: "bold" as const }, "Domain", auditSite.domain, "Canonical host"],
+      ["Crawl & Speed", "Final Resolved URL", auditSite.finalUrl || auditSite.url, "Self-referencing HTTPS URL"],
+      ["Crawl & Speed", "HTTP Status", `HTTP ${auditSite.status}`, "HTTP 200 OK"],
+      ["Crawl & Speed", "Redirect Hops", auditSite.redirects ?? 0, "0–1 hop maximum"],
+      ["Crawl & Speed", "Server TTFB (ms)", auditSite.ttfbMs, "< 600 ms recommended"],
+      ["Crawl & Speed", "HTML Rendering Mode", auditSite.isSpaTrap ? "CRITICAL: Client-side SPA empty shell" : "Server / statically rendered HTML", "Full copy visible in raw cURL HTML"],
+      [{ value: "On-Page Copy", tone: "bold" as const }, "Title Tag", auditSite.title || "(Missing)", "35–60 characters"],
+      ["On-Page Copy", "Title Length (chars)", auditSite.titleLength ?? 0, "35–60 optimal (<= 65 max)"],
+      ["On-Page Copy", "Meta Description", auditSite.metaDescription || "(Missing)", "110–158 characters"],
+      ["On-Page Copy", "Meta Description Length (chars)", auditSite.metaDescriptionLength ?? 0, "110–158 optimal (<= 165 max)"],
+      ["On-Page Copy", "Primary H1 Heading", auditSite.h1Text || "(Missing)", "Exactly 1 clear H1"],
+      ["On-Page Copy", "Heading Counts (H1 / H2 / H3)", `${auditSite.h1Count ?? 0} H1 / ${auditSite.h2Count ?? 0} H2 / ${auditSite.h3Count ?? 0} H3`, "1 H1 + structured H2/H3 sections"],
+      ["On-Page Copy", "Extracted H2 Headings", auditSite.h2Texts?.length ? auditSite.h2Texts.join(" | ") : "None detected", "Semantic subheadings"],
+      ["On-Page Copy", "Indexable Raw HTML Words", auditSite.wordCount ?? 0, "350+ words on commercial pages"],
+      ["On-Page Copy", "Image Alt Coverage", `${auditSite.altCoveragePct ?? 100}% (${auditSite.imagesWithAlt ?? 0}/${auditSite.imagesTotal ?? 0})`, "80–100% descriptive alt attributes"],
+      ["On-Page Copy", "Internal / External Links", `${auditSite.internalLinks ?? 0} internal / ${auditSite.externalLinks ?? 0} external`, "Clean internal crawl paths"],
+      ["On-Page Copy", "Open Graph & Social Tags", `${auditSite.ogCount ?? 0} / 4 (${auditSite.ogImage ? "og:image present" : "og:image missing"})`, "4 / 4 social preview tags"],
+      [{ value: "AI & Crawl Files", tone: "bold" as const }, "Canonical Tag", auditSite.canonical || "(Missing)", `Status: ${auditSite.canonicalStatus || "missing"}`],
+      ["AI & Crawl Files", "Meta Robots Noindex", auditSite.hasNoindex ? "CRITICAL: noindex active" : "Indexable (no noindex)", "Must allow indexing on public routes"],
+      ["AI & Crawl Files", "robots.txt", auditSite.hasRobotsTxt ? "ACTIVE" : "MISSING", "Root /robots.txt"],
+      ["AI & Crawl Files", "XML Sitemap", auditSite.hasSitemap ? "ACTIVE" : "MISSING", auditSite.sitemapUrlsCount ? `${auditSite.sitemapUrlsCount} URLs listed` : "Referenced XML sitemap"],
+      ["AI & Crawl Files", "/llms.txt Index", auditSite.hasLlmsTxt ? "ACTIVE" : "Not detected (optional)", "Optional LLM directory index"],
+      ["AI & Crawl Files", "Schema.org JSON-LD Types", auditSite.schemaTypes?.length ? auditSite.schemaTypes.join(", ") : "None", "Organization, Service/Product, FAQPage"],
+      ["AI & Crawl Files", "AI Search Crawlers Blocked", auditSite.aiBotsBlocked?.length ? auditSite.aiBotsBlocked.join(", ") : "None (all AI answer bots permitted)", "GPTBot, ClaudeBot, PerplexityBot"],
+      ...SECURITY_HEADER_META.map((h) => [
+        "Security Header",
+        h.name,
+        auditSite.securityHeaders?.[h.key] ? "ACTIVE" : "MISSING",
+        h.purpose,
+      ]),
+      ...(auditPsi
+        ? [
+            [{ value: "PageSpeed (Mobile)", tone: "bold" as const }, "Mobile Performance Score", auditPsi.performance, "Target: 80+ / 100"],
+            ["PageSpeed (Mobile)", "Lighthouse SEO Score", auditPsi.seo, "Target: 95+ / 100"],
+            ["PageSpeed (Mobile)", "Largest Contentful Paint (LCP)", auditPsi.lcp || "—", "< 2.5 s"],
+            ["PageSpeed (Mobile)", "Total Blocking Time (TBT)", auditPsi.tbt || "—", "< 200 ms"],
+            ["PageSpeed (Mobile)", "Cumulative Layout Shift (CLS)", auditPsi.cls || "—", "< 0.1"],
+            ["PageSpeed (Mobile)", "First Contentful Paint (FCP)", auditPsi.fcp || "—", "< 1.8 s"],
+          ]
+        : []),
     ];
-    void copyText(lines.join("\n"));
+
+    downloadXlsx(`pixelflow-seo-audit-${auditSite.domain}`, [
+      {
+        name: "Audit Checklist",
+        columns: [
+          { header: "Status", width: 13 },
+          { header: "Category", width: 15 },
+          { header: "Check Item", width: 32 },
+          { header: "Detected Value / Evidence", width: 44 },
+          { header: "Why It Matters", width: 44 },
+          { header: "Recommended Fix", width: 40 },
+          { header: "Step-by-Step Instructions", width: 46 },
+          { header: "Code / Config Snippet", width: 46 },
+        ],
+        rows: checksRows,
+      },
+      {
+        name: "Telemetry & Headers",
+        columns: [
+          { header: "Section", width: 20 },
+          { header: "Metric / Signal", width: 32 },
+          { header: "Detected Value", width: 44 },
+          { header: "Benchmark / Notes", width: 40 },
+        ],
+        rows: telemetryRows,
+      },
+    ]);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
   };
 
-  const downloadCompareCsv = () => {
+  const exportCompareExcel = () => {
     if (!compareData) return;
-    const rows = [compareData.target, ...compareData.competitors];
-    const header = [
-      "Role",
-      "Domain",
-      "Status",
-      "Overall Score",
-      "TTFB (ms)",
-      "Title Length",
-      "Title",
-      "Meta Desc Length",
-      "Meta Description",
-      "H1 Count",
-      "Raw HTML Words",
-      "SPA Empty Trap",
-      "Schema Types",
-      "Security Headers (/6)",
-      "llms.txt",
+    const allRows = [compareData.target, ...compareData.competitors];
+    const rankedDomains = allRows
+      .filter((r) => r.reachable)
+      .slice()
+      .sort((a, b) => b.overallScore - a.overallScore)
+      .map((r) => r.domain);
+
+    const matrixRows = allRows.map((r) => {
+      const rankIdx = r.reachable ? rankedDomains.indexOf(r.domain) : -1;
+      return [
+        rankIdx >= 0 ? `#${rankIdx + 1}` : "—",
+        r.isTarget ? "YOUR SITE" : "Competitor",
+        { value: r.domain, tone: r.isTarget ? ("accent" as const) : ("default" as const) },
+        r.reachable ? `HTTP ${r.status}` : r.blockedReason || "BLOCKED",
+        r.reachable ? r.overallScore : "",
+        r.reachable ? (r.scores?.onPage ?? 0) : "",
+        r.reachable ? (r.scores?.technical ?? 0) : "",
+        r.reachable ? (r.scores?.aiSchema ?? 0) : "",
+        r.reachable ? (r.scores?.security ?? 0) : "",
+        r.ttfbMs || "",
+        r.reachable ? (r.titleLength ?? 0) : "",
+        r.reachable ? (r.title || "(Missing)") : "",
+        r.reachable ? (r.metaDescriptionLength ?? 0) : "",
+        r.reachable ? (r.metaDescription || "(Missing)") : "",
+        r.reachable ? (r.h1Count ?? 0) : "",
+        r.reachable ? (r.h1Text || "(Missing)") : "",
+        r.reachable ? (r.h2Count ?? 0) : "",
+        r.reachable ? (r.wordCount ?? 0) : "",
+        r.reachable ? (r.isSpaTrap ? "CRITICAL (SPA)" : "Clean HTML") : "",
+        r.reachable ? (r.canonicalStatus || "missing") : "",
+        r.reachable ? `${r.altCoveragePct ?? 100}%` : "",
+        r.reachable ? (r.internalLinks ?? 0) : "",
+        r.reachable ? ((r.schemaTypes || []).join(", ") || "None") : "",
+        r.reachable ? ((r.aiBotsBlocked || []).join(", ") || "All permitted") : "",
+        r.reachable ? (r.hasLlmsTxt ? "ACTIVE" : "No") : "",
+        r.reachable ? `${r.securityHeadersCount ?? 0} / 6` : "",
+      ];
+    });
+
+    const takeawayRows = [
+      [
+        "Benchmark Summary",
+        compareData.summary.yourRank
+          ? `Ranked #${compareData.summary.yourRank} of ${compareData.summary.totalRanked} reachable domains`
+          : `${compareData.target.domain} blocked automated cURL access`,
+      ],
+      [
+        "Score vs. Peer Average",
+        `${compareData.target.domain}: ${compareData.target.overallScore}/100 · Competitor Average: ${compareData.summary.competitorAverageScore}/100`,
+      ],
+      ...compareData.summary.insights.map((ins, idx) => [`Takeaway #${idx + 1}`, ins]),
     ];
-    const esc = (v: unknown) => {
-      const s = String(v ?? "").replace(/[\r\n]+/g, " ").trim();
-      const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
-      return `"${safe.replace(/"/g, '""')}"`;
-    };
-    const csvLines = [
-      header.map(esc).join(","),
-      ...rows.map((r) =>
-        [
-          r.isTarget ? "Your Site" : "Competitor",
-          r.domain,
-          r.reachable ? `HTTP ${r.status}` : r.blockedReason || "Blocked",
-          r.reachable ? r.overallScore : "",
-          r.ttfbMs || "",
-          r.titleLength ?? "",
-          r.title ?? "",
-          r.metaDescriptionLength ?? "",
-          r.metaDescription ?? "",
-          r.h1Count ?? "",
-          r.wordCount ?? "",
-          r.isSpaTrap ? "YES" : "NO",
-          (r.schemaTypes || []).join(" | "),
-          r.securityHeadersCount ?? "",
-          r.hasLlmsTxt ? "YES" : "NO",
-        ]
-          .map(esc)
-          .join(","),
-      ),
-    ];
-    const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    const safeSlug = compareData.target.domain.replace(/[^a-z0-9.-]/gi, "-");
-    a.download = `pixelflow-seo-benchmark-${safeSlug}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+
+    downloadXlsx(`pixelflow-seo-benchmark-${compareData.target.domain}`, [
+      {
+        name: "Competitor Matrix",
+        columns: [
+          { header: "Rank", width: 8 },
+          { header: "Role", width: 13 },
+          { header: "Domain", width: 24 },
+          { header: "HTTP Status", width: 18 },
+          { header: "Overall Score", width: 14 },
+          { header: "On-Page", width: 11 },
+          { header: "Technical", width: 11 },
+          { header: "AI & Schema", width: 13 },
+          { header: "Security", width: 11 },
+          { header: "TTFB (ms)", width: 11 },
+          { header: "Title Chars", width: 12 },
+          { header: "Title Tag", width: 38 },
+          { header: "Meta Chars", width: 12 },
+          { header: "Meta Description", width: 46 },
+          { header: "H1 Count", width: 10 },
+          { header: "Primary H1", width: 34 },
+          { header: "H2 Count", width: 10 },
+          { header: "HTML Words", width: 13 },
+          { header: "Rendering", width: 15 },
+          { header: "Canonical", width: 13 },
+          { header: "Alt Coverage", width: 13 },
+          { header: "Internal Links", width: 14 },
+          { header: "Schema.org JSON-LD", width: 32 },
+          { header: "AI Bots Blocked", width: 22 },
+          { header: "llms.txt", width: 11 },
+          { header: "Sec Headers", width: 13 },
+        ],
+        rows: matrixRows,
+      },
+      {
+        name: "Competitive Takeaways",
+        columns: [
+          { header: "Category", width: 24 },
+          { header: "Key Finding / Competitive Gap", width: 80 },
+        ],
+        rows: takeawayRows,
+      },
+    ]);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
   };
 
   const allChecks = auditSite?.checks || [];
@@ -894,11 +1018,11 @@ export function SeoAuditDemoModal({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={copyAuditMarkdown}
+                onClick={exportAuditExcel}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-cobalt hover:text-cobalt"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? "Copied MD" : "Copy report"}
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Download className="h-3.5 w-3.5" />}
+                {copied ? "Exported .xlsx" : "Export Excel"}
               </button>
               <button
                 type="button"
@@ -1697,11 +1821,11 @@ export function SeoAuditDemoModal({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={downloadCompareCsv}
+                onClick={exportCompareExcel}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-cobalt hover:text-cobalt"
               >
-                <Download className="h-3.5 w-3.5" />
-                Export CSV
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Download className="h-3.5 w-3.5" />}
+                {copied ? "Exported .xlsx" : "Export Excel"}
               </button>
               <button
                 type="button"

@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Code2,
   Copy,
+  Download,
   ExternalLink,
   FileText,
   Globe,
@@ -19,6 +20,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { LAB_API_BASE } from "../lib/lab";
+import { downloadXlsx } from "../lib/xlsxExport";
 import { LabModalShell } from "./LabModalShell";
 
 const KB_AUDIT_API = `${LAB_API_BASE}/kb-audit`;
@@ -586,29 +588,80 @@ export function KbAuditDemoModal({
     }
   };
 
-  const copyReport = () => {
+  const exportAuditExcel = () => {
     if (!result) return;
-    const lines = [
-      `# Help Center & AI-Readiness Audit: ${result.domain}`,
-      `- **Overall Score:** ${result.overallScore}/100`,
-      `- **AI / RAG Readiness:** ${result.aiReadinessScore}/100`,
-      `- **Help Center SEO Hygiene:** ${result.seoHygieneScore}/100`,
-      `- **Articles Audited:** ${result.pagesCount} (avg ${result.avgWords} words)`,
-      "",
-      "## Key Recommendations",
-      ...result.findings.map(
-        (f) => `- [${f.status.toUpperCase()}] **${f.label}** — ${f.detail}${f.fix ? ` -> *Fix:* ${f.fix}` : ""}`,
-      ),
-      "",
-      "## Per-Article Breakdown",
-      ...result.pages.map(
-        (p) =>
-          `- **${p.title}** (${p.score}/100 · ${p.wordCount}w · ${p.h2h3Count} H2/H3 · ${p.listsCount} list(s))${
-            p.issues.length ? ` — Issues: ${p.issues.join(", ")}` : " — Clean"
-          }`,
-      ),
+    const pagesRows = result.pages.map((p, idx) => [
+      idx + 1,
+      p.title,
+      p.url,
+      p.score,
+      p.issues.length === 0 ? "AI & SEO Ready" : "Needs Cleanup",
+      p.wordCount,
+      p.h2h3Count,
+      p.listsCount,
+      p.metaLength,
+      p.metaDescription || (p.hasMetaDesc ? "Present in HTML <head>" : "(Missing)"),
+      p.h2Texts && p.h2Texts.length > 0 ? p.h2Texts.join(" | ") : "—",
+      p.schemaTypes.length > 0 ? p.schemaTypes.join(", ") : "None",
+      p.issues.length === 0 ? "None — clean RAG & search structure" : p.issues.join(" · "),
+    ]);
+
+    const summaryRows = [
+      [{ value: "Scorecard", tone: "bold" as const }, "Overall Help Center Health", result.overallScore, "55% AI/RAG Readiness + 45% Search Hygiene", "Target: 80+ / 100"],
+      ["Scorecard", "AI / RAG Readiness Score", result.aiReadinessScore, "H2/H3 vector chunking, article depth, step lists", "Intercom Fin, Zendesk AI & custom RAG"],
+      ["Scorecard", "Help Center Search Hygiene Score", result.seoHygieneScore, "Unique meta descriptions, titles, JSON-LD, sitemap", "Long-tail Google ticket deflection"],
+      ["Corpus Stats", "Articles / Pages Audited", result.pagesCount, `Source: ${result.domain}`, "Sampled up to 12 prioritized docs pages"],
+      ["Corpus Stats", "Average Words per Article", result.avgWords, `${result.pages.filter((p) => p.wordCount >= 130).length}/${result.pagesCount} pages meet depth threshold`, "Target: 180–450+ words per guide"],
+      ["Corpus Stats", "XML Sitemap & /llms.txt", `Sitemap: ${result.hasSitemap ? "Active" : "Not detected"} · llms.txt: ${result.hasLlmsTxt ? "Active" : "Optional"}`, "Root crawl discovery signals", "Publish XML sitemap for public help centers"],
+      ...result.findings.map((f) => {
+        const guide = buildFindingGuide(f, result);
+        const statusLabel = f.status === "fail" ? "CRITICAL" : f.status === "warn" ? "OPTIMIZE" : "PASSED";
+        const pillarLabel = categorizeFinding(f) === "seo" ? "Search Hygiene" : "AI / RAG Readiness";
+        const detailWithPages = guide.affectedPages.length
+          ? `${f.detail}\nAffected (${guide.affectedPages.length}): ${guide.affectedPages.join(", ")}`
+          : f.detail;
+        const fixWithSteps = [
+          f.fix || "Meets documentation standard.",
+          ...guide.steps.map((s, i) => `${i + 1}. ${s}`),
+        ].join("\n");
+        return [statusLabel, pillarLabel, f.label, detailWithPages, fixWithSteps];
+      }),
     ];
-    void copyText(lines.join("\n"));
+
+    downloadXlsx(`pixelflow-kb-audit-${result.domain}`, [
+      {
+        name: "Audited Pages",
+        columns: [
+          { header: "#", width: 6 },
+          { header: "Article / Page Title", width: 38 },
+          { header: "URL / Card ID", width: 38 },
+          { header: "Grade (/100)", width: 13 },
+          { header: "Readiness", width: 16 },
+          { header: "Words", width: 10 },
+          { header: "H2/H3 Chunks", width: 14 },
+          { header: "Step Lists", width: 12 },
+          { header: "Meta Chars", width: 12 },
+          { header: "Meta Description / Lead Summary", width: 46 },
+          { header: "Extracted H2/H3 Headings", width: 44 },
+          { header: "Schema JSON-LD", width: 24 },
+          { header: "Detected Gaps", width: 38 },
+        ],
+        rows: pagesRows,
+      },
+      {
+        name: "Summary & Fixes",
+        columns: [
+          { header: "Status / Type", width: 15 },
+          { header: "Pillar", width: 22 },
+          { header: "Finding / Metric", width: 38 },
+          { header: "Details & Affected Articles", width: 48 },
+          { header: "Step-by-Step Remediation", width: 52 },
+        ],
+        rows: summaryRows,
+      },
+    ]);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2200);
   };
 
   // Derived corpus stats for clickable breakdown panels
@@ -832,11 +885,11 @@ export function KbAuditDemoModal({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={copyReport}
+                onClick={exportAuditExcel}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-rule bg-paper px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-cobalt hover:text-cobalt"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? "Copied MD" : "Copy audit"}
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Download className="h-3.5 w-3.5" />}
+                {copied ? "Exported .xlsx" : "Export Excel"}
               </button>
               <button
                 type="button"
