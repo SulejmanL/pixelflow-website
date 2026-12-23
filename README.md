@@ -1,73 +1,60 @@
-# React + TypeScript + Vite
+# Pixelflow — pixelflow.cloud
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website for **[Pixelflow](https://pixelflow.cloud)**, a founder-led studio by [Sulejman Leković](https://github.com/SulejmanL) that builds n8n and AI workflow automations, knowledge base systems, support operations tooling and fast React websites for B2B SaaS teams.
 
-Currently, two official plugins are available:
+The site is a working showcase as well as a marketing site. Its AI features run on live n8n workflows, which are published in **[n8n-support-workflows](https://github.com/SulejmanL/n8n-support-workflows)**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live AI features
 
-## React Compiler
+| Feature | Where | Backend |
+| :--- | :--- | :--- |
+| **Flo** — website support and lead-capture assistant | Chat widget on every page (`public/pixelbot.js`) | [`flo-ai-support-assistant.json`](https://github.com/SulejmanL/n8n-support-workflows/blob/main/workflows/flo-ai-support-assistant.json): grounded prompt, Gemini Flash-Lite with Flash fallback, lead capture |
+| **Website KB Q&A sandbox** — paste any public docs URL, then ask questions answered only from that site | [/services](https://pixelflow.cloud/services) → **Test on your site** (`src/components/KbDemoModal.tsx`) | [`kb-live-crawler-qa-bot.json`](https://github.com/SulejmanL/n8n-support-workflows/blob/main/workflows/kb-live-crawler-qa-bot.json): SSRF guard, per-IP limits, prioritized crawler, anti-bot detection, dual-model failover |
+| **AI Lab** — AI Reels Engine, Photo → Ad Pack, Voice & Video → SOP | [/ai-lab](https://pixelflow.cloud/ai-lab) (`src/pages/AILabPage.tsx`, `src/lib/lab.ts`) | n8n webhooks. Self-serve runs switch to an on-request mode when paused to save AI credits (`LabPausedNotice.tsx`) |
+| **Weekly Radar** — weekly brief on AI, n8n and Google Search changes | [/radar](https://pixelflow.cloud/radar) | `src/data/radar.json`, prerendered per issue |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Cost and abuse controls
 
-## Expanding the ESLint configuration
+- Before running a demo, the AI Lab sends a lightweight `status` ping (`isLabEndpointPaused`) so the health check does not spend AI or Turnstile credits.
+- Cloudflare Turnstile (`TurnstileWidget.tsx`) protects the AI Lab demos and the contact form.
+- The KB sandbox limits knowledge text to 16,000 characters on both the client and the server, and n8n enforces daily per-IP scan and question budgets.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Framer Motion, React Router v7, React Helmet Async
+- **Visuals:** Interactive canvas "neural constellation" (`ConstellationScene.tsx`) and Evervault-style section backgrounds
+- **SEO and agent readiness:** Static prerender of every route with canonicals, Open Graph and Schema.org JSON-LD (`scripts/prerender-radar.mjs`), generated `sitemap.xml`, and `public/llms.txt`
+- **Hosting:** Cloudflare Workers static assets (`wrangler.jsonc`, custom domains `pixelflow.cloud` and `www.pixelflow.cloud`). Security and cache headers are in `public/_headers`.
+- **Automation backend:** Self-hosted n8n (webhooks), Google Gemini API
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Project structure
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+  App.tsx              Route switch (/, /services, /ai-lab, /radar, /work, /about, /contact, /privacy)
+  content.ts           Site copy, services, case studies (single source of truth)
+  components/          UI sections, demo modals (KB, Reels, Ad Pack, SOP), consent banner
+  pages/               Route pages
+  lib/                 Router, lab API client, consent, radar helpers
+  data/radar.json      Weekly Radar issues
+  entry-server.tsx     SSR entry used by the prerenderer
+public/
+  pixelbot.js          Flo chat widget
+  llms.txt, robots.txt, sitemap.xml, _headers, _redirects
+scripts/
+  prerender-radar.mjs  Post-build static prerender + sitemap generator
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Commands
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | What it does |
+| :--- | :--- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Vite dev server |
+| `npm run build` | Type check, client build, SSR build and static prerender into `dist/` |
+| `npm run lint` | ESLint |
+| `npm run preview` | Serve the production build locally |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Security
+
+This repository contains no API keys or credentials. AI calls run server-side in n8n. The frontend only calls public, rate-limited webhook endpoints. The KB sandbox webhook, for example, accepts only `pixelflow.cloud` origins.
