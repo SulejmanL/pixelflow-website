@@ -16,6 +16,7 @@ Read the detailed references only when the task touches those areas:
 
 - [architecture.md](./references/architecture.md) — routes, components, AI Lab tools, `xlsxExport`, SSR prerender & sitemap, hosting, and visual/brand conventions.
 - [n8n-and-security.md](./references/n8n-and-security.md) — `bot/` workflows, Flo widget, Turnstile/rate-limit/paused-state patterns, SSRF rules, CSP/security headers, cache TTLs, and privacy/GA4 consent.
+- [lessons-learned.md](./references/lessons-learned.md) — chronological log of past bugs, fixes, user corrections, and pitfalls to avoid repeating. **Read before making changes.**
 
 ## Standard Workflow
 
@@ -31,7 +32,16 @@ Read the detailed references only when the task touches those areas:
    - `npm run build` (`tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender-radar.mjs`)
    - Run `npm audit --omit=dev` whenever dependencies change.
    - Do not repeat already-passing checks, and never claim unverified features work.
-5. **Keep this skill current** — whenever a significant push adds or changes routes, AI Lab tools, `bot/` workflows, hosting, headers, or project rules, update the matching section in `SKILL.md` or `references/` in the same commit/push so future sessions always have accurate context.
+5. **Learn & keep this skill current** — after every bug fix, user correction, or push that changes routes, AI Lab tools, `bot/` workflows, hosting, headers, or conventions:
+   - Append the root cause and prevention rule to [lessons-learned.md](./references/lessons-learned.md) so the same mistake is never repeated.
+   - Update the matching section in `SKILL.md`, `references/architecture.md`, or `references/n8n-and-security.md` in the same change.
+
+## Continuous Learning Rule
+
+Whenever the user corrects an approach, flags a regression, or asks to fix something in this repo:
+- Fix the issue first and verify with `npm run lint` / `npm run build`.
+- Record a short, actionable entry in [lessons-learned.md](./references/lessons-learned.md) (`Date · Area · Mistake/Issue · Fix & Rule`).
+- Do not duplicate rules already documented; refine an existing entry if it applies.
 
 ## Non-Negotiable Rules
 
