@@ -15,7 +15,7 @@
 
 - [Case studies](https://pixelflow.cloud/work): ~600-card Guru knowledge base migration, Slack automations, WBR reporting dashboard.
 - [About](https://pixelflow.cloud/about): founder background and how Pixelflow works.
-- [AI Lab](https://pixelflow.cloud/ai-lab): live demos of AI Reels, product ad packs and video-to-SOP generators.
+- [AI Lab](https://pixelflow.cloud/ai-lab): live interactive demos including the instant Website Knowledge Base Q&A sandbox, Video-to-SOP generator, Photo-to-Ad-Pack suite, and AI Reels engine.
 - [Weekly Radar](https://pixelflow.cloud/radar): weekly brief on AI, n8n and Google Search changes.
 - [Privacy Policy](https://pixelflow.cloud/privacy): how the site handles personal data.
 

@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Clapperboard,
   FileText,
+  Globe,
   Image as ImageIcon,
   Mail,
   Mic,
@@ -31,6 +32,9 @@ const AdPackDemoModal = lazy(() =>
 );
 const SopDemoModal = lazy(() =>
   import("../components/SopDemoModal").then((m) => ({ default: m.SopDemoModal })),
+);
+const KbDemoModal = lazy(() =>
+  import("../components/KbDemoModal").then((m) => ({ default: m.KbDemoModal })),
 );
 
 type Pill = { icon: LucideIcon; label: string };
@@ -260,6 +264,7 @@ function StageVisual({ id }: { id: LabId }) {
 
 export function AILabPage() {
   const [active, setActive] = useState<LabId | null>(null);
+  const [kbOpen, setKbOpen] = useState(false);
   const [statuses, setStatuses] = useState<Record<LabId, LabStatus>>({
     reels: "checking",
     adpack: "checking",
@@ -306,7 +311,7 @@ export function AILabPage() {
           <h1 className="display mt-6 max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
             The AI <span className="accent-serif">Lab</span>
             <span className="mt-3 block font-sans text-base font-semibold tracking-tight text-cobalt-deep sm:text-xl">
-              Live Done-For-You AI Reels, Product Ad Pack &amp; Video-to-SOP Generators
+              Live Website KB Q&amp;A, Video-to-SOP, Product Ad Pack &amp; AI Reels Generators
             </span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg font-medium leading-snug text-ink/85 sm:text-xl">
@@ -320,6 +325,14 @@ export function AILabPage() {
             <a href="#demos" className="btn btn-primary">
               Launch a free demo <ArrowRight className="h-4 w-4" />
             </a>
+            <button
+              type="button"
+              onClick={() => setKbOpen(true)}
+              className="btn btn-ghost"
+            >
+              <Globe className="h-4 w-4 text-cobalt" />
+              Test KB bot on your site
+            </button>
             <a
               href={BOOK_HREF}
               {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -391,7 +404,74 @@ export function AILabPage() {
             </div>
           )}
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <Reveal className="mt-10">
+            <article className="group relative overflow-hidden rounded-3xl border border-rule bg-white p-5 shadow-sm transition-all duration-300 hover:border-cobalt/45 hover:shadow-[0_24px_48px_-24px_rgba(20,72,255,0.28)] sm:p-7">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-800 uppercase">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      Instant sandbox · No email required
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-rule bg-paper px-2.5 py-1 font-mono text-[10px] font-semibold text-cobalt">
+                      <Zap className="h-3 w-3 text-orange" />
+                      ~5 sec
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-3.5">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1448ff] via-[#0ea5e9] to-[#10b981] text-white shadow-[0_10px_24px_-6px_rgba(20,72,255,0.5)] ring-1 ring-inset ring-white/30">
+                      <Globe className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] font-semibold tracking-wider text-cobalt uppercase">
+                        Support &amp; Docs Engine
+                      </p>
+                      <h3 className="mt-0.5 text-lg leading-snug font-semibold tracking-tight text-ink sm:text-2xl">
+                        Live Website Knowledge Base Q&amp;A
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+                    Paste any public website or Help Center URL (or upload <code className="font-mono text-xs text-ink">.txt</code> /{" "}
+                    <code className="font-mono text-xs text-ink">.md</code> notes) to crawl up to 12 prioritized pages and test an AI support assistant grounded strictly in your own docs.
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {[
+                      "Up to 12 pages crawled",
+                      "Strictly grounded (no guessing)",
+                      "Anti-bot paste/file fallback",
+                    ].map((pill) => (
+                      <span
+                        key={pill}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-paper px-2.5 py-1 text-xs font-medium text-ink/85"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5 text-cobalt" />
+                        {pill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 flex-col gap-2.5 lg:w-64">
+                  <p className="rounded-xl border-l-2 border-cobalt bg-paper-2/85 px-3 py-2 text-xs leading-snug text-ink/80">
+                    <strong className="font-semibold text-cobalt">Done-for-you:</strong> Full help center assistant wired to Intercom, Zendesk, Slack, or your site.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setKbOpen(true)}
+                    className="btn btn-primary w-full justify-center !py-3 text-sm"
+                  >
+                    Test on your site <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {PROJECTS.map((p) => {
               const Icon = p.icon;
               const isPaused = statuses[p.id] === "paused";
@@ -564,6 +644,11 @@ export function AILabPage() {
       {active === "sop" && (
         <Suspense fallback={null}>
           <SopDemoModal paused={statuses.sop === "paused"} onClose={close} />
+        </Suspense>
+      )}
+      {kbOpen && (
+        <Suspense fallback={null}>
+          <KbDemoModal open={kbOpen} onClose={() => setKbOpen(false)} />
         </Suspense>
       )}
     </>
