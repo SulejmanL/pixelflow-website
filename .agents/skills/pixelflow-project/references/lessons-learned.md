@@ -6,7 +6,8 @@ Format: `YYYY-MM-DD · Area · Issue → Rule`
 ## Baseline (from repo history)
 
 - **Git sync · Weekly Radar conflicts** — n8n commits Weekly Radar updates directly to `origin/master`. → Always run `npm run sync` (`git pull --rebase --autostash origin master`) before starting implementation work.
-- **Git on Windows sandbox** — Commands that write `.git/index.lock` (like `git add` / `git commit`) may fail with `Permission denied` inside the sandbox. → Retry only that git command outside the sandbox when needed.
+- **Windows PowerShell · `npm.ps1` execution policy** — Calling `npm` in Windows PowerShell 5.1 fails when `.ps1` execution policy is disabled (`npm.ps1 cannot be loaded`). → Invoke `npm.cmd` (`npm.cmd run lint`, `npm.cmd run build`, `npm.cmd run sync`) so verification commands run cleanly inside the sandbox.
+- **Git on Windows sandbox** — Commands that write `.git/index.lock` or `.git/FETCH_HEAD` (like `git pull`, `git add`, `git commit`) may fail with `Permission denied` inside the sandbox. → Retry only that git command outside the sandbox when needed.
 - **SEO · Duplicate `<h1>` from `<noscript>`** — Leaving the body `<noscript>` fallback in prerendered HTML creates a second `<h1>` for crawlers. → Keep `<noscript>` stripped in `scripts/prerender-radar.mjs` so every route has exactly one `<h1>`.
 - **SEO · Prerender & sitemap drift** — Adding a page (like `/privacy`) without updating `scripts/prerender-radar.mjs` / `sitemap.xml` / `public/llms.txt` leaves it missing from crawlers and AI agents. → Mirror every new indexable route in `src/App.tsx`, `scripts/prerender-radar.mjs`, `sitemap.xml`, and (for major sections) `public/llms.txt`.
 - **Performance · Render-blocking CSS & JS entry size** — External CSS round-trips hurt mobile LCP. → Keep inline CSS injection (`<style id="pf-inline-css">`) and React SSR + `hydrateRoot` intact in `scripts/prerender-radar.mjs`.
@@ -19,4 +20,5 @@ Format: `YYYY-MM-DD · Area · Issue → Rule`
 
 ## New Corrections & Lessons
 
-<!-- Append new entries below as we build and fix things together. -->
+- **2026-12-23 · Router & Mobile Hash Navigation (`src/lib/router.tsx`, `AILabPage.tsx`)** — Clicking native same-page `<a href="#section">` links fires an HTML5 `popstate` event, and `RouterProvider`'s `onPop` listener previously called `window.scrollTo({ top: 0, behavior: "instant" })` unconditionally (cancelling the scroll back to `top: 0` on mobile/WebKit); also `navigate("#hash")` treated an empty `rawPath` as `"/"`. → Never reset scroll to `top: 0` on `popstate` unless `pathname` actually changed and there is no `#hash`. For in-page section buttons, keep semantic `href="#id"` + `scroll-mt-20 sm:scroll-mt-24`, intercept `onClick` with `replaceState` + `scrollToSection(id)` (which offsets dynamically by fixed `<header>` height), and handle initial `window.location.hash` on mount of lazy-loaded route pages.
+

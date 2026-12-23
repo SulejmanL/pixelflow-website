@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState, type MouseEvent } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, EMAIL } from "../content";
 import { isLabEndpointPaused, LAB_ENDPOINTS, type LabId, type LabStatus } from "../lib/lab";
+import { scrollToSection } from "../lib/router";
 import { Reveal } from "../components/Reveal";
 
 const ReelDemoModal = lazy(() =>
@@ -546,6 +547,20 @@ export function AILabPage() {
   const anyPaused = Object.values(statuses).some((s) => s === "paused");
   const allPaused = Object.values(statuses).every((s) => s === "paused");
 
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash === "demos" || hash === "sandboxes") {
+      requestAnimationFrame(() => scrollToSection(hash));
+    }
+  }, []);
+
+  const handleSectionJump = (e: MouseEvent<HTMLAnchorElement>, sectionId: "demos" | "sandboxes") => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    window.history.replaceState({}, "", `${window.location.pathname}#${sectionId}`);
+    scrollToSection(sectionId);
+  };
+
   const openSandbox = (id: SandboxId) => {
     if (id === "kb-qa") setKbOpen(true);
     else if (id === "seo-benchmark") setSeoModal("audit");
@@ -583,25 +598,26 @@ export function AILabPage() {
             the full pipeline into your business and run it for you end-to-end.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#demos" className="btn btn-primary">
+            <a
+              href="#demos"
+              onClick={(e) => handleSectionJump(e, "demos")}
+              className="btn btn-primary"
+            >
               Launch a free demo <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#sandboxes" className="btn btn-ghost">
-              <Search className="h-4 w-4 text-cobalt" />
-              Live site &amp; SEO sandboxes
-            </a>
             <a
-              href={BOOK_HREF}
-              {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              href="#sandboxes"
+              onClick={(e) => handleSectionJump(e, "sandboxes")}
               className="btn btn-ghost"
             >
-              Book a discovery call <ArrowUpRight className="h-4 w-4" />
+              <Search className="h-4 w-4 text-cobalt" />
+              Live site &amp; SEO sandboxes
             </a>
           </div>
         </div>
       </section>
 
-      <section id="demos" className="bg-paper py-14 sm:py-20">
+      <section id="demos" className="scroll-mt-20 bg-paper py-14 sm:scroll-mt-24 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           {/* PART 1: TOP 3 GENERATIVE WIDGETS */}
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -769,7 +785,7 @@ export function AILabPage() {
           </div>
 
           {/* PART 2: BRIDGING EDITORIAL HEADER + 2x2 INSTANT DIAGNOSTIC SANDBOXES */}
-          <div id="sandboxes" className="mt-16 border-t border-rule pt-14 sm:mt-20 sm:pt-18">
+          <div id="sandboxes" className="mt-16 scroll-mt-20 border-t border-rule pt-14 sm:mt-20 sm:scroll-mt-24 sm:pt-18">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
                 <p className="eyebrow mb-3 text-cobalt">Live site &amp; ops diagnostics</p>
