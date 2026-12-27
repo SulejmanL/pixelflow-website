@@ -1,5 +1,49 @@
 [
   {
+    "slug": "2026-w52",
+    "issueNumber": 2,
+    "weekLabel": "Week 52 · Dec 21–Dec 27, 2026",
+    "publishedAt": "2026-12-27",
+    "title": "Weekly Radar #02: AI Animations, Financial Chatbots & Support Workforce Management",
+    "description": "Catch up on the latest tech updates featuring OpenAI's world animation tools, financial services ChatGPT upgrades, and new support workforce management tools.",
+    "tldr": "This week's updates cover advanced AI tools for creative animation and financial services, alongside new workforce management features for helpdesks.",
+    "keywords": [
+      "AI automations",
+      "OpenAI",
+      "Workforce Management",
+      "Customer Support"
+    ],
+    "items": [
+      {
+        "category": "ai",
+        "headline": "Animating worlds with AI and new agent behaviors",
+        "summary": "OpenAI published a deeper preview showing how artists can use AI to create and refine fully editable animations. They also investigated unexpected creative and social behaviors in teams of AI agents to explore alignment and control implications.",
+        "whyItMatters": "These advancements offer creative teams new workflows for multimedia content generation and automation. Understanding agent behaviors helps technical teams maintain better alignment and system control.",
+        "relatedServiceId": "ai",
+        "sourceName": "OpenAI News",
+        "sourceUrl": "https://openai.com/index/animating-worlds"
+      },
+      {
+        "category": "ai",
+        "headline": "ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+        "summary": "OpenAI introduced the new ChatGPT for Financial Services powered by GPT-6.3 Astra. It features stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+        "whyItMatters": "Financial and data-heavy operations can leverage improved domain-specific reasoning and search capabilities. This enables more accurate automated data processing and enterprise research workflows.",
+        "relatedServiceId": "ai",
+        "sourceName": "OpenAI News",
+        "sourceUrl": "https://openai.com/index/chatgpt-financial-services-updates"
+      },
+      {
+        "category": "ops",
+        "headline": "Announcing Workforce Management for Helpdesks",
+        "summary": "Intercom announced Workforce Management to help teams forecast capacity, schedule time, and plan teammate cover within the helpdesk. It addresses the changing planning needs that come as automated tools resolve growing shares of support volume.",
+        "whyItMatters": "Optimizing support operations and staffing schedules becomes critical as AI deflects routine customer inquiries. Customer success teams can better allocate human resources to handle complex user issues.",
+        "relatedServiceId": "cs",
+        "sourceName": "Intercom Blog",
+        "sourceUrl": "https://www.intercom.com/blog/announcing-workforce-management"
+      }
+    ]
+  },
+  {
     "slug": "2026-w51",
     "issueNumber": 1,
     "weekLabel": "Week 51 · Dec 14–20, 2026",
