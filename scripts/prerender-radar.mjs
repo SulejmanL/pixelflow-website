@@ -39,6 +39,7 @@ const {
   SERVICES,
   PROJECTS,
   PROCESS,
+  EXPERIENCE_HIGHLIGHTS,
   AI_LAB_DEMOS,
   AI_LAB_SANDBOXES,
   AGENT_SKILL_KIT,
@@ -207,7 +208,7 @@ writeRoute(
           "@type": "CollectionPage",
           "@id": `${ORIGIN}/services#webpage`,
           url: `${ORIGIN}/services`,
-          name: "Pixelflow Services: AI Automation, Knowledge Base, Support Ops, Web Design & Technical SEO",
+          name: "Pixelflow Services: AI Automation, Knowledge Base, Support Ops, Web Design & Technical SEO & GEO",
           isPartOf: { "@id": `${ORIGIN}/#website` },
         },
         breadcrumbSchema([
@@ -240,6 +241,16 @@ for (const s of SERVICES) {
             url: serviceUrl,
             provider: { "@id": `${ORIGIN}/#organization` },
             areaServed: "Worldwide",
+            ...(s.id === "seo"
+              ? {
+                  alternateName: [
+                    "Generative Engine Optimization (GEO)",
+                    "AI Search (AIS) Visibility Tracking",
+                  ],
+                  keywords:
+                    "technical SEO, GEO, generative engine optimization, AI search visibility, ChatGPT citations, Perplexity, Gemini, Claude, SEOmonitor, llms.txt, Schema.org",
+                }
+              : {}),
           },
           breadcrumbSchema([
             ["Home", "/"],
@@ -513,7 +524,8 @@ const botKnowledgeLines = [
   `COMPANY: Pixelflow. Tagline: "From manual to flowing".`,
   `Pixelflow is a founder-led studio for AI & n8n workflow automation, SaaS web design, knowledge base systems, customer support operations (SupportOps) and technical SEO & GEO (Generative Engine Optimization / AI Search visibility tracking via SEOmonitor). It works with B2B SaaS teams, SEO and digital agencies, growing SMBs, and operations leaders adopting AI. The approach is practical, verifiable, and zero hype.`,
   `Website: ${ORIGIN}. Email: ${EMAIL}. Booking: ${CALENDLY_URL} (free 30-minute discovery call).`,
-  `Founder: Sulejman Lekovic (based in Serbia, working worldwide), with 7+ years of experience inside SaaS customer support and operations. LinkedIn: ${LINKS.linkedin} . GitHub: ${LINKS.github} .`,
+  `Founder: Sulejman Lekovic (based in Serbia, working worldwide), with 7+ years of experience inside SaaS customer support and operations (including SEOmonitor and Semrush). LinkedIn: ${LINKS.linkedin} . GitHub: ${LINKS.github} .`,
+  `Founder experience highlights: ${EXPERIENCE_HIGHLIGHTS.map((e) => `${e.org} (${e.role}) — ${e.summary}`).join(" ")}`,
   `Certifications: Technical SEO Course (Semrush); Career Essentials in Generative AI (Microsoft and LinkedIn); n8n Academy Beginner Certification.`,
   ``,
   `LIVE DEMOS & THE AI LAB (${ORIGIN}/ai-lab):`,

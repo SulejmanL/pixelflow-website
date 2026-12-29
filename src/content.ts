@@ -736,10 +736,10 @@ export const EXPERIENCE_HIGHLIGHTS = [
       "Led a ~600-card Guru-to-internal knowledge base migration and built an AI Slack bot generating draft knowledge cards immediately from dev-support threads.",
   },
   {
-    org: "Launch Control",
-    role: "Technical Support & BI Reporting",
+    org: "Semrush",
+    role: "Technical Support & SEO Diagnostics",
     summary:
-      "Technical SaaS customer support, Power BI operational reporting and scalable escalation workflows for a high-volume software user base.",
+      "Supported global SaaS teams across Intercom and Salesforce at 95%+ CSAT, resolving complex site-audit, crawling and indexation issues and reproducing REST API bugs via cURL and Postman.",
   },
 ];
 
