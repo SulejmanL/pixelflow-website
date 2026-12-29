@@ -25,7 +25,7 @@ async function loadContent() {
       .replace(/export\s+\{[\s\S]*?\}\s+from\s+"\.\/contentCore\.ts";\n/g, "")
       .replace(/export\s+type\s+[\s\S]*?;\n\n/g, "")
       .replace(
-        /:\s*(Service\[\]|ProcessStep\[\]|Project\[\]|PrivacySection\[\]|AiLabDemoMeta\[\]|AiLabSandboxMeta\[\])/g,
+        /:\s*(Service\[\]|ProcessStep\[\]|Project\[\]|PrivacySection\[\]|AiLabDemoMeta\[\]|AiLabSandboxMeta\[\]|AgentSkillKitMeta)/g,
         "",
       );
     const combined = `${coreRaw}\n${detailRaw}`;
@@ -41,6 +41,7 @@ const {
   PROCESS,
   AI_LAB_DEMOS,
   AI_LAB_SANDBOXES,
+  AGENT_SKILL_KIT,
   EMAIL,
   CALENDLY_URL,
   LINKS,
@@ -163,7 +164,7 @@ writeRoute(
     path: "/",
     title: "Pixelflow | AI & n8n Automation, Knowledge Base & Support Ops",
     description:
-      "Principal-led studio building n8n & AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO.",
+      "Principal-led studio building n8n & AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO & GEO.",
     headExtra:
       '<link rel="preload" as="image" type="image/webp" imagesrcset="/pflow-emblem-144.webp 142w, /pflow-emblem-192.webp 176w, /pflow-emblem.webp 260w" imagesizes="(max-width: 639px) 81px, (max-width: 1023px) 150px, 175px" media="(min-width: 640px)" fetchpriority="high" />',
     jsonLd: {
@@ -198,7 +199,7 @@ writeRoute(
     path: "/services",
     title: "AI Automation, Docs, Support Ops & Web Services | Pixelflow",
     description:
-      "Explore Pixelflow's five connected services: n8n & AI automation, knowledge base migration, customer support operations, fast React web design and technical SEO.",
+      "Explore Pixelflow's five connected services: n8n & AI automation, knowledge base migration, customer support operations, fast React web design and technical SEO & GEO.",
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
@@ -510,7 +511,7 @@ writeFileSync(join(root, "public/sitemap.xml"), sitemapXml);
 const latestIssue = issues[0];
 const botKnowledgeLines = [
   `COMPANY: Pixelflow. Tagline: "From manual to flowing".`,
-  `Pixelflow is a founder-led studio for AI & n8n workflow automation, SaaS web design, knowledge base systems, customer support operations (SupportOps) and technical SEO. It works with B2B SaaS teams, SEO and digital agencies, growing SMBs, and operations leaders adopting AI. The approach is practical, verifiable, and zero hype.`,
+  `Pixelflow is a founder-led studio for AI & n8n workflow automation, SaaS web design, knowledge base systems, customer support operations (SupportOps) and technical SEO & GEO (Generative Engine Optimization / AI Search visibility tracking via SEOmonitor). It works with B2B SaaS teams, SEO and digital agencies, growing SMBs, and operations leaders adopting AI. The approach is practical, verifiable, and zero hype.`,
   `Website: ${ORIGIN}. Email: ${EMAIL}. Booking: ${CALENDLY_URL} (free 30-minute discovery call).`,
   `Founder: Sulejman Lekovic (based in Serbia, working worldwide), with 7+ years of experience inside SaaS customer support and operations. LinkedIn: ${LINKS.linkedin} . GitHub: ${LINKS.github} .`,
   `Certifications: Technical SEO Course (Semrush); Career Essentials in Generative AI (Microsoft and LinkedIn); n8n Academy Beginner Certification.`,
@@ -527,6 +528,7 @@ const botKnowledgeLines = [
     (s) =>
       `- ${s.title} (${s.badge} on ${ORIGIN}/ai-lab -> "${s.cta}"): ${s.botSummary} Done-for-you delivery: ${s.doneForYou}`,
   ),
+  `- ${AGENT_SKILL_KIT.title} (${AGENT_SKILL_KIT.priceLabel} · ${AGENT_SKILL_KIT.trustBadge} on ${AGENT_SKILL_KIT.marketplace}: ${AGENT_SKILL_KIT.href}, featured on ${ORIGIN}/ai-lab#starter-kit): ${AGENT_SKILL_KIT.botSummary} Done-for-you delivery: ${AGENT_SKILL_KIT.doneForYou}`,
   `- Weekly Radar (🔎 on ${ORIGIN}/radar): weekly curated brief covering practical updates in AI agents, n8n workflow automation, Google Search / SEO, and support tooling.${
     latestIssue
       ? ` Latest issue: "${latestIssue.title}" (${latestIssue.weekLabel}, ${ORIGIN}/radar/${latestIssue.slug}) — ${latestIssue.tldr}`
@@ -562,7 +564,7 @@ const allLabTitles = [
 
 const llmsTxt = `# Pixelflow
 
-> Pixelflow is a founder-led studio that builds n8n and AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO for B2B SaaS teams and growing businesses. Founder: Sulejman Leković, based in Serbia, working worldwide.
+> Pixelflow is a founder-led studio that builds n8n and AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO & GEO (AI Search visibility) for B2B SaaS teams and growing businesses. Founder: Sulejman Leković, based in Serbia, working worldwide.
 
 ## Services
 
@@ -574,6 +576,7 @@ ${SERVICES.map((s) => `- [${s.h1}](${ORIGIN}${s.path}): ${s.pitch}`).join("\n")}
 - [Case studies](${ORIGIN}/work): ${PROJECTS.map((p) => p.title).join("; ")}.
 - [About](${ORIGIN}/about): founder background and how Pixelflow works.
 - [AI Lab](${ORIGIN}/ai-lab): live interactive demos and free no-email browser sandboxes — ${allLabTitles}.
+- [${AGENT_SKILL_KIT.title} on ${AGENT_SKILL_KIT.marketplace}](${AGENT_SKILL_KIT.href}): free, security-scanned SKILL.md & n8n production chatbot package (${AGENT_SKILL_KIT.version}) by Sulejman Leković.
 - [Weekly Radar](${ORIGIN}/radar): weekly brief on AI, n8n and Google Search changes.${
   latestIssue ? ` Latest: [${latestIssue.title}](${ORIGIN}/radar/${latestIssue.slug}).` : ""
 }

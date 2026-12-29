@@ -1,5 +1,6 @@
-import { ArrowRight, ArrowUpRight, Globe } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Globe, ShieldCheck } from "lucide-react";
 import {
+  AGENT_SKILL_KIT,
   BOOK_EXTERNAL,
   BOOK_HREF,
   CORE_STACK,
@@ -146,7 +147,31 @@ export function About() {
                     })}
                   </ul>
 
-                  <div className="mt-7 flex flex-wrap gap-2 border-t border-rule pt-5">
+                  <div className="mt-6 rounded-2xl border border-cobalt/25 bg-gradient-to-br from-cobalt/[0.06] via-sky-500/[0.05] to-emerald-500/[0.06] p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-cobalt uppercase">
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                        Verified Open Skill · {AGENT_SKILL_KIT.marketplace}
+                      </span>
+                      <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
+                        Free · {AGENT_SKILL_KIT.version}
+                      </span>
+                    </div>
+                    <a
+                      href={AGENT_SKILL_KIT.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group mt-2 flex items-center justify-between gap-2 text-sm font-semibold text-ink transition hover:text-cobalt"
+                    >
+                      <span>{AGENT_SKILL_KIT.title}</span>
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-cobalt px-2.5 py-1 text-[11px] font-semibold text-white shadow-2xs transition group-hover:bg-cobalt-deep">
+                        View on Agensi
+                        <ArrowUpRight className="h-3 w-3" />
+                      </span>
+                    </a>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap gap-2 border-t border-rule pt-5">
                     {[
                       { label: "LinkedIn", href: LINKS.linkedin, external: true },
                       { label: "GitHub", href: LINKS.github, external: true },

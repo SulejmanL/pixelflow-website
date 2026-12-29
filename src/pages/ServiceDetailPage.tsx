@@ -70,7 +70,7 @@ const EVERVAULT_META: Record<
 };
 
 function formatDeliverTitle(service: Service): string {
-  if (service.id === "seo") return "technical SEO";
+  if (service.id === "seo") return "technical SEO & GEO";
   if (service.id === "cs") return "support operations";
   if (service.id === "ai") return "AI & n8n automations";
   return service.title.toLowerCase();

@@ -136,6 +136,55 @@ export const AI_LAB_SANDBOXES: AiLabSandboxMeta[] = [
   },
 ];
 
+export type AgentSkillKitMeta = {
+  title: string;
+  version: string;
+  marketplace: string;
+  category: string;
+  priceLabel: string;
+  trustBadge: string;
+  href: string;
+  tagline: string;
+  highlights: string[];
+  packageFiles: string[];
+  doneForYou: string;
+  cta: string;
+  botSummary: string;
+};
+
+export const AGENT_SKILL_KIT: AgentSkillKitMeta = {
+  title: "n8n Production Chatbot Kit",
+  version: "v1.0.0",
+  marketplace: "Agensi",
+  category: "Workflow Automation · SKILL.md",
+  priceLabel: "Free · Open Skill",
+  trustBadge: "Security Scan Passed",
+  href: "https://www.agensi.io/skills/n8n-production-chatbot-kit",
+  tagline:
+    "Get a security-scanned, production-ready n8n website chatbot package that answers strictly from a grounded knowledge base, enforces daily per-visitor spend limits, fails over across AI providers, and captures leads safely.",
+  highlights: [
+    "Ready-to-import n8n support & lead workflow",
+    "Grounded live website KB crawler (zero guessing)",
+    "Lightweight 1-line embeddable chat widget",
+    "Automatic daily per-visitor AI spend caps",
+    "Malicious-link SSRF & bot abuse protection",
+    "Automatic backup AI provider failover",
+  ],
+  packageFiles: [
+    "SKILL.md",
+    "assets/support-chatbot-workflow.json",
+    "assets/kb-live-crawler-workflow.json",
+    "assets/chat-widget.js",
+    "assets/bot-knowledge.example.txt",
+    "references/CUSTOMIZATION_GUIDE.md",
+  ],
+  doneForYou:
+    "Want this wired directly into your live Help Center, Intercom/Zendesk, Slack escalations, and custom domain? We deploy and maintain it end-to-end.",
+  cta: "Get free kit on Agensi",
+  botSummary:
+    "Free, security-scanned SKILL.md & n8n starter kit published by Sulejman Lekovic on Agensi (v1.0.0, compatible with Claude Code, Cursor, Codex, OpenClaw and 30+ AI agents). Includes ready-to-import n8n chatbot & live KB crawler workflows, 1-line chat-widget.js, daily per-visitor spending limits, SSRF/bot abuse protection, and automatic backup AI provider failover.",
+};
+
 export type ServiceFaq = {
   q: string;
   a: string;
@@ -487,15 +536,16 @@ export const SERVICES: Service[] = [
     path: "/technical-seo",
     legacyPaths: ["/seo"],
     num: "05",
-    title: "Technical SEO",
-    h1: "Technical SEO Audits & On-Page Foundations",
-    seoTitle: "Technical SEO Audit & On-Page SEO for SaaS | Pixelflow",
+    title: "Technical SEO & GEO",
+    shortTitle: "SEO & GEO",
+    h1: "Technical SEO & GEO (AI Search) Foundations",
+    seoTitle: "Technical SEO & GEO (AI Search) Audits for SaaS | Pixelflow",
     seoDescription:
-      "Technical SEO audits, Core Web Vitals optimization, SPA prerendering, Schema.org structured data and search-ready SaaS help centers.",
-    accent: "Technical SEO",
-    pitch: "A fast, crawlable, schema-rich site that search engines and AI answer engines understand.",
+      "Technical SEO audits, GEO & AI Search (AIS) visibility tracking across ChatGPT, Gemini, Claude & Perplexity via SEOmonitor, SPA prerendering and Schema.org.",
+    accent: "Technical SEO & GEO",
+    pitch: "A fast, crawlable, schema-rich site tracked across Google and AI answer engines.",
     intro:
-      "Not a bloated content treadmill, just high-leverage technical and on-page foundations. We fix indexation leaks, Core Web Vitals, search-intent structure and help center discoverability so your pages actually rank.",
+      "Not a bloated content treadmill, just high-leverage technical, on-page and Generative Engine Optimization (GEO) foundations. We fix indexation leaks, SPA rendering, Schema.org entities and help center discoverability — then track your rankings and AI Search (AIS) citations across Google, ChatGPT, Gemini, Claude and Perplexity.",
     theme: "light",
     subs: [
       {
@@ -508,23 +558,27 @@ export const SERVICES: Service[] = [
       },
       {
         title: "Site structure & hygiene",
-        text: "Clean XML sitemaps, robots.txt, 404/301 hygiene and URL architecture that focus crawl budget on your highest-value commercial pages.",
+        text: "Clean XML sitemaps, robots.txt, llms.txt, 404/301 hygiene and URL architecture that focus crawl budget on your highest-value commercial pages.",
       },
       {
         title: "Search-ready help centers",
         text: "Optimize public documentation and FAQs so prospects and customers discover verified answers on Google and AI search before opening tickets.",
+      },
+      {
+        title: "GEO & AI Search (AIS) tracking",
+        text: "Track brand mentions vs. cited domain links across ChatGPT, Gemini, Claude and Perplexity alongside Google SERP keyword groups in SEOmonitor, wired to automated n8n visibility digests.",
       },
     ],
     serviceSteps: [
       {
         step: "01",
         title: "Crawl & Search Console audit",
-        text: "We inspect raw HTML rendering, Search Console coverage, Core Web Vitals bottlenecks and keyword intent gaps across every route.",
+        text: "We inspect raw HTML rendering, Search Console coverage, AI crawler access, Core Web Vitals bottlenecks and keyword intent gaps across every route.",
       },
       {
         step: "02",
-        title: "Fix code & on-page structure",
-        text: "We patch canonicals, prerendering, redirects, image/bundle weight, Schema.org JSON-LD and page-level keyword headings directly.",
+        title: "Fix code & GEO structure",
+        text: "We patch canonicals, prerendering, llms.txt, redirects, image/bundle weight, Schema.org JSON-LD and page-level keyword headings directly.",
       },
       {
         step: "03",
@@ -533,30 +587,30 @@ export const SERVICES: Service[] = [
       },
       {
         step: "04",
-        title: "Indexing & monitoring guide",
-        text: "We submit updated sitemaps in Search Console and hand over a practical checklist to keep new pages fast and search-ready.",
+        title: "SEO & AI Search (AIS) tracking",
+        text: "We submit updated sitemaps in Search Console and set up ongoing Google + multi-LLM AI Search tracking in SEOmonitor so ranking and citation gains stay measurable.",
       },
     ],
     faqs: [
       {
-        q: "What is included in a Pixelflow Technical SEO Audit?",
-        a: "We audit raw HTML crawlability (especially React/SPA client-side rendering traps), Search Console indexation, canonicals and redirects, mobile PageSpeed / Core Web Vitals, Schema.org structured data, internal linking and commercial keyword mapping, delivered with exact code fixes.",
+        q: "What is included in a Pixelflow Technical SEO & GEO Audit?",
+        a: "We audit raw HTML crawlability (especially React/SPA client-side rendering traps), AI bot access (GPTBot, ClaudeBot, PerplexityBot, llms.txt), Search Console indexation, canonicals and redirects, mobile Core Web Vitals, Schema.org structured data, internal linking and commercial keyword mapping, delivered with exact code fixes.",
       },
       {
         q: "Do you actually implement the technical SEO fixes in code, or just hand over a PDF?",
         a: "Both options work, though most teams hire us because we implement the fixes directly in React, Vite, WordPress, Netlify or Cloudflare instead of just handing over a generic 60-page automated export.",
       },
       {
-        q: "Does technical SEO also help visibility in ChatGPT, Perplexity and Google AI Overviews?",
-        a: "Yes. AI search crawlers often do not execute complex client-side JavaScript. Prerendering clean semantic HTML, adding explicit FAQ sections and wiring accurate Organization, Service and Article JSON-LD makes your site directly readable and citable by AI engines.",
+        q: "How do you optimize and track visibility in ChatGPT, Perplexity, Gemini and Claude (GEO / AIS)?",
+        a: "First, we make your site effortlessly readable and citable by AI engines via static HTML prerendering, clean llms.txt indexes, explicit FAQ/Entity JSON-LD and structured documentation. Then we track real AI Search (AIS) performance in SEOmonitor alongside your Google keyword groups — distinguishing plain brand mentions from linked domain citations across ChatGPT, Gemini, Claude and Perplexity, with optional automated n8n digests.",
       },
       {
-        q: "Why optimize a SaaS Help Center or Knowledge Base for SEO?",
-        a: "Public help articles capture high-intent long-tail searches from both prospects comparing features (e.g., integrations, security, migrations) and active users self-solving issues. That drives qualified organic traffic while deflecting repetitive support tickets.",
+        q: "Why optimize a SaaS Help Center or Knowledge Base for SEO and GEO?",
+        a: "Public help articles capture high-intent long-tail questions from both buyers comparing capabilities (integrations, security, migrations) and LLMs grounding their product recommendations. Optimizing your docs drives qualified organic discovery while deflecting repetitive Tier-1 support tickets.",
       },
     ],
-    bestFor: "SaaS sites, SPA/redesign launches and teams fixing technical bottlenecks before scaling content.",
-    tools: ["Search Console", "Semrush", "PageSpeed Insights", "Schema.org"],
+    bestFor: "SaaS sites, SPA/redesign launches and B2B teams measuring visibility across both Google SERPs and AI answer engines.",
+    tools: ["SEOmonitor (SEO & AIS)", "Search Console", "Semrush", "PageSpeed Insights", "Schema.org"],
   },
 ];
 
@@ -608,6 +662,10 @@ export const PROJECTS: Project[] = [
     services: ["ai", "cs"],
     metric: "< 10s response · Grounded answers + Slack hand-off",
     text: "Production AI support assistant built on n8n and LLM APIs (powering live assistants like Flo on this site). Answers recurring Tier-1 questions strictly from verified documentation, keeps multi-turn context, logs to Google Sheets and escalates complex requests to a human in Slack.",
+    link: {
+      label: "Get free n8n Chatbot Kit on Agensi",
+      href: "https://www.agensi.io/skills/n8n-production-chatbot-kit",
+    },
     stack: ["n8n", "OpenAI / Gemini", "Slack", "Google Sheets"],
     note: "Production System · Pixelflow",
   },
@@ -669,7 +727,7 @@ export const EXPERIENCE_HIGHLIGHTS = [
     org: "Pixelflow",
     role: "Founder · AI, Web & Support Ops",
     summary:
-      "Designing and building n8n automations, docs-grounded AI assistants, knowledge base migrations, fast React websites and technical SEO for SaaS and SMB teams.",
+      "Designing and building n8n automations, docs-grounded AI assistants, knowledge base migrations, fast React websites and technical SEO & GEO (AI Search) systems for SaaS and SMB teams.",
   },
   {
     org: "SEOmonitor",
@@ -693,7 +751,7 @@ export const CORE_STACK = [
   "Zendesk",
   "Guru & Notion",
   "Slack API",
-  "Semrush",
+  "SEOmonitor & Semrush",
 ];
 
 export type PrivacySection = {

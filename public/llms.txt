@@ -1,6 +1,6 @@
 # Pixelflow
 
-> Pixelflow is a founder-led studio that builds n8n and AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO for B2B SaaS teams and growing businesses. Founder: Sulejman Leković, based in Serbia, working worldwide.
+> Pixelflow is a founder-led studio that builds n8n and AI workflow automations, knowledge base migrations, customer support operations, fast React websites and technical SEO & GEO (AI Search visibility) for B2B SaaS teams and growing businesses. Founder: Sulejman Leković, based in Serbia, working worldwide.
 
 ## Services
 
@@ -8,7 +8,7 @@
 - [SaaS Web Design & Fast React Websites](https://pixelflow.cloud/web-design): Fast, modern marketing websites built to convert buyers and pass Core Web Vitals.
 - [Knowledge Base Migration & AI-Synced Docs](https://pixelflow.cloud/knowledge-base): Search-ready documentation your customers, support agents and AI bots can actually trust.
 - [Customer Support Operations Consulting](https://pixelflow.cloud/support-operations): Support workflows, triage rules and helpdesk tooling that stay fast as ticket volume grows.
-- [Technical SEO Audits & On-Page Foundations](https://pixelflow.cloud/technical-seo): A fast, crawlable, schema-rich site that search engines and AI answer engines understand.
+- [Technical SEO & GEO (AI Search) Foundations](https://pixelflow.cloud/technical-seo): A fast, crawlable, schema-rich site tracked across Google and AI answer engines.
 - [All services](https://pixelflow.cloud/services)
 
 ## Proof and context
@@ -16,7 +16,8 @@
 - [Case studies](https://pixelflow.cloud/work): Knowledge base migration & Slack auto-draft bot; Containerized Slack support & ops automations; Unified WBR reporting & support operations dashboard; Docs-grounded AI customer support assistant; WanderCheap — fast travel & transit guide.
 - [About](https://pixelflow.cloud/about): founder background and how Pixelflow works.
 - [AI Lab](https://pixelflow.cloud/ai-lab): live interactive demos and free no-email browser sandboxes — Website Knowledge Base Q&A, cURL SEO & Peer Benchmark, Help Center & RAG Auditor, SupportOps & n8n ROI Calculator, AI Reels Engine, Photo → Ad Pack, Voice & Video → SOP.
-- [Weekly Radar](https://pixelflow.cloud/radar): weekly brief on AI, n8n and Google Search changes. Latest: [Weekly Radar #01: Google Core Update, n8n 3.x & Zendesk AI Migration](https://pixelflow.cloud/radar/2026-w51).
+- [n8n Production Chatbot Kit on Agensi](https://www.agensi.io/skills/n8n-production-chatbot-kit): free, security-scanned SKILL.md & n8n production chatbot package (v1.0.0) by Sulejman Leković.
+- [Weekly Radar](https://pixelflow.cloud/radar): weekly brief on AI, n8n and Google Search changes. Latest: [Weekly Radar #02: AI Animations, Financial Chatbots & Support Workforce Management](https://pixelflow.cloud/radar/2026-w52).
 - [Full knowledge brief](https://pixelflow.cloud/bot-knowledge.txt): structured service, AI Lab and case-study knowledge updated on every release.
 - [Privacy Policy](https://pixelflow.cloud/privacy): how the site handles personal data.
 

@@ -90,13 +90,14 @@ export const SERVICE_SUMMARIES: ServiceSummary[] = [
     path: "/technical-seo",
     legacyPaths: ["/seo"],
     num: "05",
-    title: "Technical SEO",
-    seoTitle: "Technical SEO Audit & On-Page SEO for SaaS | Pixelflow",
+    title: "Technical SEO & GEO",
+    shortTitle: "SEO & GEO",
+    seoTitle: "Technical SEO & GEO (AI Search) Audits for SaaS | Pixelflow",
     seoDescription:
-      "Technical SEO audits, Core Web Vitals optimization, SPA prerendering, Schema.org structured data and search-ready SaaS help centers.",
-    pitch: "A fast, crawlable, schema-rich site that search engines and AI answer engines understand.",
-    subCount: 4,
-    tools: ["Search Console", "Semrush", "PageSpeed Insights", "Schema.org"],
+      "Technical SEO audits, GEO & AI Search (AIS) visibility tracking across ChatGPT, Gemini, Claude & Perplexity via SEOmonitor, SPA prerendering and Schema.org.",
+    pitch: "A fast, crawlable, schema-rich site tracked across Google and AI answer engines.",
+    subCount: 5,
+    tools: ["SEOmonitor (SEO & AIS)", "Search Console", "Semrush", "PageSpeed Insights", "Schema.org"],
   },
 ];
 

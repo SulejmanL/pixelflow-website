@@ -83,11 +83,12 @@ const SUB_VISUAL_MAP: Record<string, IconTileStyle> = {
   "Tooling setup & integration": { icon: Plug, bg: "from-[#0ea5e9] to-[#6366f1]", glow: "shadow-[0_8px_20px_-6px_rgba(14,165,233,0.45)]" },
   "Metrics & reporting": { icon: LineChart, bg: "from-[#10b981] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(16,185,129,0.45)]" },
   "Team enablement": { icon: Users, bg: "from-[#06b6d4] to-[#2563eb]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.45)]" },
-  // Foundational SEO
+  // Foundational SEO & GEO
   "Technical SEO audit": { icon: Search, bg: "from-[#0066e6] to-[#38bdf8]", glow: "shadow-[0_8px_20px_-6px_rgba(0,149,255,0.45)]" },
   "On-page foundations": { icon: FileCode2, bg: "from-[#0284c7] to-[#06b6d4]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.45)]" },
   "Site structure & hygiene": { icon: Network, bg: "from-[#2563eb] to-[#38bdf8]", glow: "shadow-[0_8px_20px_-6px_rgba(37,99,235,0.45)]" },
   "Search-ready help centers": { icon: BookOpen, bg: "from-[#10b981] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(16,185,129,0.45)]" },
+  "GEO & AI Search (AIS) tracking": { icon: LineChart, bg: "from-[#0ea5e9] via-[#0077e6] to-[#10b981]", glow: "shadow-[0_8px_20px_-6px_rgba(14,165,233,0.5)]" },
 };
 
 export function getSubVisual(title: string, fallbackService: ServiceId): IconTileStyle {

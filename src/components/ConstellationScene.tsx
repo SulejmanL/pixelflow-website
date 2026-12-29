@@ -70,7 +70,7 @@ function buildGraph(): { nodes: GraphNode[]; edges: GraphEdge[] } {
     { id: "web", nx: 0.79, ny: 0.28, r: 7.5, color: HUB_COLORS.web, serviceId: "web", label: "Web Design" },
     { id: "kb", nx: 0.60, ny: 0.44, r: 8.2, color: HUB_COLORS.kb, serviceId: "kb", label: "Knowledge Base" },
     { id: "cs", nx: 0.55, ny: 0.64, r: 7.5, color: HUB_COLORS.cs, serviceId: "cs", label: "Support Ops" },
-    { id: "seo", nx: 0.82, ny: 0.58, r: 7.5, color: HUB_COLORS.seo, serviceId: "seo", label: "Technical SEO" },
+    { id: "seo", nx: 0.82, ny: 0.58, r: 7.5, color: HUB_COLORS.seo, serviceId: "seo", label: "SEO & GEO" },
 
     // 8..28: Cohesive brand-aligned satellite nodes (Sky, Cobalt, Cyan, Emerald, Aqua — zero off-brand purple)
     { id: "s1", nx: 0.39, ny: 0.24, r: 4.1, color: "#38bdf8" },
@@ -780,7 +780,7 @@ export function ConstellationScene({
     { id: "web", label: "Web Design", left: "79%", top: "28%", dot: HUB_COLORS.web },
     { id: "kb", label: "Knowledge Base", left: "60%", top: "44%", dot: HUB_COLORS.kb },
     { id: "cs", label: "Support Ops", left: "55%", top: "64%", dot: HUB_COLORS.cs },
-    { id: "seo", label: "Technical SEO", left: "82%", top: "58%", dot: HUB_COLORS.seo },
+    { id: "seo", label: "SEO & GEO", left: "82%", top: "58%", dot: HUB_COLORS.seo },
   ];
 
   return (

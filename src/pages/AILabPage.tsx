@@ -29,6 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
+  AGENT_SKILL_KIT,
   AI_LAB_DEMOS,
   AI_LAB_SANDBOXES,
   BOOK_EXTERNAL,
@@ -495,12 +496,15 @@ export function AILabPage() {
 
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, "");
-    if (hash === "demos" || hash === "sandboxes") {
+    if (hash === "demos" || hash === "sandboxes" || hash === "starter-kit") {
       requestAnimationFrame(() => scrollToSection(hash));
     }
   }, []);
 
-  const handleSectionJump = (e: MouseEvent<HTMLAnchorElement>, sectionId: "demos" | "sandboxes") => {
+  const handleSectionJump = (
+    e: MouseEvent<HTMLAnchorElement>,
+    sectionId: "demos" | "sandboxes" | "starter-kit",
+  ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
     window.history.replaceState({}, "", `${window.location.pathname}#${sectionId}`);
@@ -558,6 +562,14 @@ export function AILabPage() {
             >
               <Search className="h-4 w-4 text-cobalt" />
               Live site &amp; SEO sandboxes
+            </a>
+            <a
+              href="#starter-kit"
+              onClick={(e) => handleSectionJump(e, "starter-kit")}
+              className="btn btn-ghost"
+            >
+              <ShieldCheck className="h-4 w-4 text-cobalt" />
+              Free n8n chatbot kit
             </a>
           </div>
         </div>
@@ -845,6 +857,148 @@ export function AILabPage() {
                 );
               })}
             </div>
+          </div>
+
+          {/* PART 3: VERIFIED AGENT SKILL & FREE PRODUCTION STARTER KIT */}
+          <div
+            id="starter-kit"
+            className="mt-16 scroll-mt-20 border-t border-rule pt-14 sm:mt-20 sm:scroll-mt-24 sm:pt-18"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="eyebrow mb-3 text-cobalt">Open production kit · Verified agent skill</p>
+                <h2 className="display text-3xl text-ink sm:text-5xl">
+                  Inspect or deploy our <span className="accent-serif">free n8n kit</span>
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  Prefer to look under the hood first? Grab our security-scanned{" "}
+                  <span className="font-mono text-xs font-semibold text-ink">SKILL.md</span> &amp; n8n
+                  chatbot package on Agensi — compatible with Claude Code, Cursor, Codex, and 30+ AI
+                  coding agents.
+                </p>
+              </div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                {AGENT_SKILL_KIT.marketplace} · {AGENT_SKILL_KIT.trustBadge}
+              </p>
+            </div>
+
+            <Reveal className="mt-8">
+              <article className="group grid min-w-0 grid-cols-1 overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.3)] lg:grid-cols-12">
+                {/* Left / Top Sapphire HUD Package Stage */}
+                <div className="relative flex min-w-0 flex-col justify-between overflow-hidden bg-[#091e47] p-5 text-white sm:p-7 lg:col-span-5">
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1448ff]/40 via-[#0ea5e9]/25 to-[#10b981]/30 opacity-95"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="grid-bg-dark pointer-events-none absolute inset-0 opacity-55"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-200 uppercase">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                        {AGENT_SKILL_KIT.trustBadge}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+                        {AGENT_SKILL_KIT.priceLabel} · {AGENT_SKILL_KIT.version}
+                      </span>
+                    </div>
+
+                    {/* Package Tree HUD */}
+                    <div className="mt-5 rounded-2xl border border-sky-300/20 bg-[#061533]/80 p-4 backdrop-blur-sm">
+                      <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                        <span className="font-mono text-[11px] font-semibold text-sky-200">
+                          WHAT&apos;S INSIDE PACKAGE
+                        </span>
+                        <span className="font-mono text-[10px] text-slate-300">
+                          7 files · 2 folders
+                        </span>
+                      </div>
+                      <ul className="mt-3 space-y-1.5 font-mono text-xs text-slate-200">
+                        {AGENT_SKILL_KIT.packageFiles.map((file) => (
+                          <li key={file} className="flex min-w-0 items-center gap-2">
+                            <FileText className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+                            <span className="truncate">{file}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-[11px] text-sky-100">
+                    <span className="font-medium">Works with 30+ AI coding agents</span>
+                    <span className="font-mono text-[10px] text-sky-300">
+                      Claude · Cursor · Codex · n8n
+                    </span>
+                  </div>
+                </div>
+
+                {/* Right / Bottom Crisp White Card Body */}
+                <div className="flex min-w-0 flex-col justify-between p-5 sm:p-7 lg:col-span-7">
+                  <div>
+                    <div className="flex items-start gap-3.5">
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1448ff] via-[#0ea5e9] to-[#10b981] text-white shadow-[0_10px_24px_-6px_rgba(20,72,255,0.5)] ring-1 ring-inset ring-white/30 sm:h-12 sm:w-12">
+                        <Workflow className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-mono text-[10px] font-semibold tracking-wider text-cobalt uppercase sm:text-[11px]">
+                          {AGENT_SKILL_KIT.marketplace} Marketplace · {AGENT_SKILL_KIT.category}
+                        </p>
+                        <h3 className="mt-0.5 text-xl leading-snug font-semibold tracking-tight text-ink sm:text-2xl">
+                          {AGENT_SKILL_KIT.title}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <p className="mt-3.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+                      {AGENT_SKILL_KIT.tagline}
+                    </p>
+
+                    <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {AGENT_SKILL_KIT.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex min-w-0 items-start gap-2 rounded-xl border border-rule bg-paper px-3 py-2 text-xs font-medium text-ink/90"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt" />
+                          <span className="min-w-0">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 space-y-4">
+                    <p className="rounded-xl border-l-2 border-cobalt bg-paper-2/85 px-3 py-2 text-xs leading-relaxed text-ink/80">
+                      <strong className="font-semibold text-cobalt">Done-for-you:</strong>{" "}
+                      {AGENT_SKILL_KIT.doneForYou}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={AGENT_SKILL_KIT.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary"
+                      >
+                        {AGENT_SKILL_KIT.cta}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                      <a
+                        href={BOOK_HREF}
+                        {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="btn btn-ghost"
+                      >
+                        Book custom setup
+                        <ArrowRight className="h-4 w-4 text-cobalt" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           </div>
         </div>
       </section>

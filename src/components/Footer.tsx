@@ -62,7 +62,7 @@ export function Footer() {
             </a>
             <p className="mt-3 max-w-xs text-sm text-muted">
               Principal-led AI &amp; n8n automation, knowledge bases, customer support operations,
-              fast React websites and technical SEO.
+              fast React websites and technical SEO &amp; GEO.
             </p>
           </div>
 

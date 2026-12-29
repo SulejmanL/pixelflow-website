@@ -30,7 +30,7 @@ All routes except `/` are lazy-loaded with `React.lazy` + `<Suspense>`:
 - `/privacy` — `PrivacyPage`
 - `*` — `NotFoundPage` (`noindex`)
 
-Single source of truth for entry-critical service summaries, SEO titles/descriptions, paths, legacy paths, and audiences is `src/contentCore.ts`; detailed service copy, `AI_LAB_DEMOS`, `AI_LAB_SANDBOXES`, case studies (`PROJECTS`), process steps (`PROCESS`), and privacy sections live in `src/content.ts` (lazy-loaded so the homepage entry bundle stays ~64 kB).
+Single source of truth for entry-critical service summaries, SEO titles/descriptions, paths, legacy paths, and audiences is `src/contentCore.ts`; detailed service copy, `AI_LAB_DEMOS`, `AI_LAB_SANDBOXES`, `AGENT_SKILL_KIT` (verified `n8n Production Chatbot Kit` on Agensi), case studies (`PROJECTS`), process steps (`PROCESS`), and privacy sections live in `src/content.ts` (lazy-loaded so the homepage entry bundle stays ~64 kB).
 
 ## Live AI Lab & Interactive Sandboxes
 Built around shared modal shell `src/components/LabModalShell.tsx` and client helpers in `src/lib/lab.ts`:
@@ -41,6 +41,7 @@ Built around shared modal shell `src/components/LabModalShell.tsx` and client he
 - **AI Reels Engine** (`ReelDemoModal.tsx`) — endpoint `/reel-demo`.
 - **Photo → Ad Pack** (`AdPackDemoModal.tsx`) — endpoint `/ad-pack-demo`.
 - **Voice & Video → SOP** (`SopDemoModal.tsx`) — endpoint `/sop-demo`.
+- **Verified Agent Skill / Free Starter Kit** (`#starter-kit` in `AILabPage.tsx`) — featured split-stage card linking to the security-scanned `n8n Production Chatbot Kit` on Agensi (`https://www.agensi.io/skills/n8n-production-chatbot-kit`), also linked on the matching `PROJECTS` case study card (`/work`, `/ai-automations`, `/support-operations`) and Founder card (`/about`).
 - **Exports:** Zero-dependency multi-sheet Excel (`.xlsx`) generator in `src/lib/xlsxExport.ts` used by the SEO, KB audit, and ROI tools.
 
 ## Build, SSR Prerendering & SEO Pipeline

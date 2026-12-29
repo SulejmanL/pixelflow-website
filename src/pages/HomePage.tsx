@@ -45,7 +45,7 @@ export function HomePage() {
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
                 Instead of juggling separate freelancers for n8n automation, knowledge base
-                migration, helpdesk operations, React web design and technical SEO, you work
+                migration, helpdesk operations, React web design and technical SEO &amp; GEO, you work
                 directly with one hands-on studio that wires them together.
               </p>
             </div>
