@@ -5,7 +5,6 @@ import {
   BOOK_HREF,
   CORE_STACK,
   EXPERIENCE_HIGHLIGHTS,
-  LINKS,
   PROCESS,
 } from "../content";
 import { Link } from "../lib/router";
@@ -169,23 +168,6 @@ export function About() {
                         <ArrowUpRight className="h-3 w-3" />
                       </span>
                     </a>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-2 border-t border-rule pt-5">
-                    {[
-                      { label: "LinkedIn", href: LINKS.linkedin, external: true },
-                      { label: "GitHub", href: LINKS.github, external: true },
-                      { label: "Calendly", href: BOOK_HREF, external: BOOK_EXTERNAL },
-                    ].map((l) => (
-                      <a
-                        key={l.label}
-                        href={l.href}
-                        {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="btn btn-ghost !px-3.5 !py-1.5 text-xs"
-                      >
-                        {l.label} <ArrowUpRight className="h-3.5 w-3.5 text-cobalt" />
-                      </a>
-                    ))}
                   </div>
                 </div>
               </div>
