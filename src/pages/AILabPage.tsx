@@ -31,7 +31,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
+  AGENSI_AFFILIATE_HREF,
   AGENT_SKILL_KIT,
+  AGENT_SKILL_KITS,
   AI_LAB_DEMOS,
   AI_LAB_SANDBOXES,
   BOOK_EXTERNAL,
@@ -989,27 +991,26 @@ export function AILabPage() {
             </div>
           </div>
 
-          {/* PART 3: VERIFIED AGENT SKILL & FREE PRODUCTION STARTER KIT */}
+          {/* PART 3: VERIFIED AGENT SKILLS & FREE PRODUCTION STARTER KITS */}
           <div
             id="starter-kit"
             className="mt-16 scroll-mt-20 border-t border-rule pt-14 sm:mt-20 sm:scroll-mt-24 sm:pt-18"
           >
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
-                <p className="eyebrow mb-3 text-cobalt">Open production kit · Verified agent skill</p>
+                <p className="eyebrow mb-3 text-cobalt">Open production kits · 4 verified agent skills</p>
                 <h2 className="display text-3xl text-ink sm:text-5xl">
-                  Inspect or deploy our <span className="accent-serif">free n8n kit</span>
+                  Inspect or deploy our <span className="accent-serif">free Agensi kits</span>
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                  Prefer to look under the hood first? Grab our security-scanned{" "}
-                  <span className="font-mono text-xs font-semibold text-ink">SKILL.md</span> &amp; n8n
-                  chatbot package on Agensi — compatible with Claude Code, Cursor, Codex, and 30+ AI
-                  coding agents.
+                  Prefer to look under the hood first? Grab our 4 security-scanned{" "}
+                  <span className="font-mono text-xs font-semibold text-ink">SKILL.md</span> packages
+                  on Agensi — compatible with Claude Code, Cursor, Codex, and 30+ AI coding agents.
                 </p>
               </div>
               <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                {AGENT_SKILL_KIT.marketplace} · {AGENT_SKILL_KIT.trustBadge}
+                {AGENT_SKILL_KIT.marketplace} · 4 / 4 {AGENT_SKILL_KIT.trustBadge}
               </p>
             </div>
 
@@ -1128,6 +1129,92 @@ export function AILabPage() {
                   </div>
                 </div>
               </article>
+            </Reveal>
+
+            {/* Additional 3 Live Verified Agensi Kits */}
+            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {AGENT_SKILL_KITS.slice(1).map((kit, idx) => {
+                const KitIcon = idx === 0 ? ShieldCheck : idx === 1 ? Search : Bot;
+                return (
+                  <Reveal key={kit.href} delay={idx * 0.05}>
+                    <article className="group flex h-full min-w-0 flex-col justify-between rounded-3xl border border-rule bg-white p-5 shadow-sm transition-all duration-300 hover:border-cobalt/45 hover:shadow-[0_22px_44px_-22px_rgba(20,72,255,0.28)] sm:p-6">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                            {kit.trustBadge}
+                          </span>
+                          <span className="font-mono text-[10px] font-semibold text-muted">
+                            Free · {kit.version}
+                          </span>
+                        </div>
+
+                        <div className="mt-4 flex items-start gap-3">
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1448ff] via-[#0ea5e9] to-[#10b981] text-white shadow-sm">
+                            <KitIcon className="h-5 w-5" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="font-mono text-[10px] font-semibold tracking-wider text-cobalt uppercase">
+                              {kit.category}
+                            </p>
+                            <h3 className="mt-0.5 text-base leading-snug font-semibold text-ink">
+                              {kit.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <p className="mt-3 text-sm leading-relaxed text-muted">{kit.tagline}</p>
+
+                        <ul className="mt-4 space-y-1.5">
+                          {kit.highlights.map((h) => (
+                            <li key={h} className="flex items-start gap-2 text-xs font-medium text-ink/85">
+                              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt" />
+                              <span>{h}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="mt-5 border-t border-rule pt-4">
+                        <a
+                          href={kit.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-primary w-full justify-center !py-2.5 text-[13px]"
+                        >
+                          {kit.cta}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
+
+            {/* Subtle Agensi Partner / Affiliate Strip */}
+            <Reveal delay={0.1} className="mt-6">
+              <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-cobalt/20 bg-paper-2/90 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] font-semibold tracking-wider text-cobalt uppercase">
+                    Agensi Marketplace Partner
+                  </p>
+                  <p className="mt-0.5 text-sm text-ink/85">
+                    Want to discover more open skills or publish your own{" "}
+                    <span className="font-mono text-xs font-semibold text-ink">SKILL.md</span>{" "}
+                    packages? Browse Agensi via our partner link.
+                  </p>
+                </div>
+                <a
+                  href={AGENSI_AFFILIATE_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  className="btn btn-ghost shrink-0 !py-2.5 text-[13px]"
+                >
+                  Explore Agensi Marketplace
+                  <ArrowUpRight className="h-4 w-4 text-cobalt" />
+                </a>
+              </div>
             </Reveal>
           </div>
         </div>

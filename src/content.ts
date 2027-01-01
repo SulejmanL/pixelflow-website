@@ -198,38 +198,131 @@ export type AgentSkillKitMeta = {
   botSummary: string;
 };
 
-export const AGENT_SKILL_KIT: AgentSkillKitMeta = {
-  title: "n8n Production Chatbot Kit",
-  version: "v1.0.0",
-  marketplace: "Agensi",
-  category: "Workflow Automation · SKILL.md",
-  priceLabel: "Free · Open Skill",
-  trustBadge: "Security Scan Passed",
-  href: "https://www.agensi.io/skills/n8n-production-chatbot-kit",
-  tagline:
-    "Get a security-scanned, production-ready n8n website chatbot package that answers strictly from a grounded knowledge base, enforces daily per-visitor spend limits, fails over across AI providers, and captures leads safely.",
-  highlights: [
-    "Ready-to-import n8n support & lead workflow",
-    "Grounded live website KB crawler (zero guessing)",
-    "Lightweight 1-line embeddable chat widget",
-    "Automatic daily per-visitor AI spend caps",
-    "Malicious-link SSRF & bot abuse protection",
-    "Automatic backup AI provider failover",
-  ],
-  packageFiles: [
-    "SKILL.md",
-    "assets/support-chatbot-workflow.json",
-    "assets/kb-live-crawler-workflow.json",
-    "assets/chat-widget.js",
-    "assets/bot-knowledge.example.txt",
-    "references/CUSTOMIZATION_GUIDE.md",
-  ],
-  doneForYou:
-    "Want this wired directly into your live Help Center, Intercom/Zendesk, Slack escalations, and custom domain? We deploy and maintain it end-to-end.",
-  cta: "Get free kit on Agensi",
-  botSummary:
-    "Free, security-scanned SKILL.md & n8n starter kit published by Sulejman Lekovic on Agensi (v1.0.0, compatible with Claude Code, Cursor, Codex, OpenClaw and 30+ AI agents). Includes ready-to-import n8n chatbot & live KB crawler workflows, 1-line chat-widget.js, daily per-visitor spending limits, SSRF/bot abuse protection, and automatic backup AI provider failover.",
-};
+export const AGENSI_AFFILIATE_HREF = "https://www.agensi.io/r/SULEJMANLEKOVIC";
+
+export const AGENT_SKILL_KITS: AgentSkillKitMeta[] = [
+  {
+    title: "n8n Production Chatbot Kit",
+    version: "v1.0.0",
+    marketplace: "Agensi",
+    category: "Workflow Automation · SKILL.md",
+    priceLabel: "Free · Open Skill",
+    trustBadge: "Security Scan Passed",
+    href: "https://www.agensi.io/skills/n8n-production-chatbot-kit",
+    tagline:
+      "Get a security-scanned, production-ready n8n website chatbot package that answers strictly from a grounded knowledge base, enforces daily per-visitor spend limits, fails over across AI providers, and captures leads safely.",
+    highlights: [
+      "Ready-to-import n8n support & lead workflow",
+      "Grounded live website KB crawler (zero guessing)",
+      "Lightweight 1-line embeddable chat widget",
+      "Automatic daily per-visitor AI spend caps",
+      "Malicious-link SSRF & bot abuse protection",
+      "Automatic backup AI provider failover",
+    ],
+    packageFiles: [
+      "SKILL.md",
+      "assets/support-chatbot-workflow.json",
+      "assets/kb-live-crawler-workflow.json",
+      "assets/chat-widget.js",
+      "assets/bot-knowledge.example.txt",
+      "references/CUSTOMIZATION_GUIDE.md",
+    ],
+    doneForYou:
+      "Want this wired directly into your live Help Center, Intercom/Zendesk, Slack escalations, and custom domain? We deploy and maintain it end-to-end.",
+    cta: "Get free kit on Agensi",
+    botSummary:
+      "Free, security-scanned SKILL.md & n8n starter kit published by Sulejman Lekovic on Agensi (v1.0.0, compatible with Claude Code, Cursor, Codex, OpenClaw and 30+ AI agents). Includes ready-to-import n8n chatbot & live KB crawler workflows, 1-line chat-widget.js, daily per-visitor spending limits, SSRF/bot abuse protection, and automatic backup AI provider failover.",
+  },
+  {
+    title: "n8n Workflow Security Kit",
+    version: "v1.0.0",
+    marketplace: "Agensi",
+    category: "Security & Audit · SKILL.md",
+    priceLabel: "Free · Open Skill",
+    trustBadge: "Security Scan Passed",
+    href: "https://www.agensi.io/skills/n8n-workflow-security-kit",
+    tagline:
+      "Scan exported n8n workflow files offline for 13 security and reliability risks, scrub hardcoded tokens and private test data in one command, and add automated GitHub checks.",
+    highlights: [
+      "13 static security & reliability checks",
+      "1-click secret & pinned-data scrubber",
+      "Hardened webhook & central error blueprints",
+      "GitHub Actions folder audit template",
+    ],
+    packageFiles: [
+      "SKILL.md",
+      "scripts/lint-n8n-workflow.mjs",
+      "assets/hardened-webhook-workflow.json",
+      "assets/error-handler-workflow.json",
+      "assets/github-actions-n8n-lint.yml",
+    ],
+    doneForYou:
+      "Need a full security audit and hardening sprint across your live n8n instance? We review, patch, and add CI gates for your whole team.",
+    cta: "Get free kit",
+    botSummary:
+      "Free, offline n8n workflow security linter and sanitizer on Agensi (13 SEC/OPS rules, hardened webhook & error-handler blueprints, GitHub Actions CI template).",
+  },
+  {
+    title: "Website Technical SEO & AI Search Audit Kit",
+    version: "v1.0.0",
+    marketplace: "Agensi",
+    category: "Technical SEO & GEO · SKILL.md",
+    priceLabel: "Free · Open Skill",
+    trustBadge: "Security Scan Passed",
+    href: "https://www.agensi.io/skills/website-technical-seo-ai-search-audit-kit",
+    tagline:
+      "Audit local React/Vite builds or live HTTPS URLs for blank SPA shells, canonical meta tags, AI crawler readiness (llms.txt), structured facts, and six HTTP security headers.",
+    highlights: [
+      "Dual-mode local dist/ & live HTTPS audit",
+      "AI search & llms.txt citation checks",
+      "Six production security header checks",
+      "Static prerender & _headers templates",
+    ],
+    packageFiles: [
+      "SKILL.md",
+      "scripts/audit-seo-and-geo.mjs",
+      "assets/llms.txt.template",
+      "assets/prerender-vite-routes.example.mjs",
+      "assets/_headers.security.example",
+    ],
+    doneForYou:
+      "Want your React or Vite site prerendered, Schema-tagged, and hardened for Google and AI search citations? We implement it end-to-end.",
+    cta: "Get free kit",
+    botSummary:
+      "Free dual-mode Technical SEO, SPA prerender, GEO/llms.txt, and HTTP security header audit kit on Agensi.",
+  },
+  {
+    title: "Support Ticket Triage & Privacy Guardrail Kit",
+    version: "v1.0.0",
+    marketplace: "Agensi",
+    category: "Support Ops & AI Safety · SKILL.md",
+    priceLabel: "Free · Open Skill",
+    trustBadge: "Security Scan Passed",
+    href: "https://www.agensi.io/skills/support-ticket-triage-privacy-guardrail-kit",
+    tagline:
+      "Mask customer emails, payment cards, and tokens before AI sees a ticket, route urgent incidents safely, pass a 12-case offline eval suite, and draft weekly ops briefs.",
+    highlights: [
+      "Pre-AI privacy & secret redaction engine",
+      "12-case offline triage evaluation suite",
+      "Two 100/100 hardened n8n workflows",
+      "Weekly CSV executive report builder",
+    ],
+    packageFiles: [
+      "SKILL.md",
+      "scripts/supportops-guardrails-and-eval.mjs",
+      "assets/n8n-ticket-triage-workflow.json",
+      "assets/n8n-slack-to-kb-draft-workflow.json",
+      "assets/eval-dataset.template.json",
+    ],
+    doneForYou:
+      "Ready to deploy safe AI ticket triage and weekly SLA reporting inside Intercom, Zendesk, or Slack? We wire and evaluate it on your real queues.",
+    cta: "Get free kit",
+    botSummary:
+      "Free 100% offline SupportOps guardrail, PII redaction, 12-case eval suite, and weekly WBR brief kit with two hardened n8n workflows on Agensi.",
+  },
+];
+
+export const AGENT_SKILL_KIT: AgentSkillKitMeta = AGENT_SKILL_KITS[0];
 
 export type ServiceFaq = {
   q: string;
