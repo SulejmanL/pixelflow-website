@@ -1,5 +1,49 @@
 [
   {
+    "slug": "2026-w53",
+    "issueNumber": 3,
+    "weekLabel": "Week 53 · Dec 28–Jan 3, 2026",
+    "publishedAt": "2027-01-01",
+    "title": "Weekly Radar #03: AI Content Removal, ChatGPT Ad Policies, and Intercom Workforce Management",
+    "description": "Stay updated with the latest insights on Google AI content removal, OpenAI ad policies for ChatGPT, and Intercom workforce management updates.",
+    "tldr": "This week's updates cover Google's advice on removing bulk AI content, new OpenAI chat advertising rules, and Intercom's latest workforce management features. Teams can leverage these insights to optimize their SEO, advertising compliance, and customer support operations.",
+    "keywords": [
+      "AI Content",
+      "SEO",
+      "ChatGPT Ads",
+      "Workforce Management"
+    ],
+    "items": [
+      {
+        "category": "seo",
+        "headline": "Google's John Mueller On Removing AI Content From Your Web Site",
+        "summary": "Google's John Mueller provided advice on removing AI-generated content from websites. This discussion followed a site's decision to remove over 100,000 previously posted AI-generated pages.",
+        "whyItMatters": "Content teams shifting strategies away from unedited bulk generation need to understand how search engines view large-scale content removal. Proper planning helps protect organic search visibility during major site audits and cleanups.",
+        "relatedServiceId": "seo",
+        "sourceName": "Search Engine Roundtable",
+        "sourceUrl": "https://www.seroundtable.com/google-ai-content-removal-42875.html"
+      },
+      {
+        "category": "ai",
+        "headline": "OpenAI Now Prohibits Instagram URLs For ChatGPT Ads",
+        "summary": "OpenAI updated its ChatGPT Ads policies to explicitly prohibit Instagram URLs as destination links. Advertiser URLs and landing pages may no longer link to Instagram or directly to messaging chats or groups.",
+        "whyItMatters": "Marketers running conversational ads must update their landing page funnels to comply with these restrictions. Ensuring compliance prevents ad delivery interruptions and directs traffic to approved web assets.",
+        "relatedServiceId": "ai",
+        "sourceName": "Search Engine Roundtable",
+        "sourceUrl": "https://www.seroundtable.com/openai-prohibits-instagram-urls-chatgpt-ads-42876.html"
+      },
+      {
+        "category": "ops",
+        "headline": "Announcing Workforce Management in Intercom",
+        "summary": "Intercom introduced Workforce Management to help teams forecast capacity, schedule time, and plan teammate cover within the helpdesk. This tool addresses planning needs as automated resolution handles growing support volume.",
+        "whyItMatters": "Support operations teams can better forecast agent schedules and maintain proper coverage as AI handles routine volume. This capability optimizes human resource planning and reduces customer wait times during peak hours.",
+        "relatedServiceId": "cs",
+        "sourceName": "Intercom Blog",
+        "sourceUrl": "https://www.intercom.com/blog/announcing-workforce-management"
+      }
+    ]
+  },
+  {
     "slug": "2026-w52",
     "issueNumber": 2,
     "weekLabel": "Week 52 · Dec 21–Dec 27, 2026",
