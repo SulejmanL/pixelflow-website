@@ -4,12 +4,14 @@ import {
   ArrowUpRight,
   BarChart3,
   BookOpenCheck,
+  Bot,
   Calculator,
   Camera,
   CheckCircle2,
   Clapperboard,
   Clock,
   DollarSign,
+  FileSpreadsheet,
   FileText,
   Globe,
   Image as ImageIcon,
@@ -63,6 +65,15 @@ const KbAuditDemoModal = lazy(() =>
 );
 const RoiCalculatorModal = lazy(() =>
   import("../components/RoiCalculatorModal").then((m) => ({ default: m.RoiCalculatorModal })),
+);
+const N8nLinterModal = lazy(() =>
+  import("../components/N8nLinterModal").then((m) => ({ default: m.N8nLinterModal })),
+);
+const TicketTriageModal = lazy(() =>
+  import("../components/TicketTriageModal").then((m) => ({ default: m.TicketTriageModal })),
+);
+const WbrGeneratorModal = lazy(() =>
+  import("../components/WbrGeneratorModal").then((m) => ({ default: m.WbrGeneratorModal })),
 );
 
 type Pill = { icon: LucideIcon; label: string };
@@ -128,6 +139,39 @@ const SANDBOX_VISUALS: Record<
   SandboxId,
   Pick<SandboxProject, "icon" | "iconBg" | "iconGlow" | "stageAccent" | "deliverables">
 > = {
+  "n8n-linter": {
+    icon: ShieldCheck,
+    iconBg: "from-[#1448ff] via-[#0284c7] to-[#10b981]",
+    iconGlow: "shadow-[0_10px_24px_-6px_rgba(20,72,255,0.5)]",
+    stageAccent: "from-[#1448ff]/40 via-[#0284c7]/25 to-[#10b981]/35",
+    deliverables: [
+      { icon: ShieldCheck, label: "13 security rules" },
+      { icon: Workflow, label: "Git-safe .json" },
+      { icon: FileSpreadsheet, label: "3-sheet .xlsx" },
+    ],
+  },
+  "ticket-triage": {
+    icon: Bot,
+    iconBg: "from-[#0066e6] via-[#0ea5e9] to-[#6366f1]",
+    iconGlow: "shadow-[0_10px_24px_-6px_rgba(14,165,233,0.5)]",
+    stageAccent: "from-[#0066e6]/40 via-[#0ea5e9]/25 to-[#6366f1]/35",
+    deliverables: [
+      { icon: ShieldCheck, label: "Pre-LLM PII scrub" },
+      { icon: Clock, label: "P1–P4 SLA gate" },
+      { icon: Sparkles, label: "Slack + Jira cards" },
+    ],
+  },
+  "wbr-generator": {
+    icon: BarChart3,
+    iconBg: "from-[#10b981] via-[#0284c7] to-[#1448ff]",
+    iconGlow: "shadow-[0_10px_24px_-6px_rgba(16,185,129,0.5)]",
+    stageAccent: "from-[#10b981]/35 via-[#0284c7]/25 to-[#1448ff]/35",
+    deliverables: [
+      { icon: Clock, label: "P50 / P90 FRT" },
+      { icon: BarChart3, label: "WoW & SLA matrix" },
+      { icon: FileSpreadsheet, label: "4-sheet .xlsx WBR" },
+    ],
+  },
   "kb-qa": {
     icon: Globe,
     iconBg: "from-[#1448ff] via-[#0ea5e9] to-[#10b981]",
@@ -329,6 +373,80 @@ function StageVisual({ id }: { id: LabId }) {
 }
 
 function SandboxStageVisual({ id }: { id: SandboxId }) {
+  if (id === "n8n-linter") {
+    return (
+      <div className="relative flex h-24 origin-center scale-[0.86] items-center justify-center gap-2 sm:h-32 sm:scale-95">
+        <div className="flex shrink-0 flex-col gap-1.5 rounded-2xl border border-sky-300/30 bg-obsidian/85 px-2.5 py-2 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:-translate-x-1">
+          <span className="font-mono text-[9px] font-semibold text-sky-200">workflow.json</span>
+          <span className="rounded bg-emerald-400/20 px-1.5 py-0.5 font-mono text-[8px] font-bold text-emerald-200">
+            0 BYTES UPLOADED
+          </span>
+        </div>
+        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+        <div className="w-34 rounded-2xl border border-white/35 bg-white p-2.5 text-ink shadow-[0_14px_30px_-8px_rgba(20,72,255,0.5)] transition-transform duration-300 group-hover:translate-x-1">
+          <div className="flex items-center justify-between border-b border-rule pb-1">
+            <span className="font-mono text-[8px] font-bold text-cobalt">13-RULE LINTER</span>
+            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[8px] font-bold text-emerald-700">
+              96/100
+            </span>
+          </div>
+          <div className="mt-1.5 space-y-1 text-[9px] font-medium text-ink/85">
+            <p className="truncate">✓ Secrets &amp; SSRF clean</p>
+            <p className="truncate">✓ Retries &amp; CORS locked</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "ticket-triage") {
+    return (
+      <div className="relative flex h-24 origin-center scale-[0.86] items-center justify-center gap-2 sm:h-32 sm:scale-95">
+        <div className="flex shrink-0 flex-col gap-1 rounded-2xl border border-amber-300/35 bg-white/10 px-2.5 py-2 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:-translate-x-1">
+          <span className="font-mono text-[8px] font-bold text-amber-200">LAYER 1 SCRUB</span>
+          <span className="font-mono text-[9px] text-sky-100">[REDACTED_KEY]</span>
+        </div>
+        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-sky-300" />
+        <div className="w-36 rounded-2xl border border-white/35 bg-white p-2.5 text-ink shadow-[0_14px_30px_-8px_rgba(14,165,233,0.55)] transition-transform duration-300 group-hover:translate-x-1">
+          <div className="flex items-center justify-between border-b border-rule pb-1">
+            <span className="rounded bg-rose-500/15 px-1.5 py-0.5 font-mono text-[8px] font-extrabold text-rose-700">
+              P1 · 15m SLA
+            </span>
+            <span className="font-mono text-[8px] font-bold text-cobalt">52/52 EVAL</span>
+          </div>
+          <p className="mt-1.5 truncate font-mono text-[9px] font-semibold text-ink">
+            #inc-p1-engineering
+          </p>
+          <p className="mt-0.5 truncate text-[9px] text-muted">Slack + Jira bug card</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "wbr-generator") {
+    return (
+      <div className="relative flex h-24 origin-center scale-[0.86] items-center justify-center gap-2 sm:h-32 sm:scale-95">
+        <div className="flex shrink-0 flex-col gap-1 rounded-2xl border border-emerald-300/35 bg-obsidian/85 px-2.5 py-2 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:-translate-x-1">
+          <span className="font-mono text-[9px] font-semibold text-emerald-200">tickets.csv</span>
+          <span className="font-mono text-[8px] text-slate-300">90m &rarr; 10s</span>
+        </div>
+        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+        <div className="w-36 rounded-2xl border border-white/35 bg-white p-2.5 text-ink shadow-[0_14px_30px_-8px_rgba(16,185,129,0.5)] transition-transform duration-300 group-hover:translate-x-1">
+          <div className="flex items-center justify-between border-b border-rule pb-1">
+            <span className="font-mono text-[8px] font-bold text-ink">EXEC WBR</span>
+            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[8px] font-bold text-emerald-700">
+              94% SLA
+            </span>
+          </div>
+          <p className="mt-1.5 font-mono text-[9px] font-bold text-cobalt">
+            FRT P50 14m · P90 48m
+          </p>
+          <p className="mt-0.5 truncate text-[9px] text-muted">4-sheet .xlsx + Slack MD</p>
+        </div>
+      </div>
+    );
+  }
+
   if (id === "kb-qa") {
     return (
       <div className="relative flex h-24 origin-center scale-[0.88] items-center justify-center gap-2 sm:h-32 sm:scale-100 sm:gap-3">
@@ -467,6 +585,9 @@ export function AILabPage() {
   const [seoModal, setSeoModal] = useState<"audit" | "compare" | null>(null);
   const [kbAuditOpen, setKbAuditOpen] = useState(false);
   const [roiOpen, setRoiOpen] = useState(false);
+  const [linterOpen, setLinterOpen] = useState(false);
+  const [triageOpen, setTriageOpen] = useState(false);
+  const [wbrOpen, setWbrOpen] = useState(false);
   const [statuses, setStatuses] = useState<Record<LabId, LabStatus>>({
     reels: "checking",
     adpack: "checking",
@@ -512,7 +633,10 @@ export function AILabPage() {
   };
 
   const openSandbox = (id: SandboxId) => {
-    if (id === "kb-qa") setKbOpen(true);
+    if (id === "n8n-linter") setLinterOpen(true);
+    else if (id === "ticket-triage") setTriageOpen(true);
+    else if (id === "wbr-generator") setWbrOpen(true);
+    else if (id === "kb-qa") setKbOpen(true);
     else if (id === "seo-benchmark") setSeoModal("audit");
     else if (id === "kb-auditor") setKbAuditOpen(true);
     else if (id === "roi-calc") setRoiOpen(true);
@@ -762,11 +886,17 @@ export function AILabPage() {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {SANDBOXES.map((s) => {
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+              {SANDBOXES.map((s, idx) => {
                 const Icon = s.icon;
+                const spanCls =
+                  idx < 3
+                    ? "lg:col-span-2"
+                    : idx === SANDBOXES.length - 1 && SANDBOXES.length % 2 === 1
+                      ? "md:col-span-2 lg:col-span-3"
+                      : "lg:col-span-3";
                 return (
-                  <Reveal key={s.id} className="h-full min-w-0">
+                  <Reveal key={s.id} className={`h-full min-w-0 ${spanCls}`}>
                     <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
                       {/* Dark Sapphire Gamified Visual Stage (Variation A) */}
                       <button
@@ -1091,6 +1221,21 @@ export function AILabPage() {
       {roiOpen && (
         <Suspense fallback={null}>
           <RoiCalculatorModal open={roiOpen} onClose={() => setRoiOpen(false)} />
+        </Suspense>
+      )}
+      {linterOpen && (
+        <Suspense fallback={null}>
+          <N8nLinterModal open={linterOpen} onClose={() => setLinterOpen(false)} />
+        </Suspense>
+      )}
+      {triageOpen && (
+        <Suspense fallback={null}>
+          <TicketTriageModal open={triageOpen} onClose={() => setTriageOpen(false)} />
+        </Suspense>
+      )}
+      {wbrOpen && (
+        <Suspense fallback={null}>
+          <WbrGeneratorModal open={wbrOpen} onClose={() => setWbrOpen(false)} />
         </Suspense>
       )}
     </>

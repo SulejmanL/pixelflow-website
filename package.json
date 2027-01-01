@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender-radar.mjs",
     "lint": "eslint .",
+    "test": "node --test tests/*.test.ts",
+    "verify:prerender": "node scripts/verify-prerender.mjs",
     "preview": "vite preview",
     "sync": "git pull --rebase --autostash origin master"
   },

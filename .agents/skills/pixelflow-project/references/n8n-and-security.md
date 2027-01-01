@@ -10,8 +10,8 @@ Do not modify `bot/*.json` unless explicitly tasked. Current workflows tracked i
 - `bot/ad-pack-demo-workflow.json` — Photo → Ad Pack demo pipeline.
 - `bot/reel-demo-workflow.json` — AI Reels demo pipeline.
 - `bot/sop-demo-workflow.json` — Voice & Video → SOP generator.
+- `bot/ticket-triage-workflow.json` — 5-layer SupportOps Ticket Triage & SLA Router (`POST /webhook/ticket-triage`).
 - `bot/weekly-radar-workflow.json` — Automated Weekly Radar publisher (commits directly to `origin/master`).
-- `bot/job-radar-workflow.json` — Job radar automation.
 
 ## n8n Security Rules
 - **Allowed origins:** Set `allowedOrigins` strictly to `https://pixelflow.cloud,https://www.pixelflow.cloud` — never leave `localhost` or retired `netlify.app` URLs.

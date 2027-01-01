@@ -1,4 +1,13 @@
-import { ArrowRight, ArrowUpRight, Clapperboard, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bot,
+  Clapperboard,
+  FileSpreadsheet,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { PageHero } from "../components/PageHero";
 import { ServiceStageVisual } from "../components/ServiceStageVisual";
@@ -9,9 +18,25 @@ import { Link } from "../lib/router";
 const KbDemoModal = lazy(() =>
   import("../components/KbDemoModal").then((m) => ({ default: m.KbDemoModal })),
 );
+const N8nLinterModal = lazy(() =>
+  import("../components/N8nLinterModal").then((m) => ({ default: m.N8nLinterModal })),
+);
+const TicketTriageModal = lazy(() =>
+  import("../components/TicketTriageModal").then((m) => ({ default: m.TicketTriageModal })),
+);
+const WbrGeneratorModal = lazy(() =>
+  import("../components/WbrGeneratorModal").then((m) => ({ default: m.WbrGeneratorModal })),
+);
+const SeoAuditDemoModal = lazy(() =>
+  import("../components/SeoAuditDemoModal").then((m) => ({ default: m.SeoAuditDemoModal })),
+);
 
 export function ServicesPage() {
   const [kbDemoOpen, setKbDemoOpen] = useState(false);
+  const [linterOpen, setLinterOpen] = useState(false);
+  const [triageOpen, setTriageOpen] = useState(false);
+  const [wbrOpen, setWbrOpen] = useState(false);
+  const [seoOpen, setSeoOpen] = useState(false);
 
   return (
     <>
@@ -139,12 +164,48 @@ export function ServicesPage() {
                           </button>
                         )}
                         {s.id === "ai" && (
-                          <Link
-                            to="/ai-lab"
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => setLinterOpen(true)}
+                              className="btn btn-ghost !px-3.5 !py-2 text-xs"
+                            >
+                              <ShieldCheck className="h-3.5 w-3.5 text-cobalt" /> Lint n8n JSON
+                            </button>
+                            <Link
+                              to="/ai-lab"
+                              className="btn btn-ghost !px-3.5 !py-2 text-xs"
+                            >
+                              <Clapperboard className="h-3.5 w-3.5 text-cobalt" /> AI Lab
+                            </Link>
+                          </>
+                        )}
+                        {s.id === "cs" && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => setTriageOpen(true)}
+                              className="btn btn-ghost !px-3.5 !py-2 text-xs"
+                            >
+                              <Bot className="h-3.5 w-3.5 text-cobalt" /> Test Ticket Triage
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setWbrOpen(true)}
+                              className="btn btn-ghost !px-3.5 !py-2 text-xs"
+                            >
+                              <FileSpreadsheet className="h-3.5 w-3.5 text-cobalt" /> CSV &rarr; WBR
+                            </button>
+                          </>
+                        )}
+                        {(s.id === "seo" || s.id === "web") && (
+                          <button
+                            type="button"
+                            onClick={() => setSeoOpen(true)}
                             className="btn btn-ghost !px-3.5 !py-2 text-xs"
                           >
-                            <Clapperboard className="h-3.5 w-3.5 text-cobalt" /> AI Lab
-                          </Link>
+                            <Search className="h-3.5 w-3.5 text-cobalt" /> Live SEO Audit
+                          </button>
                         )}
                       </div>
                     </div>
@@ -215,6 +276,26 @@ export function ServicesPage() {
       {kbDemoOpen && (
         <Suspense fallback={null}>
           <KbDemoModal open={kbDemoOpen} onClose={() => setKbDemoOpen(false)} />
+        </Suspense>
+      )}
+      {linterOpen && (
+        <Suspense fallback={null}>
+          <N8nLinterModal open={linterOpen} onClose={() => setLinterOpen(false)} />
+        </Suspense>
+      )}
+      {triageOpen && (
+        <Suspense fallback={null}>
+          <TicketTriageModal open={triageOpen} onClose={() => setTriageOpen(false)} />
+        </Suspense>
+      )}
+      {wbrOpen && (
+        <Suspense fallback={null}>
+          <WbrGeneratorModal open={wbrOpen} onClose={() => setWbrOpen(false)} />
+        </Suspense>
+      )}
+      {seoOpen && (
+        <Suspense fallback={null}>
+          <SeoAuditDemoModal open={seoOpen} initialTab="audit" onClose={() => setSeoOpen(false)} />
         </Suspense>
       )}
     </>

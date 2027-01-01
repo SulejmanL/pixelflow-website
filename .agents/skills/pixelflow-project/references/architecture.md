@@ -34,6 +34,9 @@ Single source of truth for entry-critical service summaries, SEO titles/descript
 
 ## Live AI Lab & Interactive Sandboxes
 Built around shared modal shell `src/components/LabModalShell.tsx` and client helpers in `src/lib/lab.ts`:
+- **n8n Workflow Security & Production Linter** (`N8nLinterModal.tsx`, engine `src/lib/n8nWorkflowLint.ts`, companion CLI/GitHub Action repo `SulejmanL/n8n-workflow-lint`) — 100% browser-local 13-rule security & reliability audit with Git-safe `.json` sanitizer and `.xlsx` export.
+- **Support Ticket Triage & SLA Router** (`TicketTriageModal.tsx`, engine `src/lib/ticketTriage.ts`, live webhook `/ticket-triage` + instant deterministic fallback, companion 52-case benchmark repo `SulejmanL/ai-supportops-eval-engine`) — pre-LLM PII/secret scrubbing, P1–P4 SLA routing, Slack `#escalations` preview, Jira/ClickUp bug cards, and `.xlsx` export.
+- **CSV → Executive WBR Generator** (`WbrGeneratorModal.tsx`, engine `src/lib/wbrCsvEngine.ts`) — 100% browser-local RFC-4180 CSV parser computing P50/P90 FRT & TTR, priority SLA attainment, WoW deltas, Pareto Tier-1 AI deflection drivers, Slack/Notion Markdown brief, and 4-sheet `.xlsx` WBR workbook.
 - **Website KB Q&A sandbox** (`KbDemoModal.tsx`) — paste a public docs URL, ask questions answered only from that site (16,000 char cap client & server).
 - **Live SEO & Competitor Benchmark** (`SeoAuditDemoModal.tsx`) — live audit with Excel export.
 - **KB AI-Readiness Auditor** (`KbAuditDemoModal.tsx`) — audits KB readiness for AI agents with Excel export.

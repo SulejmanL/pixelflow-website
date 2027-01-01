@@ -15,9 +15,9 @@
 
 - [Case studies](https://pixelflow.cloud/work): Knowledge base migration & Slack auto-draft bot; Containerized Slack support & ops automations; Unified WBR reporting & support operations dashboard; Docs-grounded AI customer support assistant; WanderCheap — fast travel & transit guide.
 - [About](https://pixelflow.cloud/about): founder background and how Pixelflow works.
-- [AI Lab](https://pixelflow.cloud/ai-lab): live interactive demos and free no-email browser sandboxes — Website Knowledge Base Q&A, cURL SEO & Peer Benchmark, Help Center & RAG Auditor, SupportOps & n8n ROI Calculator, AI Reels Engine, Photo → Ad Pack, Voice & Video → SOP.
+- [AI Lab](https://pixelflow.cloud/ai-lab): live interactive demos and free no-email browser sandboxes — n8n Workflow Security Linter, Support Ticket Triage & SLA Router, CSV → Executive WBR Generator, Website Knowledge Base Q&A, cURL SEO & Peer Benchmark, Help Center & RAG Auditor, SupportOps & n8n ROI Calculator, AI Reels Engine, Photo → Ad Pack, Voice & Video → SOP.
 - [n8n Production Chatbot Kit on Agensi](https://www.agensi.io/skills/n8n-production-chatbot-kit): free, security-scanned SKILL.md & n8n production chatbot package (v1.0.0) by Sulejman Leković.
-- [Weekly Radar](https://pixelflow.cloud/radar): weekly brief on AI, n8n and Google Search changes. Latest: [Weekly Radar #02: AI Animations, Financial Chatbots & Support Workforce Management](https://pixelflow.cloud/radar/2026-w52).
+- [Weekly Radar](https://pixelflow.cloud/radar): weekly brief on AI, n8n and Google Search changes. Latest: [Weekly Radar #03: AI Content Removal, ChatGPT Ad Policies, and Intercom Workforce Management](https://pixelflow.cloud/radar/2026-w53).
 - [Full knowledge brief](https://pixelflow.cloud/bot-knowledge.txt): structured service, AI Lab and case-study knowledge updated on every release.
 - [Privacy Policy](https://pixelflow.cloud/privacy): how the site handles personal data.
 

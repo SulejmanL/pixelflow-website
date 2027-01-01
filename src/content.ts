@@ -12,7 +12,14 @@ export {
 } from "./contentCore.ts";
 
 export type AiLabDemoId = "reels" | "adpack" | "sop";
-export type AiLabSandboxId = "kb-qa" | "seo-benchmark" | "kb-auditor" | "roi-calc";
+export type AiLabSandboxId =
+  | "n8n-linter"
+  | "ticket-triage"
+  | "wbr-generator"
+  | "kb-qa"
+  | "seo-benchmark"
+  | "kb-auditor"
+  | "roi-calc";
 
 export type AiLabDemoMeta = {
   id: AiLabDemoId;
@@ -82,6 +89,45 @@ export const AI_LAB_DEMOS: AiLabDemoMeta[] = [
 ];
 
 export const AI_LAB_SANDBOXES: AiLabSandboxMeta[] = [
+  {
+    id: "n8n-linter",
+    badge: "FREE · 100% LOCAL",
+    category: "n8n DevSecOps Engine",
+    title: "n8n Workflow Security Linter",
+    time: "Instant",
+    tagline:
+      "Drop any exported n8n .json blueprint to audit hardcoded secrets, SSRF risks, wildcard CORS, missing retries, and broken node refs in-browser.",
+    doneForYou: "Hardened Docker / Cloud n8n builds, CI linting gates & Zapier migrations.",
+    cta: "Lint an n8n workflow",
+    botSummary:
+      "Free, 100% in-browser static security & production-readiness linter for n8n workflow JSONs (zero upload; powered by open-source github.com/SulejmanL/n8n-workflow-lint). Checks 13 rules across hardcoded API keys, SSRF, Webhook CORS, spoofable IP headers, retries/timeouts, broken $('Node') refs, and pinData leaks, with 1-click Git-safe JSON sanitizer and multi-sheet .xlsx audit export.",
+  },
+  {
+    id: "ticket-triage",
+    badge: "LIVE n8n · GUARDRAILED",
+    category: "SupportOps Triage Router",
+    title: "Support Ticket Triage & SLA Router",
+    time: "~2 sec",
+    tagline:
+      "Scrub leaked API keys & PII pre-LLM, route P1–P4 SLAs, block prompt injections, and preview grounded replies, Slack escalations & Jira bug cards.",
+    doneForYou: "5-layer triage & escalation pipelines wired into Zendesk, Intercom, Slack & ClickUp.",
+    cta: "Test live ticket triage",
+    botSummary:
+      "Interactive 5-layer B2B SaaS SupportOps triage sandbox backed by a live n8n + Gemini Flash-Lite/Flash failover webhook (and 52/52 CI evaluation suite at github.com/SulejmanL/ai-supportops-eval-engine). Scrubs API keys, Luhn payment cards, JWTs, and emails before LLM inference, enforces deterministic P1–P4 SLAs and 14-day refund guardrails, and previews customer macros, Slack #escalations cards, and ClickUp/Jira bug reports.",
+  },
+  {
+    id: "wbr-generator",
+    badge: "FREE · ZERO UPLOAD",
+    category: "SupportOps WBR Analytics",
+    title: "CSV → Executive WBR Generator",
+    time: "Instant",
+    tagline:
+      "Upload an Intercom, Zendesk, or Jira ticket CSV locally to compute P50/P90 FRT & TTR, SLA breaches, WoW deltas, and a 4-sheet .xlsx WBR.",
+    doneForYou: "Automated Monday WBR pipelines across Intercom, Zendesk, ClickUp & Google Sheets.",
+    cta: "Generate WBR from CSV",
+    botSummary:
+      "Free, 100% browser-local Weekly Business Review (WBR) generator. Parses Intercom, Zendesk, Freshdesk, or Jira CSV exports without uploading customer data to compute P50/P90 First Response & Resolution times, priority SLA attainment, Week-over-Week trends, Tier-1 AI deflection candidates, Slack/Notion Markdown briefs, and a 4-sheet .xlsx executive workbook.",
+  },
   {
     id: "kb-qa",
     badge: "FREE · NO EMAIL",
@@ -644,6 +690,10 @@ export const PROJECTS: Project[] = [
     services: ["ai", "cs"],
     metric: "4 core workflows · ~20 hrs/week saved",
     text: "Automated four recurring ticketing and task-routing workflows directly inside Slack via slash commands, webhook triggers and interactive alerts on containerized Docker + n8n cloud infrastructure, saving roughly 20 hours a week of manual cross-tool updates.",
+    link: {
+      label: "Inspect open-source n8n Security Linter & GitHub Action",
+      href: "https://github.com/SulejmanL/n8n-workflow-lint",
+    },
     stack: ["n8n", "Webhooks", "Docker", "Slack API"],
     note: "NDA Client · B2B SaaS",
   },
@@ -653,6 +703,10 @@ export const PROJECTS: Project[] = [
     services: ["cs", "web"],
     metric: "3 live sources · WBR prep cut 90 min → 10 min",
     text: "Consolidated Intercom reports, ClickUp reports and Google Sheets into a unified React and TypeScript operations dashboard, cutting Weekly Business Review (WBR) preparation from 90 minutes of manual spreadsheet merging down to under 10 minutes.",
+    link: {
+      label: "Inspect 52-case SupportOps Eval Engine on GitHub",
+      href: "https://github.com/SulejmanL/ai-supportops-eval-engine",
+    },
     stack: ["React", "TypeScript", "Intercom", "ClickUp", "Google Sheets"],
     note: "NDA Client · SaaS Ops",
   },

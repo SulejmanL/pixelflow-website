@@ -12,6 +12,10 @@ dist
 dist-ssr
 archive
 bot
+*job-radar*
+*job_radar*
+.antigravity
+Sulejman_Lekovic_CV.pdf
 *.local
 .env
 .env.*

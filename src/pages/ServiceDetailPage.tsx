@@ -5,11 +5,14 @@ import {
   ArrowUpRight,
   BarChart3,
   BookOpenCheck,
+  Bot,
   Calculator,
   Check,
   CheckCircle2,
   ChevronDown,
+  FileSpreadsheet,
   Search,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { BOOK_EXTERNAL, BOOK_HREF, PROJECTS, SERVICES, type Service } from "../content";
@@ -36,6 +39,15 @@ const KbAuditDemoModal = lazy(() =>
 );
 const RoiCalculatorModal = lazy(() =>
   import("../components/RoiCalculatorModal").then((m) => ({ default: m.RoiCalculatorModal })),
+);
+const N8nLinterModal = lazy(() =>
+  import("../components/N8nLinterModal").then((m) => ({ default: m.N8nLinterModal })),
+);
+const TicketTriageModal = lazy(() =>
+  import("../components/TicketTriageModal").then((m) => ({ default: m.TicketTriageModal })),
+);
+const WbrGeneratorModal = lazy(() =>
+  import("../components/WbrGeneratorModal").then((m) => ({ default: m.WbrGeneratorModal })),
 );
 
 const EVERVAULT_META: Record<
@@ -131,6 +143,9 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
   const [seoModal, setSeoModal] = useState<"audit" | "compare" | null>(null);
   const [kbAuditOpen, setKbAuditOpen] = useState(false);
   const [roiOpen, setRoiOpen] = useState(false);
+  const [linterOpen, setLinterOpen] = useState(false);
+  const [triageOpen, setTriageOpen] = useState(false);
+  const [wbrOpen, setWbrOpen] = useState(false);
   const service = SERVICES.find((s) => s.id === serviceId) ?? SERVICES[0];
   const ev = EVERVAULT_META[service.id];
   const vis = SERVICE_VISUALS[service.id];
@@ -239,6 +254,36 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
                 Test headers, speed &amp; SEO
               </button>
             )}
+            {service.id === "ai" && (
+              <button
+                type="button"
+                onClick={() => setLinterOpen(true)}
+                className="btn btn-ghost"
+              >
+                <ShieldCheck className="h-4 w-4 text-cobalt" />
+                Lint n8n workflow JSON
+              </button>
+            )}
+            {service.id === "cs" && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setTriageOpen(true)}
+                  className="btn btn-ghost"
+                >
+                  <Bot className="h-4 w-4 text-cobalt" />
+                  Test ticket triage
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWbrOpen(true)}
+                  className="btn btn-ghost"
+                >
+                  <FileSpreadsheet className="h-4 w-4 text-cobalt" />
+                  CSV &rarr; WBR report
+                </button>
+              </>
+            )}
             {(service.id === "cs" || service.id === "ai") && (
               <button
                 type="button"
@@ -294,6 +339,14 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {service.subs.map((sub, i) => {
               const isReelSub = service.id === "ai" && sub.title === "AI Reels & short video";
+              const isN8nLintSub = service.id === "ai" && sub.title === "Workflow automation";
+              const isTriageSub =
+                (service.id === "ai" && sub.title === "Slack bots & internal tools") ||
+                (service.id === "cs" &&
+                  (sub.title === "Process & escalation design" || sub.title === "Tooling setup & integration"));
+              const isWbrSub =
+                (service.id === "ai" && sub.title === "Automated reporting") ||
+                (service.id === "cs" && sub.title === "Metrics & reporting");
               const isKbQaSub =
                 (service.id === "ai" && sub.title === "AI support assistants") ||
                 (service.id === "kb" && sub.title === "AI-powered updates");
@@ -304,11 +357,17 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
                 (service.id === "seo" && sub.title === "Technical SEO audit") ||
                 (service.id === "web" && sub.title === "Launch & care");
               const isSeoCompareSub = service.id === "seo" && sub.title === "On-page foundations";
-              const isRoiSub =
-                (service.id === "ai" && sub.title === "Workflow automation") ||
-                (service.id === "cs" && sub.title === "Metrics & reporting");
+              const isRoiSub = service.id === "cs" && sub.title === "Team enablement";
               const showDemoBtn =
-                isReelSub || isKbQaSub || isKbAuditSub || isSeoAuditSub || isSeoCompareSub || isRoiSub;
+                isReelSub ||
+                isN8nLintSub ||
+                isTriageSub ||
+                isWbrSub ||
+                isKbQaSub ||
+                isKbAuditSub ||
+                isSeoAuditSub ||
+                isSeoCompareSub ||
+                isRoiSub;
               const subVis = getSubVisual(sub.title, service.id);
               const SubIcon = subVis.icon;
               return (
@@ -335,6 +394,33 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
                           <Sparkles className="h-3.5 w-3.5" />
                           See it in the AI Lab <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
+                      ) : isN8nLintSub ? (
+                        <button
+                          type="button"
+                          onClick={() => setLinterOpen(true)}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-cobalt/10 px-3.5 py-1.5 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
+                        >
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          Lint an n8n workflow JSON <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      ) : isTriageSub ? (
+                        <button
+                          type="button"
+                          onClick={() => setTriageOpen(true)}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-cobalt/10 px-3.5 py-1.5 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
+                        >
+                          <Bot className="h-3.5 w-3.5" />
+                          Test live ticket triage <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      ) : isWbrSub ? (
+                        <button
+                          type="button"
+                          onClick={() => setWbrOpen(true)}
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-cobalt/10 px-3.5 py-1.5 text-xs font-semibold text-cobalt transition hover:bg-cobalt hover:text-white"
+                        >
+                          <FileSpreadsheet className="h-3.5 w-3.5" />
+                          Generate WBR from CSV <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
                       ) : isSeoAuditSub ? (
                         <button
                           type="button"
@@ -622,6 +708,21 @@ export function ServiceDetailPage({ serviceId }: { serviceId: Service["id"] }) {
       {roiOpen && (
         <Suspense fallback={null}>
           <RoiCalculatorModal open={roiOpen} onClose={() => setRoiOpen(false)} />
+        </Suspense>
+      )}
+      {linterOpen && (
+        <Suspense fallback={null}>
+          <N8nLinterModal open={linterOpen} onClose={() => setLinterOpen(false)} />
+        </Suspense>
+      )}
+      {triageOpen && (
+        <Suspense fallback={null}>
+          <TicketTriageModal open={triageOpen} onClose={() => setTriageOpen(false)} />
+        </Suspense>
+      )}
+      {wbrOpen && (
+        <Suspense fallback={null}>
+          <WbrGeneratorModal open={wbrOpen} onClose={() => setWbrOpen(false)} />
         </Suspense>
       )}
     </>
