@@ -331,6 +331,7 @@ export type ApifyMcpActorMeta = {
   pricingLabel: string;
   storeHref: string;
   mcpEndpoint: string;
+  glamaHref: string;
   githubHref: string;
   tagline: string;
   mcpTools: string[];
@@ -338,6 +339,7 @@ export type ApifyMcpActorMeta = {
 };
 
 export const APIFY_PROFILE_HREF = "https://apify.com/sulejmanl";
+export const GLAMA_AUTHOR_HREF = "https://glama.ai/mcp/servers?query=SulejmanL";
 
 export const APIFY_MCP_ACTORS: ApifyMcpActorMeta[] = [
   {
@@ -347,6 +349,7 @@ export const APIFY_MCP_ACTORS: ApifyMcpActorMeta[] = [
     pricingLabel: "Free · Pay per usage",
     storeHref: "https://apify.com/sulejmanl/spa-seo-and-geo-auditor",
     mcpEndpoint: "https://sulejmanl--spa-seo-and-geo-auditor.apify.actor/mcp",
+    glamaHref: "https://glama.ai/mcp/servers/SulejmanL/spa-seo-and-geo-mcp",
     githubHref: "https://github.com/SulejmanL/spa-seo-and-geo-mcp",
     tagline:
       "Audits live URLs, XML sitemaps, or raw HTML for empty SPA client shells (<65 SSR words), /llms.txt, AI crawler rules (GPTBot, ClaudeBot, PerplexityBot), Schema.org JSON-LD, and 6 HTTP security headers.",
@@ -361,6 +364,7 @@ export const APIFY_MCP_ACTORS: ApifyMcpActorMeta[] = [
     pricingLabel: "Free · Pay per usage",
     storeHref: "https://apify.com/sulejmanl/n8n-security-and-chatbot-auditor",
     mcpEndpoint: "https://sulejmanl--n8n-security-and-chatbot-auditor.apify.actor/mcp",
+    glamaHref: "https://glama.ai/mcp/servers/SulejmanL/n8n-security-and-chatbot-mcp",
     githubHref: "https://github.com/SulejmanL/n8n-security-and-chatbot-mcp",
     tagline:
       "Scans exported n8n workflow blueprints across 13 static security and reliability rules (SEC-001..007, OPS-001..006), scrubs pinData/tokens into Git-safe JSON, and verifies chatbot knowledge bases.",
@@ -375,6 +379,7 @@ export const APIFY_MCP_ACTORS: ApifyMcpActorMeta[] = [
     pricingLabel: "Free · Pay per usage",
     storeHref: "https://apify.com/sulejmanl/supportops-triage-guardrails",
     mcpEndpoint: "https://sulejmanl--supportops-triage-guardrails.apify.actor/mcp",
+    glamaHref: "https://glama.ai/mcp/servers/SulejmanL/supportops-guardrails-mcp",
     githubHref: "https://github.com/SulejmanL/supportops-guardrails-mcp",
     tagline:
       "Scrubs Luhn credit cards, API keys, JWTs, and emails before LLM calls, blocks prompt injections, routes P1–P4 tickets against verified KB cards, drafts Slack-to-KB docs, and parses Helpdesk WBR CSVs.",
@@ -394,6 +399,7 @@ export const APIFY_MCP_ACTORS: ApifyMcpActorMeta[] = [
     pricingLabel: "Free · Pay per usage",
     storeHref: "https://apify.com/sulejmanl/europe-trip-true-cost-calculator",
     mcpEndpoint: "https://sulejmanl--europe-trip-true-cost-calculator.apify.actor/mcp",
+    glamaHref: "https://glama.ai/mcp/servers/SulejmanL/europe-trip-true-cost-mcp",
     githubHref: "https://github.com/SulejmanL/europe-trip-true-cost-mcp",
     tagline:
       "Exposes hidden European travel costs across 25 airports and 6 carrier fee models: secondary-airport shuttle transfers, 10kg/20kg bag fees, local transit passes, municipal hotel taxes, and daily spend tiers.",

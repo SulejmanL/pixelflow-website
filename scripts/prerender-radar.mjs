@@ -543,10 +543,10 @@ const botKnowledgeLines = [
       `- ${s.title} (${s.badge} on ${ORIGIN}/ai-lab -> "${s.cta}"): ${s.botSummary} Done-for-you delivery: ${s.doneForYou}`,
   ),
   `- ${AGENT_SKILL_KIT.title} (${AGENT_SKILL_KIT.priceLabel} · ${AGENT_SKILL_KIT.trustBadge} on ${AGENT_SKILL_KIT.marketplace}: ${AGENT_SKILL_KIT.href}, featured on ${ORIGIN}/ai-lab#starter-kit): ${AGENT_SKILL_KIT.botSummary} Done-for-you delivery: ${AGENT_SKILL_KIT.doneForYou}`,
-  `Public Apify Store Actors & Standby / Stdio MCP Servers (${APIFY_PROFILE_HREF}, featured on ${ORIGIN}/ai-lab#mcp-servers):`,
+  `Public Apify Store Actors & Standby / Glama Verified MCP Servers (${APIFY_PROFILE_HREF}, featured on ${ORIGIN}/ai-lab#mcp-servers):`,
   ...APIFY_MCP_ACTORS.map(
     (a) =>
-      `- ${a.title} (${a.pricingLabel} · Store: ${a.storeHref} · Standby MCP: ${a.mcpEndpoint} · GitHub: ${a.githubHref}): ${a.botSummary}`,
+      `- ${a.title} (${a.pricingLabel} · Store: ${a.storeHref} · Standby MCP: ${a.mcpEndpoint} · Glama: ${a.glamaHref} · GitHub: ${a.githubHref}): ${a.botSummary}`,
   ),
   `- Weekly Radar (🔎 on ${ORIGIN}/radar): weekly curated brief covering practical updates in AI agents, n8n workflow automation, Google Search / SEO, and support tooling.${
     latestIssue

@@ -45,6 +45,7 @@ import {
   BOOK_EXTERNAL,
   BOOK_HREF,
   EMAIL,
+  GLAMA_AUTHOR_HREF,
   type AiLabDemoMeta,
   type AiLabSandboxId,
   type AiLabSandboxMeta,
@@ -1270,16 +1271,28 @@ export function AILabPage() {
                   offline via GitHub <span className="font-mono text-xs font-semibold text-ink">stdio</span>.
                 </p>
               </div>
-              <a
-                href={APIFY_PROFILE_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-cobalt/25 bg-cobalt/[0.07] px-3.5 py-1.5 font-mono text-xs font-semibold text-cobalt transition hover:bg-cobalt/[0.13]"
-              >
-                <Server className="h-3.5 w-3.5" />
-                Apify Store · 4 Public MCP Actors
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={APIFY_PROFILE_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-cobalt/25 bg-cobalt/[0.07] px-3.5 py-1.5 font-mono text-xs font-semibold text-cobalt transition hover:bg-cobalt/[0.13]"
+                >
+                  <Server className="h-3.5 w-3.5" />
+                  Apify Store · 4 Actors
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={GLAMA_AUTHOR_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-800 transition hover:bg-emerald-500/15"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  Glama Verified MCP · 4 / 4
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -1367,15 +1380,24 @@ export function AILabPage() {
                         </div>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-rule pt-4">
+                      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-rule pt-4">
                         <a
                           href={actor.storeHref}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn btn-primary flex-1 justify-center !py-2.5 text-[13px]"
                         >
-                          Run on Apify Store
+                          Apify Store
                           <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                        <a
+                          href={actor.glamaHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-ghost justify-center !py-2.5 text-[13px]"
+                        >
+                          Glama MCP
+                          <ArrowUpRight className="h-4 w-4 text-cobalt" />
                         </a>
                         <a
                           href={actor.githubHref}
@@ -1383,7 +1405,7 @@ export function AILabPage() {
                           rel="noopener noreferrer"
                           className="btn btn-ghost justify-center !py-2.5 text-[13px]"
                         >
-                          GitHub / stdio
+                          GitHub
                           <ArrowUpRight className="h-4 w-4 text-cobalt" />
                         </a>
                       </div>
