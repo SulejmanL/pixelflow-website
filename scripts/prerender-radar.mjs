@@ -25,7 +25,7 @@ async function loadContent() {
       .replace(/export\s+\{[\s\S]*?\}\s+from\s+"\.\/contentCore\.ts";\n/g, "")
       .replace(/export\s+type\s+[\s\S]*?;\n\n/g, "")
       .replace(
-        /:\s*(Service\[\]|ProcessStep\[\]|Project\[\]|PrivacySection\[\]|AiLabDemoMeta\[\]|AiLabSandboxMeta\[\]|AgentSkillKitMeta)/g,
+        /:\s*(Service\[\]|ProcessStep\[\]|Project\[\]|PrivacySection\[\]|AiLabDemoMeta\[\]|AiLabSandboxMeta\[\]|AgentSkillKitMeta\[\]|AgentSkillKitMeta|ApifyMcpActorMeta\[\])/g,
         "",
       );
     const combined = `${coreRaw}\n${detailRaw}`;
@@ -43,6 +43,8 @@ const {
   AI_LAB_DEMOS,
   AI_LAB_SANDBOXES,
   AGENT_SKILL_KIT,
+  APIFY_MCP_ACTORS,
+  APIFY_PROFILE_HREF,
   EMAIL,
   CALENDLY_URL,
   LINKS,
@@ -541,6 +543,11 @@ const botKnowledgeLines = [
       `- ${s.title} (${s.badge} on ${ORIGIN}/ai-lab -> "${s.cta}"): ${s.botSummary} Done-for-you delivery: ${s.doneForYou}`,
   ),
   `- ${AGENT_SKILL_KIT.title} (${AGENT_SKILL_KIT.priceLabel} · ${AGENT_SKILL_KIT.trustBadge} on ${AGENT_SKILL_KIT.marketplace}: ${AGENT_SKILL_KIT.href}, featured on ${ORIGIN}/ai-lab#starter-kit): ${AGENT_SKILL_KIT.botSummary} Done-for-you delivery: ${AGENT_SKILL_KIT.doneForYou}`,
+  `Public Apify Store Actors & Standby / Stdio MCP Servers (${APIFY_PROFILE_HREF}, featured on ${ORIGIN}/ai-lab#mcp-servers):`,
+  ...APIFY_MCP_ACTORS.map(
+    (a) =>
+      `- ${a.title} (${a.pricingLabel} · Store: ${a.storeHref} · Standby MCP: ${a.mcpEndpoint} · GitHub: ${a.githubHref}): ${a.botSummary}`,
+  ),
   `- Weekly Radar (🔎 on ${ORIGIN}/radar): weekly curated brief covering practical updates in AI agents, n8n workflow automation, Google Search / SEO, and support tooling.${
     latestIssue
       ? ` Latest issue: "${latestIssue.title}" (${latestIssue.weekLabel}, ${ORIGIN}/radar/${latestIssue.slug}) — ${latestIssue.tldr}`
@@ -589,6 +596,7 @@ ${SERVICES.map((s) => `- [${s.h1}](${ORIGIN}${s.path}): ${s.pitch}`).join("\n")}
 - [About](${ORIGIN}/about): founder background and how Pixelflow works.
 - [AI Lab](${ORIGIN}/ai-lab): live interactive demos and free no-email browser sandboxes — ${allLabTitles}.
 - [${AGENT_SKILL_KIT.title} on ${AGENT_SKILL_KIT.marketplace}](${AGENT_SKILL_KIT.href}): free, security-scanned SKILL.md & n8n production chatbot package (${AGENT_SKILL_KIT.version}) by Sulejman Leković.
+- [Apify Store & Standby MCP Servers](${APIFY_PROFILE_HREF}): 4 public cloud Actors and open-source HTTP/stdio MCP servers (${APIFY_MCP_ACTORS.map((a) => `[${a.title}](${a.storeHref})`).join(", ")}) also showcased on [AI Lab #mcp-servers](${ORIGIN}/ai-lab#mcp-servers).
 - [Weekly Radar](${ORIGIN}/radar): weekly brief on AI, n8n and Google Search changes.${
   latestIssue ? ` Latest: [${latestIssue.title}](${ORIGIN}/radar/${latestIssue.slug}).` : ""
 }

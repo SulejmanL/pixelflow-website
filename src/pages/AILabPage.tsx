@@ -7,9 +7,11 @@ import {
   Bot,
   Calculator,
   Camera,
+  Check,
   CheckCircle2,
   Clapperboard,
   Clock,
+  Copy,
   DollarSign,
   FileSpreadsheet,
   FileText,
@@ -20,8 +22,10 @@ import {
   Mic,
   PauseCircle,
   Play,
+  Plane,
   Rocket,
   Search,
+  Server,
   ShieldCheck,
   Sparkles,
   Video,
@@ -36,6 +40,8 @@ import {
   AGENT_SKILL_KITS,
   AI_LAB_DEMOS,
   AI_LAB_SANDBOXES,
+  APIFY_MCP_ACTORS,
+  APIFY_PROFILE_HREF,
   BOOK_EXTERNAL,
   BOOK_HREF,
   EMAIL,
@@ -627,17 +633,23 @@ export function AILabPage() {
 
   const anyPaused = Object.values(statuses).some((s) => s === "paused");
   const allPaused = Object.values(statuses).every((s) => s === "paused");
+  const [copiedMcpId, setCopiedMcpId] = useState<string | null>(null);
 
   useEffect(() => {
     const hash = window.location.hash.replace(/^#/, "");
-    if (hash === "demos" || hash === "sandboxes" || hash === "starter-kit") {
+    if (
+      hash === "demos" ||
+      hash === "sandboxes" ||
+      hash === "starter-kit" ||
+      hash === "mcp-servers"
+    ) {
       requestAnimationFrame(() => scrollToSection(hash));
     }
   }, []);
 
   const handleSectionJump = (
     e: MouseEvent<HTMLAnchorElement>,
-    sectionId: "demos" | "sandboxes" | "starter-kit",
+    sectionId: "demos" | "sandboxes" | "starter-kit" | "mcp-servers",
   ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
@@ -706,7 +718,15 @@ export function AILabPage() {
               className="btn btn-ghost"
             >
               <ShieldCheck className="h-4 w-4 text-cobalt" />
-              Free n8n chatbot kit
+              Free Agensi skills
+            </a>
+            <a
+              href="#mcp-servers"
+              onClick={(e) => handleSectionJump(e, "mcp-servers")}
+              className="btn btn-ghost"
+            >
+              <Server className="h-4 w-4 text-cobalt" />
+              Apify &amp; MCP servers
             </a>
           </div>
         </div>
@@ -1227,6 +1247,151 @@ export function AILabPage() {
                 </a>
               </div>
             </Reveal>
+          </div>
+
+          {/* PART 4: LIVE APIFY STORE ACTORS & STANDBY MCP SERVERS */}
+          <div
+            id="mcp-servers"
+            className="mt-16 scroll-mt-20 border-t border-rule pt-14 sm:mt-20 sm:scroll-mt-24 sm:pt-18"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <p className="eyebrow mb-3 text-cobalt">
+                  Cloud Actors &amp; Remote / Stdio MCP · 12 deterministic tools
+                </p>
+                <h2 className="display text-3xl text-ink sm:text-5xl">
+                  Plug our <span className="accent-serif">Apify &amp; MCP servers</span> into your agents
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  Run our 4 open-source auditing and guardrail engines directly in the cloud on{" "}
+                  <strong className="font-semibold text-ink">Apify Store</strong>, connect Claude Code,
+                  Cursor, or n8n over Streamable HTTP{" "}
+                  <span className="font-mono text-xs font-semibold text-ink">/mcp</span>, or run them
+                  offline via GitHub <span className="font-mono text-xs font-semibold text-ink">stdio</span>.
+                </p>
+              </div>
+              <a
+                href={APIFY_PROFILE_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-cobalt/25 bg-cobalt/[0.07] px-3.5 py-1.5 font-mono text-xs font-semibold text-cobalt transition hover:bg-cobalt/[0.13]"
+              >
+                <Server className="h-3.5 w-3.5" />
+                Apify Store · 4 Public MCP Actors
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {APIFY_MCP_ACTORS.map((actor, idx) => {
+                const ActorIcon =
+                  actor.id === "seo-geo"
+                    ? Search
+                    : actor.id === "n8n-sec"
+                      ? ShieldCheck
+                      : actor.id === "supportops"
+                        ? Bot
+                        : Plane;
+                const isCopied = copiedMcpId === actor.id;
+                return (
+                  <Reveal key={actor.id} delay={idx * 0.04}>
+                    <article className="group flex h-full min-w-0 flex-col justify-between rounded-3xl border border-rule bg-white p-5 shadow-sm transition-all duration-300 hover:border-cobalt/45 hover:shadow-[0_22px_44px_-22px_rgba(20,72,255,0.28)] sm:p-6">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                            Public · Standby /mcp
+                          </span>
+                          <span className="font-mono text-[10px] font-semibold text-muted">
+                            {actor.pricingLabel}
+                          </span>
+                        </div>
+
+                        <div className="mt-4 flex items-start gap-3">
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1448ff] via-[#0ea5e9] to-[#10b981] text-white shadow-sm sm:h-11 sm:w-11">
+                            <ActorIcon className="h-5 w-5" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="font-mono text-[10px] font-semibold tracking-wider text-cobalt uppercase">
+                              {actor.category}
+                            </p>
+                            <h3 className="mt-0.5 text-base leading-snug font-semibold text-ink sm:text-lg">
+                              {actor.title}
+                            </h3>
+                          </div>
+                        </div>
+
+                        <p className="mt-3 text-sm leading-relaxed text-muted">{actor.tagline}</p>
+
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {actor.mcpTools.map((toolName) => (
+                            <span
+                              key={toolName}
+                              className="inline-flex max-w-full items-center rounded-lg border border-rule bg-paper px-2 py-0.5 font-mono text-[11px] font-medium text-ink/85"
+                            >
+                              <span className="truncate">{toolName}()</span>
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="mt-4 flex min-w-0 items-center justify-between gap-2 rounded-xl border border-rule bg-paper-2/85 px-3 py-2">
+                          <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-ink/80">
+                            {actor.mcpEndpoint}
+                          </code>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (navigator.clipboard?.writeText) {
+                                void navigator.clipboard.writeText(actor.mcpEndpoint);
+                                setCopiedMcpId(actor.id);
+                                window.setTimeout(() => {
+                                  setCopiedMcpId((cur) => (cur === actor.id ? null : cur));
+                                }, 1800);
+                              }
+                            }}
+                            aria-label={`Copy ${actor.title} MCP endpoint`}
+                            className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-rule bg-white px-2 py-1 font-mono text-[10px] font-semibold text-cobalt transition hover:border-cobalt/40"
+                          >
+                            {isCopied ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-600" />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" />
+                                Copy /mcp
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-rule pt-4">
+                        <a
+                          href={actor.storeHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-primary flex-1 justify-center !py-2.5 text-[13px]"
+                        >
+                          Run on Apify Store
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                        <a
+                          href={actor.githubHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-ghost justify-center !py-2.5 text-[13px]"
+                        >
+                          GitHub / stdio
+                          <ArrowUpRight className="h-4 w-4 text-cobalt" />
+                        </a>
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

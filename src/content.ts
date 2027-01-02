@@ -324,6 +324,89 @@ export const AGENT_SKILL_KITS: AgentSkillKitMeta[] = [
 
 export const AGENT_SKILL_KIT: AgentSkillKitMeta = AGENT_SKILL_KITS[0];
 
+export type ApifyMcpActorMeta = {
+  id: "seo-geo" | "n8n-sec" | "supportops" | "europe-travel";
+  title: string;
+  category: string;
+  pricingLabel: string;
+  storeHref: string;
+  mcpEndpoint: string;
+  githubHref: string;
+  tagline: string;
+  mcpTools: string[];
+  botSummary: string;
+};
+
+export const APIFY_PROFILE_HREF = "https://apify.com/sulejmanl";
+
+export const APIFY_MCP_ACTORS: ApifyMcpActorMeta[] = [
+  {
+    id: "seo-geo",
+    title: "Technical SEO, SPA Prerender & GEO Auditor",
+    category: "SEO & AI Search · Actor + MCP",
+    pricingLabel: "Free · Pay per usage",
+    storeHref: "https://apify.com/sulejmanl/spa-seo-and-geo-auditor",
+    mcpEndpoint: "https://sulejmanl--spa-seo-and-geo-auditor.apify.actor/mcp",
+    githubHref: "https://github.com/SulejmanL/spa-seo-and-geo-mcp",
+    tagline:
+      "Audits live URLs, XML sitemaps, or raw HTML for empty SPA client shells (<65 SSR words), /llms.txt, AI crawler rules (GPTBot, ClaudeBot, PerplexityBot), Schema.org JSON-LD, and 6 HTTP security headers.",
+    mcpTools: ["audit_live_urls_seo_geo", "inspect_raw_html_seo_geo"],
+    botSummary:
+      "Public Apify Store Actor & Standby HTTP/stdio MCP Server (apify.com/sulejmanl/spa-seo-and-geo-auditor, open-source at github.com/SulejmanL/spa-seo-and-geo-mcp) auditing Technical SEO, SPA prerendering, /llms.txt, AI bot rules, JSON-LD, and HTTP security headers.",
+  },
+  {
+    id: "n8n-sec",
+    title: "n8n Security Auditor, JSON Sanitizer & Chatbot Verifier",
+    category: "n8n DevSecOps · Actor + MCP",
+    pricingLabel: "Free · Pay per usage",
+    storeHref: "https://apify.com/sulejmanl/n8n-security-and-chatbot-auditor",
+    mcpEndpoint: "https://sulejmanl--n8n-security-and-chatbot-auditor.apify.actor/mcp",
+    githubHref: "https://github.com/SulejmanL/n8n-security-and-chatbot-mcp",
+    tagline:
+      "Scans exported n8n workflow blueprints across 13 static security and reliability rules (SEC-001..007, OPS-001..006), scrubs pinData/tokens into Git-safe JSON, and verifies chatbot knowledge bases.",
+    mcpTools: ["audit_n8n_workflow", "sanitize_n8n_workflow", "verify_n8n_chatbot_bundle"],
+    botSummary:
+      "Public Apify Store Actor & Standby HTTP/stdio MCP Server (apify.com/sulejmanl/n8n-security-and-chatbot-auditor, open-source at github.com/SulejmanL/n8n-security-and-chatbot-mcp) providing 13-rule n8n security auditing, Git JSON sanitization, and chatbot pre-launch verification.",
+  },
+  {
+    id: "supportops",
+    title: "SupportOps PII Redactor, Triage Guardrails & WBR Analytics",
+    category: "SupportOps Safety · Actor + MCP",
+    pricingLabel: "Free · Pay per usage",
+    storeHref: "https://apify.com/sulejmanl/supportops-triage-guardrails",
+    mcpEndpoint: "https://sulejmanl--supportops-triage-guardrails.apify.actor/mcp",
+    githubHref: "https://github.com/SulejmanL/supportops-guardrails-mcp",
+    tagline:
+      "Scrubs Luhn credit cards, API keys, JWTs, and emails before LLM calls, blocks prompt injections, routes P1–P4 tickets against verified KB cards, drafts Slack-to-KB docs, and parses Helpdesk WBR CSVs.",
+    mcpTools: [
+      "redact_pii_and_secrets",
+      "triage_support_ticket",
+      "synthesize_slack_to_kb",
+      "generate_wbr_from_csv",
+    ],
+    botSummary:
+      "Public Apify Store Actor & Standby HTTP/stdio MCP Server (apify.com/sulejmanl/supportops-triage-guardrails, open-source at github.com/SulejmanL/supportops-guardrails-mcp) for pre-LLM PII/Luhn scrubbing, 5-layer ticket triage, Slack-to-KB synthesis, and WBR CSV SLA percentiles.",
+  },
+  {
+    id: "europe-travel",
+    title: "Europe Budget Trip & True Door-to-Door Cost Calculator",
+    category: "Travel Intelligence · Actor + MCP",
+    pricingLabel: "Free · Pay per usage",
+    storeHref: "https://apify.com/sulejmanl/europe-trip-true-cost-calculator",
+    mcpEndpoint: "https://sulejmanl--europe-trip-true-cost-calculator.apify.actor/mcp",
+    githubHref: "https://github.com/SulejmanL/europe-trip-true-cost-mcp",
+    tagline:
+      "Exposes hidden European travel costs across 25 airports and 6 carrier fee models: secondary-airport shuttle transfers, 10kg/20kg bag fees, local transit passes, municipal hotel taxes, and daily spend tiers.",
+    mcpTools: [
+      "lookup_europe_airport_transit",
+      "calculate_trip_true_cost",
+      "compare_trip_options",
+    ],
+    botSummary:
+      "Public Apify Store Actor & Standby HTTP/stdio MCP Server (apify.com/sulejmanl/europe-trip-true-cost-calculator, open-source at github.com/SulejmanL/europe-trip-true-cost-mcp) calculating door-to-door European flight, transfer, baggage, and city-tax costs.",
+  },
+];
+
 export type ServiceFaq = {
   q: string;
   a: string;

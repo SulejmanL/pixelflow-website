@@ -3,6 +3,7 @@ import {
   AGENSI_AFFILIATE_HREF,
   AGENT_SKILL_KIT,
   AGENT_SKILL_KITS,
+  APIFY_PROFILE_HREF,
   BOOK_EXTERNAL,
   BOOK_HREF,
   CORE_STACK,
@@ -173,15 +174,26 @@ export function About() {
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href={AGENSI_AFFILIATE_HREF}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-cobalt px-3 py-1.5 text-[11px] font-semibold text-white shadow-2xs transition hover:bg-cobalt-deep"
-                    >
-                      Explore Agensi Marketplace
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
+                    <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <a
+                        href={AGENSI_AFFILIATE_HREF}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-cobalt px-3 py-1.5 text-[11px] font-semibold text-white shadow-2xs transition hover:bg-cobalt-deep"
+                      >
+                        Agensi Skills
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                      <a
+                        href={APIFY_PROFILE_HREF}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-cobalt/30 bg-white px-3 py-1.5 text-[11px] font-semibold text-cobalt shadow-2xs transition hover:border-cobalt hover:bg-cobalt/5"
+                      >
+                        Apify &amp; MCP Store
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>

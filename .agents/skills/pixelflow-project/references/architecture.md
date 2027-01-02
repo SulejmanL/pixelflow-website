@@ -44,7 +44,8 @@ Built around shared modal shell `src/components/LabModalShell.tsx` and client he
 - **AI Reels Engine** (`ReelDemoModal.tsx`) — endpoint `/reel-demo`.
 - **Photo → Ad Pack** (`AdPackDemoModal.tsx`) — endpoint `/ad-pack-demo`.
 - **Voice & Video → SOP** (`SopDemoModal.tsx`) — endpoint `/sop-demo`.
-- **Verified Agent Skill / Free Starter Kit** (`#starter-kit` in `AILabPage.tsx`) — featured split-stage card linking to the security-scanned `n8n Production Chatbot Kit` on Agensi (`https://www.agensi.io/skills/n8n-production-chatbot-kit`), also linked on the matching `PROJECTS` case study card (`/work`, `/ai-automations`, `/support-operations`) and Founder card (`/about`).
+- **Verified Agent Skill / Free Starter Kit** (`#starter-kit` in `AILabPage.tsx`) — featured split-stage card linking to the security-scanned `n8n Production Chatbot Kit` and 3 companion kits on Agensi (`https://www.agensi.io/skills/n8n-production-chatbot-kit`), also linked on the Founder card (`/about`).
+- **Live Apify Store Actors & Standby MCP Servers** (`#mcp-servers` in `AILabPage.tsx`, `APIFY_MCP_ACTORS` in `src/content.ts`) — 4 public cloud Actors & open-source Streamable HTTP (`/mcp`) / `stdio` MCP servers (`spa-seo-and-geo-auditor`, `n8n-security-and-chatbot-auditor`, `supportops-triage-guardrails`, `europe-trip-true-cost-calculator`) on `https://apify.com/sulejmanl` and `github.com/SulejmanL/*-mcp`, auto-indexed into `public/bot-knowledge.txt` and `public/llms.txt` on build.
 - **Exports:** Zero-dependency multi-sheet Excel (`.xlsx`) generator in `src/lib/xlsxExport.ts` used by the SEO, KB audit, and ROI tools.
 
 ## Build, SSR Prerendering & SEO Pipeline
