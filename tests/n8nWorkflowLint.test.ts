@@ -94,3 +94,41 @@ test("sanitizeWorkflowForGit strips pinData, workflow IDs, credential IDs, and i
   assert.equal(sanitized.includes("DEMO0123"), false);
   assert.equal(sanitized.includes("[REDACTED_SECRET]"), true);
 });
+
+test("lintN8nWorkflow does not trigger SEC-004 false positive on static HTTPS URLs in Code nodes", () => {
+  const wf = {
+    name: "Turnstile Verification Code Node",
+    nodes: [
+      {
+        name: "Webhook",
+        type: "n8n-nodes-base.webhook",
+        parameters: {
+          httpMethod: "POST",
+          path: "contact-form",
+          options: { allowedOrigins: "https://pixelflow.cloud" },
+        },
+      },
+      {
+        name: "Provera",
+        type: "n8n-nodes-base.code",
+        parameters: {
+          jsCode:
+            "const tsRes = await this.helpers.httpRequest({ method: 'POST', url: 'https://challenges.cloudflare.com/turnstile/v0/siteverify', json: true, timeout: 8000 }); return [{ json: { ok: Boolean(tsRes?.success) } }];",
+        },
+      },
+    ],
+    connections: {
+      Webhook: { main: [[{ node: "Provera", type: "main", index: 0 }]] },
+    },
+    settings: {
+      errorWorkflow: "central-errors",
+      saveDataSuccessExecution: "none",
+    },
+  };
+  const report = lintN8nWorkflow(JSON.stringify(wf));
+  assert.equal(
+    report.findings.some((f) => f.ruleId === "SEC-004"),
+    false,
+    "static HTTPS URL after 'url: ' must not backtrack into SEC-004",
+  );
+});

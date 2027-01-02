@@ -1956,11 +1956,20 @@ export function SeoAuditDemoModal({
                   return (
                     <Fragment key={row.domain}>
                       <tr
+                        tabIndex={row.reachable ? 0 : undefined}
+                        role={row.reachable ? "button" : undefined}
+                        aria-expanded={row.reachable ? isExp : undefined}
                         onClick={() =>
                           row.reachable &&
                           setExpandedPeers((prev) => ({ ...prev, [row.domain]: !prev[row.domain] }))
                         }
-                        className={`${row.reachable ? "cursor-pointer" : ""} ${
+                        onKeyDown={(e) => {
+                          if (row.reachable && (e.key === "Enter" || e.key === " ")) {
+                            e.preventDefault();
+                            setExpandedPeers((prev) => ({ ...prev, [row.domain]: !prev[row.domain] }));
+                          }
+                        }}
+                        className={`${row.reachable ? "cursor-pointer focus-visible:bg-cobalt/10" : ""} ${
                           row.isTarget ? "bg-cobalt/[0.05] font-medium" : "hover:bg-paper/60"
                         }`}
                       >

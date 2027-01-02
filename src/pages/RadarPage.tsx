@@ -16,7 +16,12 @@ import { Link } from "../lib/router";
 
 function IssueJsonLd({ issue }: { issue: RadarIssue }) {
   useEffect(() => {
-    const url = `https://pixelflow.cloud${RADAR_BASE}/${issue.slug}`;
+    const routePath = `${RADAR_BASE}/${issue.slug}`;
+    const prerender = document.getElementById("prerender-route-schema");
+    if (prerender?.getAttribute("data-path") === routePath) {
+      return;
+    }
+    const url = `https://pixelflow.cloud${routePath}`;
     const el = document.createElement("script");
     el.type = "application/ld+json";
     el.id = "radar-jsonld";

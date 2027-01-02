@@ -101,9 +101,9 @@ export function About() {
                       <LogoMark variant="compact" className="h-full w-full" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-xl font-semibold tracking-tight text-white">
+                      <h2 className="text-xl font-semibold tracking-tight text-white">
                         Sulejman Leković
-                      </h3>
+                      </h2>
                       <p className="mt-0.5 font-mono text-xs text-sky-200/90">
                         Based in Serbia · Working with SaaS &amp; SMB teams
                       </p>

@@ -483,7 +483,7 @@ export function lintN8nWorkflow(input: string | RawN8nWorkflow): WorkflowLintRep
       const callsHttp = /(?:helpers\.httpRequest|\bfetch\s*\()/.test(jsCode);
       if (callsHttp) {
         const hasStaticOnlyUrls =
-          !/(?:url\s*:\s*(?!['"]https:\/\/[a-z0-9.-]+\.[a-z]{2,}\/)|fetch\s*\(\s*(?!['"]https:\/\/[a-z0-9.-]+\.[a-z]{2,}\/))/.test(
+          !/(?:url\s*:(?!\s*['"]https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/|['"]))|fetch\s*\((?!\s*['"]https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/|['"])))/.test(
             jsCode,
           );
         const hasSsrfGuard = /followRedirect\s*:\s*false/.test(jsCode) && /(?:169\.254|127\.|isPriv|dns-query)/.test(jsCode);

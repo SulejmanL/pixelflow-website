@@ -18,38 +18,29 @@ export function LogoMark({
   const isHero = variant === "hero";
 
   return (
-    <picture className="contents">
-      {isHero ? (
-        <source
-          type="image/webp"
-          srcSet="/pflow-emblem-144.webp 142w, /pflow-emblem-192.webp 176w, /pflow-emblem.webp 260w"
-          sizes="(max-width: 639px) 81px, (max-width: 1023px) 150px, 175px"
-        />
-      ) : (
-        <source
-          type="image/webp"
-          srcSet="/pflow-emblem-64.webp 56w, /pflow-emblem-96.webp 96w"
-          sizes="32px"
-        />
-      )}
-      <img
-        src={isHero ? "/pflow-emblem-192.webp" : "/pflow-emblem-64.webp"}
-        alt=""
-        width={isHero ? 176 : 56}
-        height={isHero ? 250 : 80}
-        draggable={false}
-        decoding="async"
-        fetchPriority={isHero ? "high" : undefined}
-        className={`object-contain select-none transition-all duration-300 ${
-          isHero
-            ? igniting
-              ? "brightness-125 drop-shadow-[0_0_24px_rgba(140,240,255,0.88)]"
-              : "drop-shadow-[0_0_14px_rgba(0,180,255,0.35)]"
-            : ""
-        } ${className}`}
-        aria-hidden="true"
-      />
-    </picture>
+    <img
+      src={isHero ? "/pflow-emblem-192.webp" : "/pflow-emblem-64.webp"}
+      srcSet={
+        isHero
+          ? "/pflow-emblem-144.webp 142w, /pflow-emblem-192.webp 176w, /pflow-emblem.webp 260w"
+          : "/pflow-emblem-64.webp 56w, /pflow-emblem-96.webp 96w"
+      }
+      sizes={isHero ? "(max-width: 639px) 81px, (max-width: 1023px) 150px, 175px" : "32px"}
+      alt=""
+      width={isHero ? 176 : 56}
+      height={isHero ? 250 : 80}
+      draggable={false}
+      decoding="async"
+      fetchPriority={isHero ? "high" : undefined}
+      className={`object-contain select-none transition-all duration-300 ${
+        isHero
+          ? igniting
+            ? "brightness-125 drop-shadow-[0_0_24px_rgba(140,240,255,0.88)]"
+            : "drop-shadow-[0_0_14px_rgba(0,180,255,0.35)]"
+          : ""
+      } ${className}`}
+      aria-hidden="true"
+    />
   );
 }
 

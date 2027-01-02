@@ -76,6 +76,7 @@ export function SopDemoModal({ paused = false, onClose }: { paused?: boolean; on
   const [format, setFormat] = useState<Format>("help-article");
   const [email, setEmail] = useState("");
   const [token, setToken] = useState("");
+  const [tsReset, setTsReset] = useState(0);
   const [error, setError] = useState("");
   const [working, setWorking] = useState(false);
   const [sop, setSop] = useState<Sop | null>(null);
@@ -132,6 +133,7 @@ export function SopDemoModal({ paused = false, onClose }: { paused?: boolean; on
       if (!data.ok || !data.sop) {
         setError(data.error || "Could not build that document. Please try again.");
         setToken("");
+        setTsReset((n) => n + 1);
         return;
       }
       setSop(data.sop);
@@ -141,6 +143,7 @@ export function SopDemoModal({ paused = false, onClose }: { paused?: boolean; on
       } else {
         setError("Could not reach the demo server right now. Please try again in a moment.");
         setToken("");
+        setTsReset((n) => n + 1);
       }
     } finally {
       setWorking(false);
@@ -157,6 +160,7 @@ export function SopDemoModal({ paused = false, onClose }: { paused?: boolean; on
   const reset = () => {
     setSop(null);
     setToken("");
+    setTsReset((n) => n + 1);
     setError("");
   };
 
@@ -300,7 +304,7 @@ export function SopDemoModal({ paused = false, onClose }: { paused?: boolean; on
             />
           </div>
 
-          <TurnstileWidget onToken={setToken} />
+          <TurnstileWidget onToken={setToken} resetSignal={tsReset} />
 
           {error && (
             <div className="rounded-xl border border-orange/30 bg-orange/10 px-4 py-3 text-sm text-ink">{error}</div>

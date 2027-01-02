@@ -10,7 +10,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF } from "../content";
+import { BOOK_EXTERNAL, BOOK_HREF } from "../contentCore";
 import { LAB_ENDPOINTS, LabOfflineError, postJson } from "../lib/lab";
 import { LabPausedNotice } from "./LabPausedNotice";
 import { TurnstileWidget } from "./TurnstileWidget";

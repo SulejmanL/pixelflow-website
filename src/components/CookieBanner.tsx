@@ -17,6 +17,15 @@ export function CookieBanner() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   if (!open) return null;
 
   const choose = (value: "granted" | "denied") => {
@@ -28,7 +37,7 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed bottom-4 left-4 right-20 z-[55] rounded-2xl border border-rule bg-white p-4 text-ink shadow-xl sm:right-auto sm:max-w-md"
+      className="fixed bottom-4 left-4 right-20 z-[45] rounded-2xl border border-rule bg-white p-4 text-ink shadow-xl sm:right-auto sm:max-w-md"
     >
       <p className="text-sm leading-relaxed">
         We use Google Analytics cookies to understand how the site is used. They are off unless you

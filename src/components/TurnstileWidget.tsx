@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 
 const SITE_KEY = "0x4AAAAAAG0jmWULcDo6PN9w";
 // Cloudflare's public "always passes" key so the widget renders during local development.
@@ -58,8 +60,11 @@ export function TurnstileWidget({
   const widgetId = useRef<string | undefined>(undefined);
   const cb = useRef(onToken);
   const [failed, setFailed] = useState(false);
-  const isLocal =
-    typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  const isLocal = useSyncExternalStore(
+    emptySubscribe,
+    () => ["localhost", "127.0.0.1"].includes(window.location.hostname),
+    () => false,
+  );
 
   useEffect(() => {
     cb.current = onToken;

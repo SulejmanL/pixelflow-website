@@ -23,6 +23,15 @@ const INDEXABLE_HTML_FILES = [
   "privacy.html",
 ];
 
+const radarJsonPath = join(root, "src/data/radar.json");
+if (existsSync(radarJsonPath)) {
+  const radarData = JSON.parse(readFileSync(radarJsonPath, "utf8"));
+  const issues = Array.isArray(radarData) ? radarData : radarData.issues || [];
+  for (const issue of issues) {
+    if (issue?.slug) INDEXABLE_HTML_FILES.push(`radar/${issue.slug}.html`);
+  }
+}
+
 const errors = [];
 const fail = (msg) => errors.push(msg);
 

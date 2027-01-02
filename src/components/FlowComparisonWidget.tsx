@@ -168,9 +168,11 @@ export function FlowComparisonWidget() {
             return (
               <button
                 key={s.id}
+                id={`flow-tab-${s.id}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls="flow-scenario-panel"
                 onClick={() => setScenarioId(s.id)}
                 className={`shrink-0 cursor-pointer whitespace-nowrap rounded-xl border px-3.5 py-1.5 font-mono text-xs font-semibold transition-all ${
                   active
@@ -186,7 +188,12 @@ export function FlowComparisonWidget() {
       </div>
 
       {/* Crisp White Telemetry Body */}
-      <div className="p-5 sm:p-8">
+      <div
+        id="flow-scenario-panel"
+        role="tabpanel"
+        aria-labelledby={`flow-tab-${scenarioId}`}
+        className="p-5 sm:p-8"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="eyebrow text-cobalt">

@@ -12,9 +12,10 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF } from "../content";
+import { BOOK_EXTERNAL, BOOK_HREF } from "../contentCore";
+import { LAB_API_BASE } from "../lib/lab";
 
-const KB_DEMO_API = "https://n8n.srv1528732.hstgr.cloud/webhook/kb-demo";
+const KB_DEMO_API = `${LAB_API_BASE}/kb-demo`;
 const MAX_DEMO_QUESTIONS = 8;
 const MAX_TEXT_CHARS = 16000;
 

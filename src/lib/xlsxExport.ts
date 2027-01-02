@@ -74,7 +74,7 @@ function escapeXml(raw: string): string {
 /** Prevent spreadsheet formula execution if cells are copied or re-saved to CSV. */
 function sanitizeCellString(raw: string): string {
   const normalized = raw.replace(/\r\n/g, "\n").trim();
-  if (/^[=+\-@]/.test(normalized)) {
+  if (/^(?:[=@]|[+-][A-Za-z(@])/.test(normalized)) {
     return `'${normalized}`;
   }
   return normalized;

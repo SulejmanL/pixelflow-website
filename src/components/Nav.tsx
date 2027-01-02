@@ -30,6 +30,11 @@ export function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      document.documentElement.dataset.pfMenuOpen = "1";
+    } else {
+      delete document.documentElement.dataset.pfMenuOpen;
+    }
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -37,6 +42,7 @@ export function Nav() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      delete document.documentElement.dataset.pfMenuOpen;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
@@ -66,7 +72,7 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-[70] transition-all duration-300 ${
         scrolled || open || servicesOpen
           ? "border-b border-rule/90 bg-paper/95 shadow-[0_10px_28px_-18px_rgba(7,16,36,0.22)] backdrop-blur-xl"
           : "border-b border-transparent bg-paper/80 backdrop-blur-md"
@@ -89,6 +95,11 @@ export function Nav() {
             className="relative"
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setServicesOpen(false);
+              }
+            }}
           >
             <button
               type="button"
@@ -146,20 +157,24 @@ export function Nav() {
             )}
           </div>
 
-          {TOP_LINKS.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={closeAll}
-              className={`rounded-full px-4 py-2 font-sans text-[0.94rem] font-medium tracking-[-0.01em] transition-all ${
-                path === item.to || (item.to === "/radar" && path.startsWith("/radar/"))
-                  ? "bg-cobalt/10 font-semibold text-cobalt ring-1 ring-inset ring-cobalt/20"
-                  : "text-ink/85 hover:bg-paper-2 hover:text-cobalt"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {TOP_LINKS.map((item) => {
+            const isCurrent = path === item.to || (item.to === "/radar" && path.startsWith("/radar/"));
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={isCurrent ? "page" : undefined}
+                onClick={closeAll}
+                className={`rounded-full px-4 py-2 font-sans text-[0.94rem] font-medium tracking-[-0.01em] transition-all ${
+                  isCurrent
+                    ? "bg-cobalt/10 font-semibold text-cobalt ring-1 ring-inset ring-cobalt/20"
+                    : "text-ink/85 hover:bg-paper-2 hover:text-cobalt"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -189,7 +204,7 @@ export function Nav() {
 
       {open && (
         <nav
-          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-paper px-5 pb-8 pt-4 md:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-paper px-5 pb-24 pt-4 md:hidden"
           aria-label="Mobile"
         >
           <div className="border-b border-rule pb-3">

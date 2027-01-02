@@ -1341,8 +1341,17 @@ export function KbAuditDemoModal({
                     return (
                       <Fragment key={key}>
                         <tr
+                          tabIndex={0}
+                          role="button"
+                          aria-expanded={isExp}
                           onClick={() => setExpandedPages((prev) => ({ ...prev, [key]: !prev[key] }))}
-                          className="cursor-pointer transition hover:bg-paper/60"
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              setExpandedPages((prev) => ({ ...prev, [key]: !prev[key] }));
+                            }
+                          }}
+                          className="cursor-pointer transition hover:bg-paper/60 focus-visible:bg-cobalt/5"
                         >
                           <td className="max-w-[15rem] px-3.5 py-2.5">
                             <p className="truncate font-semibold text-ink" title={p.title}>

@@ -63,32 +63,32 @@ export const PROCESS_ICONS: IconTileStyle[] = [
 
 const SUB_VISUAL_MAP: Record<string, IconTileStyle> = {
   // AI Automations
-  "Workflow automation": { icon: Workflow, bg: "from-[#0066e6] to-[#38bdf8]", glow: "shadow-[0_8px_20px_-6px_rgba(0,149,255,0.5)]" },
-  "AI support assistants": { icon: Bot, bg: "from-[#0ea5e9] to-[#6366f1]", glow: "shadow-[0_8px_20px_-6px_rgba(99,102,241,0.5)]" },
-  "Slack bots & internal tools": { icon: Terminal, bg: "from-[#06b6d4] to-[#0077e6]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.5)]" },
-  "Automated reporting": { icon: BarChart3, bg: "from-[#10b981] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(16,185,129,0.5)]" },
-  "AI Reels & short video": { icon: Clapperboard, bg: "from-[#0077e6] via-[#38bdf8] to-[#6366f1]", glow: "shadow-[0_8px_20px_-6px_rgba(0,149,255,0.5)]" },
+  "Workflow automation": { icon: Workflow, bg: "from-[#005fcc] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(0,95,204,0.45)]" },
+  "AI support assistants": { icon: Bot, bg: "from-[#004da8] to-[#0077e6]", glow: "shadow-[0_8px_20px_-6px_rgba(0,95,204,0.45)]" },
+  "Slack bots & internal tools": { icon: Terminal, bg: "from-[#06b6d4] to-[#005fcc]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.45)]" },
+  "Automated reporting": { icon: BarChart3, bg: "from-[#0f766e] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(15,118,110,0.45)]" },
+  "AI Reels & short video": { icon: Clapperboard, bg: "from-[#004da8] via-[#0066d6] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(0,95,204,0.45)]" },
   // Web Design
-  "Brand & UI design": { icon: Palette, bg: "from-[#0ea5e9] to-[#6366f1]", glow: "shadow-[0_8px_20px_-6px_rgba(14,165,233,0.45)]" },
-  "Marketing & portfolio sites": { icon: Globe, bg: "from-[#0066e6] to-[#06b6d4]", glow: "shadow-[0_8px_20px_-6px_rgba(0,149,255,0.45)]" },
-  "Interactive & 3D experiences": { icon: Box, bg: "from-[#2563eb] to-[#38bdf8]", glow: "shadow-[0_8px_20px_-6px_rgba(37,99,235,0.45)]" },
-  "Launch & care": { icon: Rocket, bg: "from-[#10b981] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(16,185,129,0.45)]" },
+  "Brand & UI design": { icon: Palette, bg: "from-[#005fcc] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(14,165,233,0.42)]" },
+  "Marketing & portfolio sites": { icon: Globe, bg: "from-[#005fcc] to-[#06b6d4]", glow: "shadow-[0_8px_20px_-6px_rgba(0,95,204,0.42)]" },
+  "Interactive & 3D experiences": { icon: Box, bg: "from-[#004da8] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(0,77,168,0.42)]" },
+  "Launch & care": { icon: Rocket, bg: "from-[#0f766e] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(15,118,110,0.42)]" },
   // Knowledge Base
-  "Audit & cleanup": { icon: ClipboardCheck, bg: "from-[#0284c7] to-[#38bdf8]", glow: "shadow-[0_8px_20px_-6px_rgba(2,132,199,0.45)]" },
-  "Platform migration": { icon: ArrowRightLeft, bg: "from-[#0066e6] to-[#6366f1]", glow: "shadow-[0_8px_20px_-6px_rgba(99,102,241,0.45)]" },
-  "Structure & templates": { icon: FolderTree, bg: "from-[#06b6d4] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.45)]" },
-  "AI-powered updates": { icon: Sparkles, bg: "from-[#10b981] to-[#0077e6]", glow: "shadow-[0_8px_20px_-6px_rgba(16,185,129,0.45)]" },
+  "Audit & cleanup": { icon: ClipboardCheck, bg: "from-[#0284c7] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(2,132,199,0.42)]" },
+  "Platform migration": { icon: ArrowRightLeft, bg: "from-[#004da8] to-[#0077e6]", glow: "shadow-[0_8px_20px_-6px_rgba(0,77,168,0.42)]" },
+  "Structure & templates": { icon: FolderTree, bg: "from-[#06b6d4] to-[#005fcc]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.42)]" },
+  "AI-powered updates": { icon: Sparkles, bg: "from-[#0f766e] to-[#005fcc]", glow: "shadow-[0_8px_20px_-6px_rgba(15,118,110,0.42)]" },
   // CS Operations
-  "Process & escalation design": { icon: GitBranch, bg: "from-[#0066e6] to-[#38bdf8]", glow: "shadow-[0_8px_20px_-6px_rgba(0,149,255,0.45)]" },
-  "Tooling setup & integration": { icon: Plug, bg: "from-[#0ea5e9] to-[#6366f1]", glow: "shadow-[0_8px_20px_-6px_rgba(14,165,233,0.45)]" },
-  "Metrics & reporting": { icon: LineChart, bg: "from-[#10b981] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(16,185,129,0.45)]" },
-  "Team enablement": { icon: Users, bg: "from-[#06b6d4] to-[#2563eb]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.45)]" },
+  "Process & escalation design": { icon: GitBranch, bg: "from-[#005fcc] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(0,95,204,0.42)]" },
+  "Tooling setup & integration": { icon: Plug, bg: "from-[#004da8] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(14,165,233,0.42)]" },
+  "Metrics & reporting": { icon: LineChart, bg: "from-[#0f766e] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(15,118,110,0.42)]" },
+  "Team enablement": { icon: Users, bg: "from-[#0284c7] to-[#004da8]", glow: "shadow-[0_8px_20px_-6px_rgba(2,132,199,0.42)]" },
   // Foundational SEO & GEO
-  "Technical SEO audit": { icon: Search, bg: "from-[#0066e6] to-[#38bdf8]", glow: "shadow-[0_8px_20px_-6px_rgba(0,149,255,0.45)]" },
-  "On-page foundations": { icon: FileCode2, bg: "from-[#0284c7] to-[#06b6d4]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.45)]" },
-  "Site structure & hygiene": { icon: Network, bg: "from-[#2563eb] to-[#38bdf8]", glow: "shadow-[0_8px_20px_-6px_rgba(37,99,235,0.45)]" },
-  "Search-ready help centers": { icon: BookOpen, bg: "from-[#10b981] to-[#0ea5e9]", glow: "shadow-[0_8px_20px_-6px_rgba(16,185,129,0.45)]" },
-  "GEO & AI Search (AIS) tracking": { icon: LineChart, bg: "from-[#0ea5e9] via-[#0077e6] to-[#10b981]", glow: "shadow-[0_8px_20px_-6px_rgba(14,165,233,0.5)]" },
+  "Technical SEO audit": { icon: Search, bg: "from-[#005fcc] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(0,95,204,0.42)]" },
+  "On-page foundations": { icon: FileCode2, bg: "from-[#0284c7] to-[#06b6d4]", glow: "shadow-[0_8px_20px_-6px_rgba(6,182,212,0.42)]" },
+  "Site structure & hygiene": { icon: Network, bg: "from-[#004da8] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(0,77,168,0.42)]" },
+  "Search-ready help centers": { icon: BookOpen, bg: "from-[#0f766e] to-[#0284c7]", glow: "shadow-[0_8px_20px_-6px_rgba(15,118,110,0.42)]" },
+  "GEO & AI Search (AIS) tracking": { icon: LineChart, bg: "from-[#005fcc] via-[#0284c7] to-[#0f766e]", glow: "shadow-[0_8px_20px_-6px_rgba(0,95,204,0.45)]" },
 };
 
 export function getSubVisual(title: string, fallbackService: ServiceId): IconTileStyle {
@@ -102,8 +102,8 @@ export function getProjectVisual(title: string, fallbackService: ServiceId): Ico
   if (t.includes("knowledge") || t.includes("migration")) {
     return {
       icon: ArrowRightLeft,
-      bg: "from-[#0ea5e9] via-[#2563eb] to-[#6366f1]",
-      glow: "shadow-[0_10px_24px_-6px_rgba(37,99,235,0.5)]",
+      bg: "from-[#004da8] via-[#005fcc] to-[#0284c7]",
+      glow: "shadow-[0_10px_24px_-6px_rgba(0,95,204,0.45)]",
     };
   }
   if (t.includes("chatbot") || t.includes("support")) {

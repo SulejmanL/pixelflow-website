@@ -897,7 +897,7 @@ export function ConstellationScene({
                 </button>
                 <Link
                   to={selectedServiceObj.path}
-                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#0066e6] to-[#0095ff] px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:brightness-110 sm:px-3.5"
+                  className="inline-flex items-center gap-1 rounded-full bg-cobalt px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm transition hover:bg-cobalt-deep sm:px-3.5"
                 >
                   Explore <ArrowRight className="h-3 w-3" />
                 </Link>

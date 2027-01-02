@@ -69,10 +69,10 @@ export function Hero() {
             From manual
             <br />
             to <span className="accent-serif">flowing</span>
-            <span className="mt-3 block font-sans text-[0.98rem] font-semibold leading-snug tracking-[-0.015em] text-cobalt-deep sm:mt-4 sm:text-lg">
-              AI &amp; n8n Automation, Knowledge Bases &amp; Support Ops for SaaS
-            </span>
           </h1>
+          <p className="mt-3 font-sans text-[0.98rem] font-semibold leading-snug tracking-[-0.015em] text-cobalt-deep sm:mt-4 sm:text-lg">
+            AI &amp; n8n Automation, Knowledge Bases &amp; Support Ops for SaaS
+          </p>
 
           <p className="mt-4 max-w-[31rem] text-base leading-relaxed text-muted sm:mt-5 sm:text-lg">
             Principal-led studio building n8n workflows, docs-grounded AI assistants, knowledge base

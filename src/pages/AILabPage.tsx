@@ -600,17 +600,28 @@ export function AILabPage() {
   useEffect(() => {
     let cancelled = false;
     const ids: LabId[] = ["reels", "adpack", "sop"];
-    void Promise.all(
-      ids.map(async (id) => {
-        const paused = await isLabEndpointPaused(LAB_ENDPOINTS[id]);
-        return [id, paused ? "paused" : "online"] as const;
-      }),
-    ).then((entries) => {
-      if (cancelled) return;
-      setStatuses(Object.fromEntries(entries) as Record<LabId, LabStatus>);
-    });
+    const runCheck = () => {
+      void Promise.all(
+        ids.map(async (id) => {
+          const paused = await isLabEndpointPaused(LAB_ENDPOINTS[id]);
+          return [id, paused ? "paused" : "online"] as const;
+        }),
+      ).then((entries) => {
+        if (cancelled) return;
+        setStatuses(Object.fromEntries(entries) as Record<LabId, LabStatus>);
+      });
+    };
+    const timer =
+      "requestIdleCallback" in window
+        ? window.requestIdleCallback(runCheck, { timeout: 2000 })
+        : globalThis.setTimeout(runCheck, 1200);
     return () => {
       cancelled = true;
+      if ("cancelIdleCallback" in window && typeof timer === "number") {
+        window.cancelIdleCallback(timer);
+      } else {
+        globalThis.clearTimeout(timer);
+      }
     };
   }, []);
 
@@ -662,10 +673,10 @@ export function AILabPage() {
           </span>
           <h1 className="display mt-6 max-w-4xl text-4xl text-ink sm:text-6xl lg:text-7xl">
             The AI <span className="accent-serif">Lab</span>
-            <span className="mt-3 block font-sans text-base font-semibold tracking-tight text-cobalt-deep sm:text-xl">
-              AI Reels, Ad Pack &amp; SOP Generators · Live Website KB, Technical SEO &amp; ROI Sandboxes
-            </span>
           </h1>
+          <p className="mt-3 max-w-4xl font-sans text-base font-semibold tracking-tight text-cobalt-deep sm:text-xl">
+            AI Reels, Ad Pack &amp; SOP Generators · Live Website KB, Technical SEO &amp; ROI Sandboxes
+          </p>
           <p className="mt-5 max-w-2xl text-lg font-medium leading-snug text-ink/85 sm:text-xl">
             Test our done-for-you systems live on your own brand in under two minutes.
           </p>
@@ -724,57 +735,19 @@ export function AILabPage() {
             )}
           </div>
 
-          {anyPaused && (
-            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-rule border-l-4 border-l-cobalt bg-white p-5 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3.5">
-                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
-                  <PauseCircle className="h-5 w-5" />
-                </span>
-                <div className="text-sm leading-relaxed text-ink/90">
-                  <p className="font-semibold text-ink">
-                    {allPaused
-                      ? "Self-serve runs are paused. Live brand demos are available on request"
-                      : "Some self-serve runs are paused. Live brand demos are available on request"}
-                  </p>
-                  <p className="mt-0.5 text-muted">
-                    Automated tokens are paused to conserve AI compute credits. Book a quick video
-                    walkthrough or email us and we will run any engine live on your brand.
-                  </p>
-                </div>
-              </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-                <a
-                  href={BOOK_HREF}
-                  {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="btn btn-primary !py-2.5 text-xs"
-                >
-                  <Video className="h-3.5 w-3.5" />
-                  Book video demo
-                </a>
-                <a
-                  href={`mailto:${EMAIL}?subject=${encodeURIComponent("AI Lab Live Demo Request")}`}
-                  className="btn btn-ghost !py-2.5 text-xs"
-                >
-                  <Mail className="h-3.5 w-3.5 text-cobalt" />
-                  {EMAIL}
-                </a>
-              </div>
-            </div>
-          )}
-
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {PROJECTS.map((p) => {
               const Icon = p.icon;
               const isPaused = statuses[p.id] === "paused";
               return (
                 <Reveal key={p.id} className="h-full min-w-0">
-                  <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
+                  <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cobalt/35 hover:shadow-md">
                     {/* High-contrast Gamified Visual Stage */}
                     <button
                       type="button"
                       onClick={() => setActive(p.id)}
                       aria-label={`Open ${p.title} demo`}
-                      className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-3.5 py-3 text-left text-white focus:outline-none sm:px-5 sm:py-4"
+                      className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-3.5 py-3 text-left text-white focus:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-flow-bright sm:px-5 sm:py-4"
                     >
                       <div
                         className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${p.stageAccent} opacity-95`}
@@ -868,6 +841,44 @@ export function AILabPage() {
             })}
           </div>
 
+          {anyPaused && (
+            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-rule border-l-4 border-l-cobalt bg-white p-5 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3.5">
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
+                  <PauseCircle className="h-5 w-5" />
+                </span>
+                <div className="text-sm leading-relaxed text-ink/90">
+                  <p className="font-semibold text-ink">
+                    {allPaused
+                      ? "Self-serve runs are paused. Live brand demos are available on request"
+                      : "Some self-serve runs are paused. Live brand demos are available on request"}
+                  </p>
+                  <p className="mt-0.5 text-muted">
+                    Automated tokens are paused to conserve AI compute credits. Book a quick video
+                    walkthrough or email us and we will run any engine live on your brand.
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+                <a
+                  href={BOOK_HREF}
+                  {...(BOOK_EXTERNAL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="btn btn-primary !py-2.5 text-xs"
+                >
+                  <Video className="h-3.5 w-3.5" />
+                  Book video demo
+                </a>
+                <a
+                  href={`mailto:${EMAIL}?subject=${encodeURIComponent("AI Lab Live Demo Request")}`}
+                  className="btn btn-ghost !py-2.5 text-xs"
+                >
+                  <Mail className="h-3.5 w-3.5 text-cobalt" />
+                  {EMAIL}
+                </a>
+              </div>
+            </div>
+          )}
+
           {/* PART 2: BRIDGING EDITORIAL HEADER + 2x2 INSTANT DIAGNOSTIC SANDBOXES */}
           <div id="sandboxes" className="mt-16 scroll-mt-20 border-t border-rule pt-14 sm:mt-20 sm:scroll-mt-24 sm:pt-18">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -899,13 +910,13 @@ export function AILabPage() {
                       : "lg:col-span-3";
                 return (
                   <Reveal key={s.id} className={`h-full min-w-0 ${spanCls}`}>
-                    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-cobalt/45 hover:shadow-[0_26px_54px_-24px_rgba(20,72,255,0.32)]">
+                    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-rule bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cobalt/35 hover:shadow-md">
                       {/* Dark Sapphire Gamified Visual Stage (Variation A) */}
                       <button
                         type="button"
                         onClick={() => openSandbox(s.id)}
                         aria-label={`Open ${s.title}`}
-                        className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-3.5 py-3 text-left text-white focus:outline-none sm:px-6 sm:py-4"
+                        className="relative block w-full cursor-pointer overflow-hidden bg-[#091e47] px-3.5 py-3 text-left text-white focus:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-flow-bright sm:px-6 sm:py-4"
                       >
                         <div
                           className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${s.stageAccent} opacity-95`}

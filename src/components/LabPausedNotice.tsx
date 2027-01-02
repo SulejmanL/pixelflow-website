@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, PauseCircle, Video } from "lucide-react";
-import { BOOK_EXTERNAL, BOOK_HREF, EMAIL } from "../content";
+import { BOOK_EXTERNAL, BOOK_HREF, EMAIL } from "../contentCore";
 
 type Props = {
   toolName: string;

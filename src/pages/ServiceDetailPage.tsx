@@ -90,6 +90,10 @@ function formatDeliverTitle(service: Service): string {
 
 function ServiceJsonLd({ service }: { service: Service }) {
   useEffect(() => {
+    const prerender = document.getElementById("prerender-route-schema");
+    if (prerender?.getAttribute("data-path") === service.path) {
+      return;
+    }
     const url = `https://pixelflow.cloud${service.path}`;
     const el = document.createElement("script");
     el.type = "application/ld+json";

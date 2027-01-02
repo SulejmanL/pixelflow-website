@@ -5,13 +5,13 @@ import { Footer } from "./components/Footer";
 import { PageHero } from "./components/PageHero";
 import { RouteMeta } from "./components/RouteMeta";
 import { HomePage } from "./pages/HomePage";
+import { ServicesPage } from "./pages/ServicesPage";
+import { WorkPage, AboutPage, ContactPage } from "./pages/SectionPages";
+import { PrivacyPage } from "./pages/PrivacyPage";
 import { SERVICE_SUMMARIES } from "./contentCore";
 import { Link, RouterProvider, useRouter } from "./lib/router";
 import { CookieBanner } from "./components/CookieBanner";
 
-const ServicesPage = lazy(() =>
-  import("./pages/ServicesPage").then((m) => ({ default: m.ServicesPage })),
-);
 const ServiceDetailPage = lazy(() =>
   import("./pages/ServiceDetailPage").then((m) => ({ default: m.ServiceDetailPage })),
 );
@@ -23,18 +23,6 @@ const RadarPage = lazy(() =>
 );
 const RadarIssueRoute = lazy(() =>
   import("./pages/RadarPage").then((m) => ({ default: m.RadarIssueRoute })),
-);
-const WorkPage = lazy(() =>
-  import("./pages/SectionPages").then((m) => ({ default: m.WorkPage })),
-);
-const AboutPage = lazy(() =>
-  import("./pages/SectionPages").then((m) => ({ default: m.AboutPage })),
-);
-const ContactPage = lazy(() =>
-  import("./pages/SectionPages").then((m) => ({ default: m.ContactPage })),
-);
-const PrivacyPage = lazy(() =>
-  import("./pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage })),
 );
 
 function NotFoundPage({ path }: { path: string }) {
@@ -116,9 +104,7 @@ function PageView() {
           title="AI Automation, Docs, Support Ops & Web Services | Pixelflow"
           description="Explore Pixelflow's five connected services: n8n & AI automation, knowledge base migration, customer support operations, fast React web design and technical SEO."
         />
-        <Suspense fallback={<div className="min-h-[60vh]" />}>
-          <ServicesPage />
-        </Suspense>
+        <ServicesPage />
       </>
     );
   }
@@ -173,9 +159,7 @@ function PageView() {
           title="Case Studies: n8n, AI Support & KB Migration Work | Pixelflow"
           description="Real SaaS case studies: ~600-card Guru knowledge base migration, Slack auto-draft bots, ~20 hr/week support automations and live WBR operations dashboards."
         />
-        <Suspense fallback={<div className="min-h-[60vh]" />}>
-          <WorkPage />
-        </Suspense>
+        <WorkPage />
       </>
     );
   }
@@ -188,9 +172,7 @@ function PageView() {
           title="About Pixelflow & Sulejman Leković | AI & Support Ops Studio"
           description="Meet founder Sulejman Leković and see how Pixelflow builds verifiable n8n automations, knowledge bases, support operations and fast React websites."
         />
-        <Suspense fallback={<div className="min-h-[60vh]" />}>
-          <AboutPage />
-        </Suspense>
+        <AboutPage />
       </>
     );
   }
@@ -203,9 +185,7 @@ function PageView() {
           title="Book an AI & Support Ops Discovery Call | Pixelflow"
           description="Book a free 30-minute architecture call with Sulejman Leković or send a project brief for n8n automation, knowledge base migration, SupportOps or web design."
         />
-        <Suspense fallback={<div className="min-h-[60vh]" />}>
-          <ContactPage />
-        </Suspense>
+        <ContactPage />
       </>
     );
   }
@@ -218,9 +198,7 @@ function PageView() {
           title="Privacy Policy | Pixelflow"
           description="How pixelflow.cloud handles personal data: contact form, chat assistant, analytics cookies, data sharing, retention and your rights."
         />
-        <Suspense fallback={<div className="min-h-[60vh]" />}>
-          <PrivacyPage />
-        </Suspense>
+        <PrivacyPage />
       </>
     );
   }
@@ -233,7 +211,7 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     <RouterProvider initialPath={initialPath}>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
